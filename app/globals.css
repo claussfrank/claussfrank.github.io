@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   Tokens — "Grilla Humana & Minimalismo Cálido"
+   Fuente: especificaciones_de_dise_o_portafolio_ux_ui.md + CLAUDE.md §3
+   ────────────────────────────────────────────────────────────── */
+:root {
+  --c-bg: #f4efe6;        /* Crema cálido / papel orgánico */
+  --c-surface: #eae2d3;   /* Arena suave — tarjetas bento */
+  --c-text: #222423;      /* Carbón profundo — 13.6:1 */
+  --c-text-2: #5c5e5b;    /* Gris piedra — 5.7:1 */
+  --c-accent: #6a2142;    /* Ciruela — puntuación, iconos, hover, foco */
+  --c-sage: #8fa998;      /* Salvia — SOLO fondo de etiqueta */
+  --c-mist: #a8b0ae;      /* Niebla — divisores y trazos */
+  --c-border: #d5cec2;    /* Borde de tarjeta */
+
+  --radius-card: 1.5rem;
+  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-ink: var(--c-text);
+  --color-ink-2: var(--c-text-2);
+  --color-accent: var(--c-accent);
+  --color-sage: var(--c-sage);
+  --color-mist: var(--c-mist);
+  --color-line: var(--c-border);
+
+  --font-display: var(--font-jakarta);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+
+  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Base ─────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--c-accent);
+  color: var(--c-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ── Tipografía ───────────────────────────────────────────────── */
+.display {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.h1-hero { font-size: clamp(3rem, 2rem + 6vw, 7.5rem); }
+.h1-case { font-size: clamp(2.25rem, 1.5rem + 3.6vw, 4.5rem); }
+.h2      { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); }
+.h3      { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); font-weight: 700; }
+
+/* Punto ciruela: el "hilo conductor" de autoría */
+.dot { color: var(--c-accent); }
+
+.eyebrow {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-text-2);
+}
+
+.lead {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  line-height: 1.5;
+}
+
+/* Bloque de lectura para casos de estudio */
+.prose-case {
+  max-width: 68ch;
+}
+.prose-case p + p { margin-top: 1.25rem; }
+.prose-case strong { font-weight: 600; }
+
+/* ── Componentes ──────────────────────────────────────────────── */
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-card);
+}
+
+/* Rebeldía sutil (neo-brutalismo): sombra plana desplazada en ciruela */
+.card-link {
+  transition:
+    opacity 0.9s var(--ease-organic),
+    transform 0.9s var(--ease-organic),
+    translate 0.4s var(--ease-organic),
+    box-shadow 0.4s var(--ease-organic),
+    border-color 0.4s var(--ease-organic);
+}
+.card-link:hover,
+.card-link:has(a:focus-visible) {
+  border-color: var(--c-accent);
+  box-shadow: 4px 4px 0 0 var(--c-accent);
+  translate: -2px -2px;
+}
+.card-link .arrow { transition: translate 0.4s var(--ease-organic), color 0.4s, border-color 0.4s; }
+.card-link:hover .arrow,
+.card-link:has(a:focus-visible) .arrow {
+  color: var(--c-accent);
+  border-color: var(--c-accent);
+  translate: 4px 0;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--c-text);
+  color: var(--c-text);
+  line-height: 1.2;
+}
+.tag-sage {
+  background: var(--c-sage);
+  border-color: var(--c-sage);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: 1.5px solid var(--c-text);
+  transition:
+    scale 0.35s var(--ease-organic),
+    box-shadow 0.35s var(--ease-organic),
+    background-color 0.35s,
+    border-color 0.35s,
+    color 0.35s;
+}
+.btn:hover,
+.btn:focus-visible {
+  scale: 1.02;
+}
+.btn-primary {
+  background: var(--c-text);
+  color: var(--c-bg);
+}
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  box-shadow: 4px 4px 0 0 var(--c-accent);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--c-text);
+}
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+.btn svg { transition: color 0.35s, translate 0.35s var(--ease-organic); }
+.btn:hover svg, .btn:focus-visible svg { color: var(--c-accent); }
+.btn-secondary:hover svg { color: currentColor; }
+
+.link-inline {
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  transition: color 0.3s;
+}
+.link-inline:hover { color: var(--c-accent); }
+
+/* Espacio reservado de imagen */
+.media-slot {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 14px,
+      color-mix(in srgb, var(--c-mist) 22%, transparent) 14px 15px
+    ),
+    var(--c-surface);
+  border: 1px dashed var(--c-mist);
+  border-radius: var(--radius-card);
+}
+
+/* Enlace "Saltar al contenido" */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--c-text);
+  color: var(--c-bg);
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ── Movimiento ───────────────────────────────────────────────── */
+
+/* Reveal: solo oculta si JS cargó (clase .js en <html>) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.9s var(--ease-organic),
+    transform 0.9s var(--ease-organic);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal.card-link {
+  transition:
+    opacity 0.9s var(--ease-organic) var(--reveal-delay, 0ms),
+    transform 0.9s var(--ease-organic) var(--reveal-delay, 0ms),
+    translate 0.4s var(--ease-organic),
+    box-shadow 0.4s var(--ease-organic),
+    border-color 0.4s var(--ease-organic);
+}
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respaldo: si React no hidrata en 2.5 s (red lenta, error de JS), todo se muestra
+   igual. RevealObserver añade .reveal-ready a <html> al montarse y desactiva esto. */
+.js:not(.reveal-ready) .reveal {
+  animation: reveal-failsafe 0.6s var(--ease-organic) 2.5s forwards;
+}
+.js:not(.reveal-ready) .draw path,
+.js:not(.reveal-ready) .draw circle,
+.js:not(.reveal-ready) .draw ellipse {
+  animation: reveal-failsafe 0.6s var(--ease-organic) 2.5s forwards;
+}
+@keyframes reveal-failsafe {
+  to { opacity: 1; transform: none; stroke-dashoffset: 0; }
+}
+
+/* Trazo SVG que se "dibuja" (pathLength=1 en cada path) */
+.draw path,
+.draw circle,
+.draw ellipse {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.js .draw path,
+.js .draw circle,
+.js .draw ellipse {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.8s var(--ease-organic) 0.2s;
+}
+.js .is-in .draw path,
+.js .is-in .draw circle,
+.js .is-in .draw ellipse,
+.js .draw.is-in path,
+.js .draw.is-in circle,
+.js .draw.is-in ellipse {
+  stroke-dashoffset: 0;
+}
+
+/* Trazo vinculado al scroll cuando el navegador lo soporta */
+@supports (animation-timeline: view()) {
+  .js .draw-scroll path {
+    transition: none;
+    animation: draw-in linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 45%;
+  }
+}
+@keyframes draw-in {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Parallax sutil para ilustraciones decorativas de fondo */
+@supports (animation-timeline: scroll()) {
+  .parallax {
+    animation: drift linear both;
+    animation-timeline: view();
+  }
+}
+@keyframes drift {
+  from { transform: translateY(8%); }
+  to   { transform: translateY(-8%); }
+}
+
+/* Header que aparece al subir */
+.site-header {
+  transition: transform 0.45s var(--ease-organic), background-color 0.3s, border-color 0.3s;
+}
+.site-header[data-hidden="true"] {
+  transform: translateY(-110%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .draw path,
+  .js .draw circle,
+  .js .draw ellipse { stroke-dashoffset: 0; }
+  .card-link:hover,
+  .card-link:has(a:focus-visible),
+  .btn:hover,
+  .btn:focus-visible { translate: none; scale: none; }
+  .site-header[data-hidden="true"] { transform: none; }
+}
