@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Media, Stat, CaseStudy } from "@/content/cases";
 import type { SkillIcon } from "@/content/home";
+import Image from "next/image";
 import { ArrowRight } from "./Icons";
 import { ToolIcon } from "./Strokes";
 
@@ -96,30 +97,54 @@ export function Tags({ tags }: { tags: CaseStudy["tags"] }) {
 }
 
 /** Tarjeta modular de caso de estudio (Home) */
-export function CaseCard({ data, index, featured = false }: { data: CaseStudy; index: number; featured?: boolean }) {
+export function CaseCard({
+  data,
+  index,
+  mediaSize,
+}: {
+  data: CaseStudy;
+  index: number;
+  /** Medida de exportación de la imagen de esta tarjeta, p. ej. "1300 × 800 px" */
+  mediaSize: string;
+}) {
+  // Misma altura para todas las imágenes: 16:10 en móvil (1 columna), fija desde tablet
+  const frame = "relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] md:aspect-auto md:h-72 lg:h-[400px]";
+  // Efecto cristal al hacer hover o al enfocar la tarjeta con teclado
+  const glass =
+    "pointer-events-none absolute inset-0 flex items-center justify-center rounded-[inherit] bg-bg/10 opacity-0 backdrop-blur-[2px] ring-1 ring-inset ring-white/40 transition-opacity duration-500 ease-organic group-hover:opacity-100 group-focus-within:opacity-100 motion-reduce:transition-none";
+
   return (
     <article
-      className={`card card-link reveal group relative flex h-full flex-col overflow-hidden ${featured ? "md:flex-row" : ""}`}
+      className="card card-link reveal group relative flex h-full flex-col overflow-hidden"
       style={{ "--reveal-delay": `${(index % 2) * 90}ms` } as React.CSSProperties}
     >
-      <div className={`p-3 ${featured ? "md:w-1/2" : ""}`}>
-        <div
-          className="media-slot flex items-end p-4"
-          style={{ aspectRatio: featured ? "4 / 3" : "16 / 10" }}
-          aria-hidden="true"
-          data-src={data.cover.src}
-        >
-          <span className="eyebrow rounded-full bg-bg/90 px-3 py-1.5">Imagen pendiente</span>
-        </div>
+      <div className="p-3">
+        {data.card ? (
+          <div className={frame} aria-hidden="true">
+            {/* Decorativa: el título enlazado ya describe la tarjeta */}
+            <Image src={data.card.image} alt="" fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover" />
+            <div className={glass}>
+              {/* Pastilla "Ver caso →": sube un poco al aparecer el cristal */}
+              <span className="inline-flex translate-y-2 items-center gap-2 rounded-full bg-bg/90 px-5 py-2.5 text-[0.95rem] font-medium text-ink shadow-sm transition-transform duration-500 ease-organic group-hover:translate-y-0 group-focus-within:translate-y-0 motion-reduce:translate-y-0 motion-reduce:transition-none">
+                Ver caso
+                <ArrowRight className="text-accent" />
+              </span>
+            </div>
+          </div>
+        ) : (
+          <div className={`media-slot flex items-end p-4 ${frame}`} aria-hidden="true">
+            <span className="eyebrow rounded-full bg-bg/90 px-3 py-1.5">Imagen pendiente · {mediaSize}</span>
+          </div>
+        )}
       </div>
-      <div className={`flex flex-1 flex-col gap-4 px-6 pb-7 pt-3 md:px-8 ${featured ? "md:w-1/2 md:justify-center md:py-10" : ""}`}>
+      <div className="flex flex-1 flex-col gap-4 px-6 pb-7 pt-3 md:px-8">
         <p className="eyebrow flex items-center gap-3">
           <span className="text-accent" aria-hidden="true">
             {String(index + 1).padStart(2, "0")}
           </span>
           {data.eyebrow}
         </p>
-        <h3 className={`display ${featured ? "h2" : "h3"} text-balance`}>
+        <h3 className="display h3 text-balance">
           {/* El enlace cubre toda la tarjeta (::after) para un objetivo táctil amplio */}
           <Link
             href={`/${data.slug}`}

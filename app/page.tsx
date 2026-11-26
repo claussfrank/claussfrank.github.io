@@ -2,12 +2,19 @@ import { caseOrder, cases } from "@/content/cases";
 import { contact, home } from "@/content/home";
 import { Mail, Phone } from "@/components/Icons";
 import { Branch, Moon, Oval, Underline } from "@/components/Strokes";
-import { CaseCard, MediaSlot, SectionHeading, SkillCard } from "@/components/ui";
+import Image from "next/image";
+import { CaseCard, SectionHeading, SkillCard } from "@/components/ui";
 
 const shell = "mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10";
 
 // Grilla humana: módulos de tamaños distintos en lugar de columnas idénticas
-const projectSpans = ["md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7"];
+// Cada tarjeta: columnas que ocupa + medida de exportación de su imagen/video (al doble, para Retina)
+const projectLayout = [
+  { span: "md:col-span-7", size: "1300 × 800 px" },
+  { span: "md:col-span-5", size: "900 × 800 px" },
+  { span: "md:col-span-5", size: "900 × 800 px" },
+  { span: "md:col-span-7", size: "1300 × 800 px" },
+];
 const skillSpans = ["lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-5", "lg:col-span-7"];
 
 export default function Home() {
@@ -60,46 +67,44 @@ export default function Home() {
       <section id="acercaDeMi" aria-labelledby="titulo-acerca" className="py-20 md:py-28">
         <div className={shell}>
           <SectionHeading id="titulo-acerca" title={about.title} srOnly />
-          <div className="grid gap-4 md:grid-cols-12">
-            <div className="card reveal p-7 md:col-span-7 md:p-10">
-              <p className="eyebrow mb-6" aria-hidden="true">Bitácora · 01</p>
-              <p className="lead">
+          <div className="grid gap-12 md:grid-cols-12 md:gap-16">
+            {/* Columna de texto: párrafos sueltos, sin tarjetas, todos con el mismo tamaño y estilo */}
+            <div className="flex max-w-[68ch] flex-col gap-8 md:col-span-7">
+              <p className="reveal text-ink">
                 {leadBefore}
-                <span className="relative inline-block font-semibold">
+                <span className="relative inline-block">
                   Clau
                   <Oval className="draw pointer-events-none absolute -inset-x-3 -inset-y-2 h-[calc(100%+1rem)] w-[calc(100%+1.5rem)]" />
                 </span>
                 {leadAfter}
               </p>
-            </div>
-
-            <MediaSlot
-              className="md:col-span-5 md:row-span-2 [&_.media-slot]:flex-1 [&_.media-slot]:min-h-80 [&_.media-slot]:aspect-auto!"
-              media={{
-                label: "Retrato / ilustración de Clau",
-                src: "/assets/img/about/retrato.webp",
-                alt: "Retrato ilustrado de Claudia Franco.",
-                ratio: "4 / 5",
-              }}
-            />
-
-            <div className="card reveal p-7 md:col-span-7 md:p-10" style={{ "--reveal-delay": "90ms" } as React.CSSProperties}>
-              <p className="eyebrow mb-6" aria-hidden="true">Bitácora · 02</p>
-              <p className="text-ink">{about.expedition}</p>
-            </div>
-
-            <div className="card reveal flex flex-col gap-6 border-ink p-7 md:col-span-12 md:flex-row md:items-center md:justify-between md:p-10">
-              <p className="max-w-[60ch]">
+              <p className="reveal text-ink">{about.expedition}</p>
+              {/* Tercer párrafo: fila propia a lo ancho de las 12 columnas */}
+              <p className="reveal text-ink md:col-span-7">
                 {about.closingBefore}
-                <a href="#proyectos" className="link-inline font-semibold">
+                <a href="#proyectos" className="link-inline">
                   {about.closingLink}
                 </a>
                 {about.closingAfter}
+                <span aria-hidden="true" className="display ml-2 text-accent">↓</span>
               </p>
-              <span aria-hidden="true" className="display hidden shrink-0 text-5xl text-accent md:block">
-                ↓
-              </span>
+
+
             </div>
+
+            {/* Retrato: se queda fijo mientras se lee el texto en escritorio */}
+            <figure className="reveal md:sticky md:top-28 md:col-span-5 md:self-start">
+              <Image
+                src="/assets/img/about/retrato.jpg"
+                alt="Claudia Franco sonriendo, con lentes y chamarra color crema, sentada en un vagón del metro."
+                width={1200}
+                height={1607}
+                sizes="(min-width: 768px) 40vw, 100vw"
+                className="h-auto w-full rounded-[var(--radius-card)] object-cover"
+              />
+            </figure>
+
+
           </div>
         </div>
       </section>
@@ -113,8 +118,8 @@ export default function Home() {
           </div>
           <div className="grid gap-4 md:grid-cols-12">
             {caseOrder.map((slug, i) => (
-              <div key={slug} className={projectSpans[i]}>
-                <CaseCard data={cases[slug]} index={i} />
+              <div key={slug} className={projectLayout[i].span}>
+                <CaseCard data={cases[slug]} index={i} mediaSize={projectLayout[i].size} />
               </div>
             ))}
           </div>

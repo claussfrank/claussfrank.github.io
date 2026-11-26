@@ -33,6 +33,10 @@ export type CaseStudy = {
   tags: { label: string; sage?: boolean }[]; // etiquetas provisionales
   facts: { label: string; value: string }[];
   cover: Media;
+  // Imagen de la tarjeta en el Home (con efecto cristal al hacer hover).
+  // Solo se llena cuando el archivo ya existe en public/; si falta, se muestra
+  // el recuadro "Imagen pendiente" con las medidas.
+  card?: { image: string };
   sections: Section[];
 };
 
@@ -63,6 +67,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
       alt: "Pantallas del flujo rediseñado de Retiro de Remesas en el punto de venta de OXXO.",
       ratio: "16 / 9",
     },
+    card: { image: "/assets/img/projects/remesas/card.jpg" },
     sections: [
       {
         id: reto,
@@ -171,6 +176,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
       alt: "Pantallas del nuevo Look & Feel del autocobro de OXXO en formato vertical y horizontal.",
       ratio: "16 / 9",
     },
+    card: { image: "/assets/img/projects/autocobro/card.jpg" },
     sections: [
       {
         id: reto,
