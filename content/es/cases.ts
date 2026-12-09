@@ -1,0 +1,784 @@
+// Casos de estudio en ESPAÑOL — texto copiado tal cual de claude/<Caso>.md.
+// La "Ficha técnica / respaldo" NO se publica (es para entrevistas).
+// Texto entre **dobles asteriscos** se renderiza en <strong>.
+// La versión en inglés (content/en/cases.ts) debe tener la misma estructura: npm run check:i18n
+
+import type { CaseSlug, CaseStudy } from "../types";
+
+const reto = "el-reto";
+const resolvi = "como-lo-resolvi";
+const resultado = "el-resultado";
+const aprendi = "lo-que-aprendi";
+
+export const cases: Record<CaseSlug, CaseStudy> = {
+  remesas: {
+    slug: "remesas",
+    title: "De un flujo confuso a un proceso claro",
+    eyebrow: "Retiro de Remesas · OXXO / Grupo Ti México",
+    description:
+      "Rediseño UX/UI del flujo de Retiro de Remesas en el punto de venta XPOS de OXXO: 5 pantallas críticas y un sistema de modales estandarizado entre XPOS y Delphi, pensados para la carga cognitiva del cajero.",
+    cardRole: "Diseñadora UX/UI dentro de una célula de desarrollo",
+    tags: [{ label: "UX Research", sage: true }, { label: "Punto de venta" }],
+    facts: [
+      { label: "Empresa", value: "Grupo Ti México (cliente OXXO)" },
+      { label: "Rol", value: "Diseñadora UX/UI dentro de una célula de desarrollo" },
+      { label: "Duración", value: "6 meses" },
+      { label: "Periodo", value: "Primer semestre de 2026" },
+    ],
+    cover: {
+      label: "Portada del caso Retiro de Remesas",
+      src: "/assets/img/projects/remesas/cover.webp",
+      alt: "Pantallas del flujo rediseñado de Retiro de Remesas en el punto de venta de OXXO.",
+      ratio: "16 / 9",
+      video: {
+        src: "/assets/img/projects/remesas/cover.mp4",
+        poster: "/assets/img/projects/remesas/cover.jpg",
+      },
+    },
+    card: { image: "/assets/img/projects/remesas/card.jpg" },
+    sections: [
+      {
+        id: reto,
+        title: "El reto",
+        blocks: [
+          {
+            type: "quote",
+            text: "Se busca disminuir las fricciones en punto de venta.",
+            cite: "Brief original del proyecto",
+          },
+          {
+            type: "p",
+            text: "OXXO es la cadena de tiendas de conveniencia más grande de México y América Latina, parte de FEMSA — con miles de sucursales operando el mismo sistema de punto de venta, XPOS. En el flujo de Retiro de Remesas, los cajeros negaban el servicio diciendo que \"no había sistema\" — sin que al inicio se supiera por qué. El Product Owner tenía una hipótesis: el flujo era demasiado tedioso y los mensajes en pantalla confundían a los cajeros. Validar esa hipótesis fue el primer paso del proyecto, antes de diseñar nada. Cada negación de servicio le costaba la comisión a OXXO y dejaba a la persona sin acceso a su dinero.",
+          },
+          {
+            type: "p",
+            text: "**Objetivo del rediseño:** optimizar el flujo reorganizando la jerarquía visual de las pantallas e incorporando guías de progreso que faciliten la ejecución correcta en tienda — reduciendo la negación del servicio, la carga cognitiva del colaborador y mejorando la comprensión del proceso por parte del cliente.",
+          },
+        ],
+      },
+      {
+        id: "restricciones",
+        title: "Restricciones",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Dos entornos tecnológicos distintos conviviendo en el mismo flujo: XPOS (el punto de venta, construido en C# y XAML) y las interfaces hechas en Delphi — cualquier estándar visual tenía que funcionar en ambos.",
+              "Delphi está compuesto por distintos temas para la interfaz, y estos temas solo admiten color en formato VCL (BGR), no hexadecimal — eso limitaba qué tan lejos podía llegar el rediseño visual en esa parte del flujo.",
+              "Sin canal directo con los cajeros — hice mi propia investigación de campo (ver \"Cómo lo validé\").",
+              "El cajero es el usuario real: carga cognitiva alta (vendiendo, cuidando que no le roben, atendiendo) — ninguna pantalla nueva podía pedirle pensar más de lo que ya pensaba.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "mi-rol",
+        title: "Mi rol",
+        blocks: [
+          {
+            type: "p",
+            text: "Research & Discovery (análisis del comportamiento de cajeros y fricciones), Diseño de Interacción (flujos optimizados), Diseño Visual (sistema que mejora la identificación rápida de servicios y métodos de pago), y Validación de Usabilidad (heurísticas y accesibilidad aplicadas a cada pantalla). Alcance: 3 épicas de historias de usuario centradas en búsqueda, visualización de servicios y gestión de métodos de pago.",
+          },
+        ],
+      },
+      {
+        id: resolvi,
+        title: "Cómo lo resolví",
+        blocks: [
+          { type: "h3", text: "Investigación" },
+          {
+            type: "p",
+            text: "**Qué hice:** Sin canal directo con cajeros, validé el servicio de primera mano: un familiar en Estados Unidos me envió una remesa real y fui a cobrarla a una tienda OXXO — sesión de Mystery Shopper. En un primer intento me negaron el servicio; en un horario distinto sí lo procesaron, y pude ver el proceso completo de cerca.",
+          },
+          {
+            type: "p",
+            text: "**Cómo lo validé — lo que vi en tienda:** Aun sin ser hora pico, se formó fila mientras se completaba la transacción — evidencia directa de lo tardado que era el proceso para el cajero. Algunas de las pantallas que tuvo que llenar eran confusas: un campo se veía como si estuviera deshabilitado cuando en realidad sí requería información. Confirmé de primera mano que el proceso no era sencillo ni para el cliente ni para el cajero. En paralelo, mapeé junto con QA todos los flujos tal como los veía el cajero, en sesiones de mapeo en FigJam.",
+          },
+          {
+            type: "p",
+            text: "**Cómo lo validé con QA — confirmando la hipótesis del PO:** El mapeo confirmó que el flujo era tedioso y los mensajes confusos, y lo hizo específico: cada modal tenía un estilo visual distinto entre sí (inconsistencia visual), varios traían textos ambiguos que no dejaban claro qué acción seguía (textos confusos), había modales con una función que ya existía en otra pantalla (función repetida, como el botón \"Cancelar\" duplicado), y pantallas donde la información del remitente y del beneficiario aparecía mezclada en vez de separada (información revuelta). Ese mapeo alimentó directamente la matriz de casos de prueba de QA.",
+          },
+          {
+            type: "media",
+            items: [
+              {
+                label: "Mapa de flujos en FigJam hecho con QA, con los 4 tipos de hallazgo",
+                src: "/assets/img/projects/remesas/mapa-flujos.webp",
+                alt: "Mapa de flujos en FigJam hecho con QA que marca los 4 tipos de hallazgo: inconsistencia visual, textos confusos, función repetida e información revuelta.",
+                ratio: "16 / 9",
+              },
+            ],
+          },
+          { type: "h3", text: "5 pantallas, AS-IS → TO-BE" },
+          {
+            type: "p",
+            text: "Con eso rediseñé 5 pantallas críticas del flujo (HU-02 a HU-06), cada una validada contra heurísticas de Nielsen y Gestalt:",
+          },
+          {
+            type: "screens",
+            label: "Comparativa AS-IS / TO-BE de las 5 pantallas",
+            items: [
+              {
+                name: "Aviso de Privacidad",
+                asIs: "Contenido legal competía visualmente con información operativa en un modal reducido",
+                toBe: "Pantalla completa, con indicador de pasos (1 de 4) que contextualiza el momento del proceso",
+                heuristics: ["Visibilidad del estado del sistema", "Minimalismo y jerarquía visual"],
+                media: {
+                  label: "Aviso de Privacidad: antes y después",
+                  src: "/assets/img/projects/remesas/pantalla-1-aviso-privacidad.webp",
+                  alt: "Comparativa de la pantalla Aviso de Privacidad: a la izquierda la versión anterior (AS-IS) y a la derecha la rediseñada (TO-BE).",
+                  ratio: "16 / 9",
+                  size: "1720 × 968 px",
+                },
+              },
+              {
+                name: "Validación de Requisitos",
+                asIs: "Modal sobre la pantalla de venta, compitiendo con elementos promocionales; alta omisión de datos",
+                toBe: "Checklist a pantalla completa + advertencia explícita (\"No pagues el retiro si los datos no coinciden. ¡Puede ser fraude!\")",
+                heuristics: ["Prevención de errores", "Reconocimiento sobre recuerdo"],
+                media: {
+                  label: "Validación de Requisitos: antes y después",
+                  src: "/assets/img/projects/remesas/pantalla-2-validacion-requisitos.webp",
+                  alt: "Comparativa de la pantalla Validación de Requisitos: a la izquierda la versión anterior (AS-IS) y a la derecha la rediseñada (TO-BE).",
+                  ratio: "16 / 9",
+                  size: "1720 × 968 px",
+                },
+              },
+              {
+                name: "Datos del Envío",
+                asIs: "Monto y beneficiario diluidos entre múltiples campos sin jerarquía",
+                toBe: "Monto a entregar y nombre del beneficiario con mayor peso visual; botones de acción controlados por validación",
+                heuristics: ["Jerarquía visual y foco en la información crítica", "Prevención de errores"],
+                media: {
+                  label: "Datos del Envío: antes y después",
+                  src: "/assets/img/projects/remesas/pantalla-3-datos-envio.webp",
+                  alt: "Comparativa de la pantalla Datos del Envío: a la izquierda la versión anterior (AS-IS) y a la derecha la rediseñada (TO-BE).",
+                  ratio: "16 / 9",
+                  size: "1720 × 968 px",
+                },
+              },
+              {
+                name: "Datos del Beneficiario",
+                asIs: "Campos agrupados sin segmentación, alta carga cognitiva",
+                toBe: "Información organizada en 4 bloques claros (datos personales, dirección, identificación, datos del servicio)",
+                heuristics: ["Agrupación y jerarquía visual (Gestalt)", "Reconocimiento sobre recuerdo"],
+                media: {
+                  label: "Datos del Beneficiario: antes y después",
+                  src: "/assets/img/projects/remesas/pantalla-4-datos-beneficiario.webp",
+                  alt: "Comparativa de la pantalla Datos del Beneficiario: a la izquierda la versión anterior (AS-IS) y a la derecha la rediseñada (TO-BE).",
+                  ratio: "16 / 9",
+                  size: "1720 × 968 px",
+                },
+              },
+              {
+                name: "Transacción Exitosa",
+                asIs: "Confirmación genérica, sin guía sobre el paso siguiente",
+                toBe: "Modal con mensaje directo de acción (\"Entregue el efectivo y el ticket al cliente\") + validación explícita de impresión del ticket",
+                heuristics: ["Visibilidad del estado del sistema", "Guía explícita de acción"],
+                media: {
+                  label: "Transacción Exitosa: antes y después",
+                  src: "/assets/img/projects/remesas/pantalla-5-transaccion-exitosa.webp",
+                  alt: "Comparativa de la pantalla Transacción Exitosa: a la izquierda la versión anterior (AS-IS) y a la derecha la rediseñada (TO-BE).",
+                  ratio: "16 / 9",
+                  size: "1720 × 968 px",
+                },
+              },
+            ],
+          },
+          { type: "h3", text: "Sistema de Modales" },
+          {
+            type: "p",
+            text: "**Qué hice:** Más allá de las 5 pantallas, detecté que los modales y mensajes del sistema eran inconsistentes en tono, jerarquía y comportamiento entre XPOS y Delphi — dos tecnologías distintas conviviendo en el mismo flujo. OXXO ya tenía un lineamiento gráfico definido para XPOS, compartido en un PDF; mi trabajo fue adaptar ese lineamiento a Delphi, no crear uno desde cero. Me senté con los desarrolladores para identificar qué tema de Delphi era el más adecuado para reproducir la misma estructura que ya existía en el punto de venta (encabezado, mensaje principal, apoyo visual, acciones), incluyendo resolver la restricción de color (Delphi solo admite el formato VCL/BGR). El estándar adaptado cubre 6 tipologías: carga y procesamiento, validación y confirmación, advertencia y error, cancelación, mensajes informativos del proveedor (Western Union), e interacción con dispositivos (OCR, Caja Inteligente).",
+          },
+          {
+            type: "media",
+            items: [
+              {
+                label: "Tabla del sistema de modales: tipologías y pantalla actual vs. nueva",
+                src: "/assets/img/projects/remesas/sistema-modales.webp",
+                alt: "Tabla del sistema de modales con sus 6 tipologías y un ejemplo de pantalla actual frente a la nueva.",
+                ratio: "16 / 9",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "**Cómo lo validé:** Simplifiqué el modal de confirmación final — tenía tres botones (Sí, No, Cancelar); eliminé \"Cancelar\" por ser una acción duplicada, dejando una decisión binaria clara para reducir la carga del cajero en ese momento.",
+          },
+        ],
+      },
+      {
+        id: resultado,
+        title: "El resultado",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "**Validación cualitativa positiva** en pruebas controladas en tiendas piloto de OXXO, observadas a distancia por videollamada.",
+              "**Proceso colaborativo documentado:** los flujos se compartieron con personal operativo para retroalimentación directa desde el contexto real de uso, y los ajustes derivados refinaron las soluciones antes del cierre.",
+              "**Sin cifra de impacto citable:** el equipo, en general, nunca tuvo acceso a métricas específicas a nivel nacional — independientemente de mi salida del proyecto.",
+              "**Entregable de cierre formal:** documento de 32 páginas con AS-IS/TO-BE, heurísticas aplicadas y sistema de modales estandarizado, entregado a Grupo Ti México.",
+            ],
+          },
+        ],
+      },
+      {
+        id: aprendi,
+        title: "Lo que aprendí",
+        blocks: [
+          {
+            type: "p",
+            text: "**Cuando no hay canal directo con el usuario real, hay que crear uno propio.** Hacer mi propia investigación de campo como clienta (Mystery Shopper) —no solo confiar en lo que reportaba el Product Owner— confirmó los puntos de dolor ya conocidos y me reveló otros que quedaron fuera del alcance de este proyecto. La segunda lección fue de alcance: un modal aislado nunca es un problema aislado — al estandarizar los mensajes del sistema entre dos tecnologías distintas, entendí que la consistencia de un flujo vive tanto en las pantallas como en todo lo que las acompaña.",
+          },
+        ],
+      },
+    ],
+  },
+
+  autocobro: {
+    slug: "autocobro",
+    title: "Rediseño de Autocobro: un Look & Feel más atractivo y consistente",
+    eyebrow: "Nuevo lineamiento gráfico · Autocobro · OXXO / Grupo Ti México",
+    description:
+      "Rediseño del Look & Feel y la UI del autocobro (self-checkout) de OXXO: UI Kit tokenizado, formatos vertical y horizontal, 6 alertas de audio y un modal validado con 39 pruebas de usabilidad en Maze. En producción desde agosto de 2025.",
+    cardRole: "Dirigí el diseño del Look & Feel y la UI, co-desarrollé el UI Kit",
+    tags: [{ label: "Design System" }, { label: "Pruebas de usabilidad", sage: true }],
+    facts: [
+      { label: "Empresa", value: "Grupo Ti México (cliente OXXO)" },
+      { label: "Rol", value: "Dirigí el diseño del Look & Feel y la UI, co-desarrollé el UI Kit" },
+      { label: "Periodo", value: "Mi principal proyecto en GTIM, de forma continua desde febrero de 2023 hasta noviembre de 2025" },
+      {
+        label: "En producción",
+        value: "Desde antes de mi llegada; el nuevo Look & Feel salió en agosto de 2025 (release 298.0)",
+      },
+    ],
+    cover: {
+      label: "Portada del caso Autocobro",
+      src: "/assets/img/projects/autocobro/cover.webp",
+      alt: "Pantallas del nuevo Look & Feel del autocobro de OXXO en formato vertical y horizontal.",
+      ratio: "16 / 9",
+      size: "1920 × 1080 px",
+    },
+    card: { image: "/assets/img/projects/autocobro/card.jpg" },
+    sections: [
+      {
+        id: reto,
+        title: "El reto",
+        blocks: [
+          {
+            type: "p",
+            text: "OXXO opera sistemas de autocobro (self-checkout) en sucursales seleccionadas, enfocadas en tiendas turísticas y ubicaciones estratégicas. Después del MVP1 co-desarrollé un UI Kit para las versiones siguientes, lo que nos dio consistencia de diseño y lineamientos establecidos — esa base fue justo lo que facilitó ajustar el nuevo Look & Feel: al tener tokens y variables ya definidos en Figma, actualizar la nueva versión fue mucho más rápido. El backlog de esa nueva versión había ido acumulando necesidades con el tiempo, y el reto central era rediseñar el sistema completo sin romper la operación. Durante ese rediseño se identificaron varias áreas de mejora; una de ellas fue el modal de \"Resumen de compra\", que mostraba la cantidad y el monto de la compra **anterior** (pensado para que el colaborador detectara posibles robos), pero el siguiente cliente en la fila no tenía contexto de por qué aparecía esa información y no sabía cómo cerrarlo — justo el tipo de confusión que se traduce en filas más largas y más intervención de personal, lo contrario de lo que el autocobro busca.",
+          },
+        ],
+      },
+      {
+        id: "restricciones",
+        title: "Restricciones",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Fecha límite dura: el siguiente release salía el 8 de agosto de 2025 — si no se llegaba, había que esperar casi un mes al que seguía.",
+              "Había que llevar a la nueva versión todas las pantallas de las versiones anteriores (venta a menores, Fast Food, cobro de servicios) y adaptarlas a dos formatos, vertical y horizontal, con resoluciones diferentes.",
+              "Migración en paralelo de formato horizontal (original) a vertical (nuevo mobiliario) — sin modificar la lógica del flujo existente.",
+              "Incorporar alertas de sonido sin presupuesto para voces de terceros.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "mi-rol",
+        title: "Mi rol",
+        blocks: [
+          {
+            type: "p",
+            text: "Autocobro fue mi principal proyecto desde que entré a GTIM en febrero de 2023, aunque no el único. El equipo trabajaba bajo modelo Scrum: cada sprint tenía distintas historias según lo que tocara implementar, y así nombraban cada nueva implementación como un \"MVP\" — el autocobro ya estaba en producción cuando llegué. Participé en los MVPs siguientes, incluido el que incorporó el programa de lealtad, el menú de Fast Food y el cobro de servicios, antes de llegar al MVP4 + MVP4.1: el nuevo Look & Feel, en agosto de 2025, que es el foco de este caso. Fui responsable de diseño de Autocobro de forma continua hasta noviembre de 2025, con otros proyectos de punto de venta corriendo en paralelo. En el MVP4 dirigí el diseño del proyecto con tres desarrolladores ejecutando; mi compañera Sofi apoyaba en tareas puntuales cuando tenía espacio — las pruebas de usabilidad en Maze las hicimos juntas. Co-desarrollé el UI Kit con variables tokenizadas de color, tipografía y espaciado, además de piezas gráficas como iconografía y banners.",
+          },
+        ],
+      },
+      {
+        id: resolvi,
+        title: "Cómo lo resolví",
+        blocks: [
+          {
+            type: "p",
+            text: "Trabajamos en cascada durante los 6 meses de ideación y maduración del proyecto, basado en el backlog de necesidades de OXXO: se diseñaba, se validaba con el PO, y se mandaba a desarrollo guiado por las historias de cada sprint. Al final, pruebas de funcionamiento con QA y pruebas piloto en tiendas específicas — ahí fue donde detectamos el problema del modal de \"Resumen de compra\" que describo más abajo.",
+          },
+          { type: "h3", text: "1. Ideación" },
+          {
+            type: "p",
+            text: "**Benchmark — Qué hice:** Durante este proyecto el benchmark competitivo fue una herramienta que usé de forma recurrente, no solo para una decisión puntual: revisé los autocobros de Walmart, Soriana y Sam's Club para identificar patrones y la posición de elementos clave, como el botón de pagar — en los tres, abajo a la derecha, el más grande y visible del set — y así no rediseñar desde cero algo que el mercado ya tenía resuelto.",
+          },
+          {
+            type: "p",
+            text: "**Cómo lo validé:** Cuando el PO cuestionó por qué el botón de pagar iba abajo a la derecha (en e-commerce web suele ir arriba), sostuve la decisión con el benchmark y la Ley de Jakob: la gente ya trae un modelo mental de otros autocobros físicos, y diseñar contra ese modelo aumenta el error, no lo reduce. El botón se quedó ahí.",
+          },
+          {
+            type: "p",
+            text: "**Identificación de flujos — Qué hice:** Antes de pasar a diseño, armé una presentación para el PO con el análisis completo del flujo vigente: qué pantallas se iban a ver afectadas por la nueva versión vertical, qué limitantes técnicas existían y cómo se podía resolver cada punto. Ahí mismo identificamos en qué puntos del flujo iban a aparecer las nuevas alertas visuales y auditivas, buscando mantener la privacidad del cliente sin dejar de informar al colaborador (cajero) de lo que estaba pasando en todo momento.",
+          },
+          {
+            type: "media",
+            items: [
+              {
+                label: "Presentación para el PO: análisis de flujo, limitantes y pantallas afectadas por la versión vertical",
+                src: "/assets/img/projects/autocobro/presentacion-po.webp",
+                alt: "Diapositiva de la presentación para el Product Owner con el análisis del flujo vigente, las limitantes técnicas y las pantallas afectadas por la versión vertical.",
+                ratio: "16 / 9",
+                size: "1720 × 968 px",
+              },
+            ],
+          },
+          { type: "h3", text: "2. Diseño" },
+          {
+            type: "p",
+            text: "**General — Qué hice:** Analicé la propuesta que el equipo de OXXO ya tenía y busqué referencias visuales de la identidad de marca — solo contaba con el brand book: los colores de OXXO y sus lineamientos generales, nada más específico. Partiendo de esas referencias armé un vision board y presenté dos propuestas de lineamiento gráfico: una más simple, que migraba lo que ya existía con una perspectiva 2D; y otra en estilo 3D, que fue la elegida porque las referencias gráficas de marca que OXXO compartió apuntaban a evocar una percepción amigable y de conexión con el cliente. Hice una paleta de colores para la iconografía, tomando variantes para los colores primarios, secundarios, etc. Los materiales gráficos se crearon sobre una retícula para las ilustraciones; los íconos existentes se mantuvieron y diseñé los nuevos que hicieron falta.",
+          },
+          {
+            type: "media",
+            items: [
+              {
+                label: "UI Kit / Look & Feel nuevo: ilustraciones, paleta y componentes",
+                src: "/assets/img/projects/autocobro/ui-kit.webp",
+                alt: "UI Kit del nuevo Look & Feel del autocobro: ilustraciones en estilo 3D, paleta de color y componentes.",
+                ratio: "16 / 9",
+                size: "1720 × 968 px",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "**Alertas de audio — Qué hice:** Creé las alertas de mensaje hablado en Adobe Audition (para no usar voces de terceros sin derechos) y descargué de una librería de sonidos las alertas de confirmación y error. 6 alertas de audio se integraron a producción.",
+          },
+          {
+            type: "p",
+            text: "**GIFs de alerta — Qué hice:** También diseñé GIFs animados para las alertas que necesitaban captar la atención del colaborador de inmediato — como \"Ayuda\" y la validación de venta de productos restringidos a menores — para que el autocobro fuera más llamativo justo en esos puntos críticos del flujo.",
+          },
+          {
+            type: "media",
+            items: [
+              {
+                label: "Alerta animada: Ayuda / validación de venta restringida a menores",
+                src: "/assets/img/projects/autocobro/alertas.gif",
+                alt: "Alerta animada del autocobro que pide la ayuda del colaborador para validar la venta de un producto restringido a menores.",
+                ratio: "16 / 9",
+                size: "1720 × 968 px",
+              },
+            ],
+          },
+          { type: "h3", text: "3. Coordinación de áreas" },
+          {
+            type: "p",
+            text: "**Qué hice:** Documenté toda la entrega en un Excel maestro con antes/después de cada pantalla y links a Figma — se volvió la fuente única de información para que desarrollo y QA no tuvieran que preguntarme uno por uno — y compartí las especificaciones vía Figma Dev Mode con los tres desarrolladores.",
+          },
+          {
+            type: "media",
+            items: [
+              {
+                label: "Excel maestro de entrega: antes/después por pantalla y links a Figma",
+                src: "/assets/img/projects/autocobro/excel-maestro.webp",
+                alt: "Excel maestro de la entrega con el antes y después de cada pantalla y los links a Figma.",
+                ratio: "16 / 9",
+                size: "1720 × 968 px",
+              },
+            ],
+          },
+          { type: "h3", text: "4. El modal de \"Resumen de compra\"" },
+          {
+            type: "p",
+            text: "**Contexto:** Cuando se hicieron las pruebas piloto, identificamos que las personas se quedaban esperando mucho tiempo a que el modal se cerrara solo: tocaban la pantalla y no pasaba nada. Esto generó colas y tiempos de espera largos.",
+          },
+          {
+            type: "p",
+            text: "**Qué hice:** Junto con Sofi, validamos con 39 pruebas de usabilidad remotas en Maze, en 2 días, cuál de 3 variantes comunicaba mejor que había que tocar o escanear para continuar. Propuse la variante con una **X** para cerrar el modal, un patrón que se reconoce sin leer.",
+          },
+          {
+            type: "stats",
+            items: [
+              { value: "39", label: "pruebas de usabilidad remotas en Maze" },
+              { value: "2", label: "días para probar y presentar" },
+              { value: "3", label: "variantes de “Resumen de compra”" },
+            ],
+          },
+          {
+            type: "p",
+            text: "**Validación — Prueba de usabilidad:** Fue la ganadora, pero no sin iterar — los mapas de calor mostraron que 7 de 13 usuarios tocaban el total y el número de artículos creyendo que eran botones. Eliminé el contorno amarillo que esos elementos compartían con los botones de acción y, junto con desarrollo, acordamos que todo el modal funcionara como zona de cierre.",
+          },
+          {
+            type: "media",
+            items: [
+              {
+                label: "Las 3 variantes de \"Resumen de compra\" probadas en Maze",
+                src: "/assets/img/projects/autocobro/variantes-maze.webp",
+                alt: "Las tres variantes de la pantalla “Resumen de compra” probadas en Maze, una junto a otra.",
+                ratio: "4 / 3",
+                size: "840 × 630 px",
+              },
+              {
+                label: "El mismo diseño en formato vertical y horizontal",
+                src: "/assets/img/projects/autocobro/vertical-horizontal.webp",
+                alt: "Comparación lado a lado del mismo diseño en formato de pantalla vertical y horizontal.",
+                ratio: "4 / 3",
+                size: "840 × 630 px",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "una-decision",
+        title: "Una decisión que no salió como yo quería",
+        blocks: [
+          {
+            type: "p",
+            text: "Un modal le pedía al cliente dos decisiones a la vez: si tenía tarjeta Spin y cómo identificarse (tarjeta física o celular). Yo quería separarlas en dos pasos para bajar la carga cognitiva — el cliente de autocobro, a diferencia del cajero, no tiene a nadie que le dé contexto en el momento. El PO priorizó menos clics, un criterio interno de OXXO, y la decisión se quedó en un solo paso.",
+          },
+          {
+            type: "p",
+            text: "**Qué cambié en su lugar:** ya que no se separó el paso, mejoré lo que sí podía controlar — jerarquía visual, proximidad entre los dos grupos de opciones, e iconos descriptivos para que cada decisión se leyera como un bloque distinto, no como una sola pregunta larga.",
+          },
+          {
+            type: "p",
+            text: "**Si lo volviera a hacer:** llegaría con datos, no solo con el argumento de carga cognitiva. Una prueba rápida comparando ambas versiones (un paso vs. dos) habría dado al PO algo más concreto que medir contra \"menos clics\", en vez de dejarlo como una preferencia de criterio contra otra.",
+          },
+        ],
+      },
+      {
+        id: resultado,
+        title: "El resultado",
+        blocks: [
+          {
+            type: "stats",
+            items: [
+              { value: "14 s", label: "con la X, frente a 17 s en promedio de las otras variantes" },
+              { value: "6", label: "alertas de audio en producción" },
+            ],
+          },
+          {
+            type: "list",
+            items: [
+              "**Validación directa en tienda piloto:** los usuarios ya no tocaron fuera del modal ni confundieron la zona de precios con botones.",
+              "**6 alertas de audio en producción**, con guion propio para evitar derechos de voz de terceros.",
+              "**Comprensión empatada entre las 3 variantes probadas;** la opción de la X no era la más fácil de entender, pero sí la más rápida de ejecutar (14s frente a 17s en promedio de las otras) — el PO priorizó esa velocidad para reducir las filas en caja.",
+              "**OXXO adoptó el UI Kit maestro** como base de su nuevo lineamiento visual, y el proyecto salió en la fecha límite.",
+            ],
+          },
+        ],
+      },
+      {
+        id: aprendi,
+        title: "Lo que aprendí",
+        blocks: [
+          {
+            type: "p",
+            text: "**Un patrón no es solo visual — a veces hay que ganárselo con datos, no con el argumento correcto.** La lección más clara del proyecto fue la importancia de ser muy explícita en las instrucciones de las pruebas de usabilidad, para no introducir sesgos en los resultados. La segunda, más honesta, viene del modal de la tarjeta Spin: cuando mi argumento de carga cognitiva no fue suficiente frente al criterio del PO, entendí que la evidencia específica pesa más que la razón general — es la misma lógica que después usé, con éxito, para defender la posición del botón de pagar con el benchmark de Walmart, Soriana y Sam's.",
+          },
+        ],
+      },
+    ],
+  },
+
+  "buen-fin": {
+    slug: "buen-fin",
+    title: "+3,905% de revenue con una landing categorizada",
+    eyebrow: "Buen Fin 2019 · Best Buy México",
+    description:
+      "Diseño y desarrollo de la landing de Buen Fin de Best Buy México: +3,905% de revenue en 2019 y +60% en 2020, separando cada categoría en su propia landing con productos complementarios.",
+    cardRole: "Diseñadora y desarrolladora web",
+    tags: [{ label: "E-commerce" }, { label: "Diseño + código" }],
+    facts: [
+      { label: "Empresa", value: "Best Buy México (la filial mexicana, que ya no opera)" },
+      { label: "Rol", value: "Diseñadora y desarrolladora web — diseño y desarrollo propios" },
+      { label: "A cargo", value: "De la landing en 2019 y 2020" },
+    ],
+    cover: {
+      label: "Portada del caso Buen Fin",
+      src: "/assets/img/projects/buen-fin/cover.webp",
+      alt: "Landing de Buen Fin 2019 de Best Buy México con el carrusel de mejores ofertas.",
+      ratio: "16 / 9",
+      size: "1920 × 1080 px",
+    },
+    card: { image: "/assets/img/projects/buen-fin/card.jpg" },
+    sections: [
+      {
+        id: reto,
+        title: "El reto",
+        blocks: [
+          {
+            type: "p",
+            text: "El Buen Fin es la campaña de e-commerce más grande del año en México — equivalente al Black Friday, pero de varios días. Cualquier decisión en la landing tiene un impacto amplificado por el volumen de tráfico de temporada. Antes de 2018, la URL de la campaña cambiaba cada año, lo que impedía medir o comparar el desempeño histórico de una edición a otra.",
+          },
+        ],
+      },
+      {
+        id: "restricciones",
+        title: "Restricciones",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Sin URL fija ni medición histórica antes de 2018 — no había con qué comparar el desempeño.",
+              "Sin mentor ni título de UX todavía — tomé Buen Fin sola, apoyándome en la metodología que estaba explorando por mi cuenta, con meetups e información en internet.",
+              "Dos perfiles de usuario distintos a atender en la misma landing: quienes ya sabían qué producto querían, y quienes solo buscaban aprovechar ofertas.",
+              "Construcción propia: wireframes → artes en Photoshop → prototipo en Adobe XD → código (HTML/CSS/JS) sobre el CMS propio de Best Buy, reutilizando widgets ya aprobados para evitar vulnerabilidades.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "mi-rol",
+        title: "Mi rol",
+        blocks: [
+          {
+            type: "p",
+            text: "**2018:** participé junto con mi jefe en fijar la URL de la campaña de forma permanente e implementar GTM y SEO, para poder medir resultados a futuro.",
+          },
+          {
+            type: "p",
+            text: "**2019 en adelante:** cuando mi jefe se fue, yo era quien más conocía la plataforma, y el reemplazo apenas había llegado — como ya había sacado adelante el Hot Sale antes, me dieron la confianza para tomar Buen Fin a mi cargo por completo: diseño, prototipado y desarrollo.",
+          },
+        ],
+      },
+      {
+        id: resolvi,
+        title: "Cómo lo resolví",
+        blocks: [
+          { type: "h3", text: "1. Buen Fin 2019" },
+          {
+            type: "p",
+            text: "**Qué hice:** Construí la landing para los dos perfiles de usuario a la vez: arriba, un carrusel de mejores ofertas para quien solo buscaba aprovechar descuentos, rotado cada día conforme se agotaba el inventario; abajo, categorización por tipo de producto para quien ya sabía qué quería comprar. Implementé también la campaña anticipada \"best fin\", definida por Marketing.",
+          },
+          {
+            type: "p",
+            text: "**Cómo lo validé:** Con Marketing identificamos los dos perfiles antes de diseñar, y el carrusel se ajustaba en vivo según el inventario real disponible cada día de la campaña.",
+          },
+          {
+            type: "media",
+            items: [
+              {
+                label: "Landing Buen Fin 2019: vista completa con el carrusel superior y la categorización por producto",
+                src: "/assets/img/projects/buen-fin/landing-2019.webp",
+                alt: "Landing de Buen Fin 2019 de Best Buy México: carrusel de mejores ofertas arriba y categorización por tipo de producto abajo.",
+                ratio: "16 / 9",
+                size: "1720 × 968 px",
+              },
+            ],
+          },
+          { type: "h3", text: "2. Buen Fin 2020" },
+          {
+            type: "p",
+            text: "**Qué hice:** La landing con las ofertas solo vivía mientras duraba la campaña — de ahí saqué el análisis de Hotjar, correspondiente a ese periodo. El resto del año se apagaban las promociones y solo quedaba el SEO para mantener la página viva, normalmente con un mensaje agradeciendo a la clientela el buen resultado del año anterior y anticipando nuevas ofertas. Con un año de comportamiento real en Hotjar, vi que el carrusel era lo primero en lo que la gente daba clic, pero las ofertas complementarias (de mejor margen para el negocio) se perdían para quienes ya sabían qué comprar. Separé cada categoría en su propia landing hija (ej. bestbuy-pantallas), coloqué los productos complementarios (attach) directamente dentro de esas promociones por categoría, y agregué un timer de urgencia.",
+          },
+          {
+            type: "media",
+            items: [
+              {
+                label: "Landing Buen Fin 2020: vista completa",
+                src: "/assets/img/projects/buen-fin/landing-2020.webp",
+                alt: "Landing de Buen Fin 2020 de Best Buy México con las categorías separadas en landings hijas y el timer de urgencia.",
+                ratio: "16 / 9",
+                size: "1720 × 968 px",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: resultado,
+        title: "El resultado",
+        blocks: [
+          {
+            type: "stats",
+            caption: "2019 vs. 2018",
+            items: [
+              { value: "+3,905%", label: "de revenue" },
+              { value: "+98%", label: "de tráfico orgánico" },
+            ],
+          },
+          {
+            type: "stats",
+            caption: "2020 vs. 2019",
+            items: [
+              { value: "+60%", label: "de revenue" },
+              { value: "+150%", label: "de sesiones" },
+            ],
+          },
+          {
+            type: "list",
+            items: [
+              "**2019:** +3,905% de revenue y +98% de tráfico orgánico frente al año anterior. Ese tráfico orgánico representó ~3.1% del revenue total de la landing.",
+              "**2020:** +60% de revenue y +150% de sesiones frente a 2019, atribuidos a la separación en landings por categoría y a la estrategia de colocar productos complementarios en las promociones.",
+            ],
+          },
+          {
+            type: "note",
+            text: "Son resultados de dos años distintos, cada uno medido contra el año inmediato anterior — no se suman entre sí.",
+          },
+          {
+            type: "list",
+            items: ["Coordiné operativamente con el equipo de Best Buy USA el tema de URL y SEO."],
+          },
+        ],
+      },
+      {
+        id: aprendi,
+        title: "Lo que aprendí",
+        blocks: [
+          {
+            type: "p",
+            text: "**Sostener un resultado y hacerlo crecer es distinto a tener un solo golpe de suerte.** 2019 fue mi primera campaña completamente sola — días sin dormir bien, pero muy satisfactorio ver el resultado. Lo que más valoro en retrospectiva es lo que vino después: en 2020, en vez de repetir la fórmula que ya había funcionado, usé datos de comportamiento real para cuestionarla y evolucionarla. Curiosamente, fue en Best Buy donde conocí a Sofi — la misma compañera con la que, años después, validaría las pruebas de usabilidad de Autocobro en GTIM.",
+          },
+        ],
+      },
+    ],
+  },
+
+  "tienda-novartis": {
+    slug: "tienda-novartis",
+    title: "De un sitio visualmente inconsistente a una experiencia que comunica lo que el cliente necesita saber",
+    eyebrow: "Tienda Novartis · Novartis",
+    description:
+      "Diagnóstico continuo de la Tienda Novartis: un UI Kit que unificó la identidad visual del sitio con la de Novartis y una comunicación del proceso de facturación que bajó las quejas en el Call Center.",
+    cardRole: "Web and UX Expert, Digital Hub",
+    tags: [{ label: "Diagnóstico UX" }, { label: "Salud", sage: true }],
+    facts: [
+      { label: "Empresa", value: "Novartis (Tienda Novartis, e-commerce de medicamentos)" },
+      { label: "Rol", value: "Web and UX Expert, Digital Hub, equipo de Transformación Digital" },
+      { label: "Periodo", value: "Responsabilidad continua durante toda mi estancia, 2021–2022" },
+    ],
+    cover: {
+      label: "Portada del caso Tienda Novartis",
+      src: "/assets/img/projects/tienda-novartis/cover.webp",
+      alt: "Sitio de la Tienda Novartis con los medicamentos organizados por especialidad.",
+      ratio: "16 / 9",
+      size: "1920 × 1080 px",
+    },
+    card: { image: "/assets/img/projects/tienda-novartis/card.jpg" },
+    sections: [
+      {
+        id: reto,
+        title: "El reto",
+        blocks: [
+          {
+            type: "p",
+            text: "La Tienda Novartis elimina intermediarios en la compra de medicamentos — muchos de ellos costosos y cubiertos por aseguradoras que piden la factura para trámites de reembolso. Ahí, tanto la claridad visual del sitio como la comunicación del proceso de facturación son piezas críticas para la confianza del cliente. Estuve a cargo de la calidad de esa experiencia durante todo mi paso por Novartis, con dos diagnósticos reales en momentos distintos: al inicio, un sitio con inconsistencia visual (colores, tipografía, botones, contraste); más adelante, un proceso de facturación que nunca se comunicaba al cliente y que se había vuelto una de las quejas más frecuentes del Call Center.",
+          },
+        ],
+      },
+      {
+        id: "restricciones",
+        title: "Restricciones",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "El sitio lo gestionaba un tercero (primero Farmalisto, después BNN para artes) — yo diagnosticaba y dirigía, no ejecutaba directamente el código ni los artes finales.",
+              "Todo cambio debía cumplir con la regulación de COFEPRIS — por ejemplo, la categorización de medicamentos por especialidad tenía que evitar que el sitio sugiriera automedicación.",
+              "La emisión de la factura dependía de un proceso técnico fijo (solo se podía emitir 24 horas después de la entrega, por política de devoluciones) que no se podía cambiar — la solución tenía que ser de comunicación, no de proceso.",
+              "Carga de trabajo en paralelo: al mismo tiempo era responsable de Medforum y de las landings de social media de áreas terapéuticas, lo que eventualmente me llevó a delegar la ejecución de las mejoras de la tienda.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "mi-rol",
+        title: "Mi rol",
+        blocks: [
+          {
+            type: "p",
+            text: "Fui Web and UX Expert, Digital Hub, dentro del equipo de Transformación Digital de Novartis, reportando a la Digital and E-Commerce Manager. Responsable de asegurar la calidad de la experiencia de Tienda Novartis a lo largo de toda mi estancia (2021–2022), haciendo diagnóstico continuo y dirigiendo a las agencias externas que ejecutaban. A medida que mi carga de trabajo creció, propuse a mi jefa delegar la ejecución de las mejoras de la tienda y quedarme en coordinación y supervisión — dando seguimiento por correo a cada cambio, con su estado actual y el esperado.",
+          },
+        ],
+      },
+      {
+        id: resolvi,
+        title: "Cómo lo resolví",
+        blocks: [
+          { type: "h3", text: "1. Diagnóstico visual y sistema de diseño (inicio de 2021)" },
+          {
+            type: "p",
+            text: "**Qué hice:** Al iniciar en Novartis, mapeé las 10 URLs de contenido del sitio (programa de lealtad, aviso de privacidad, términos y condiciones, página de producto, registro y proceso de compra) en un Excel con capturas de pantalla y comentarios por página, apoyándome en heurísticas y reglas de accesibilidad — y además hice yo misma una compra real como clienta para revisar consistencia visual, accesibilidad y SEO de principio a fin.",
+          },
+          {
+            type: "media",
+            items: [
+              {
+                label: "Excel de diagnóstico “Mejoras del sitio Parte 1”: capturas y hallazgos por URL",
+                src: "/assets/img/projects/tienda-novartis/mejoras-parte-1.webp",
+                alt: "Excel de diagnóstico “Mejoras del sitio Parte 1” con capturas de pantalla y hallazgos por cada URL del sitio.",
+                ratio: "16 / 9",
+                size: "1720 × 968 px",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "**Cómo lo validé:** Presenté el diagnóstico primero a mi jefa, quien me respaldó para presentarlo directamente a Farmalisto y que implementaran las mejoras. Entre los hallazgos: paleta de colores no institucional, botones construidos con imágenes en vez de clases CSS, cuatro tipografías conviviendo en el sitio (Montserrat, Arial, Open Sans) en vez de la definida institucionalmente (Averta), uso inconsistente de texto en naranja para resaltar contenido, descripciones de producto compitiendo visualmente con el título, y textos encimados en mobile. Prioricé lo que bloqueaba el flujo de compra en desktop y mobile — en particular, la falta de contraste en el precio y el carrito, algo especialmente crítico en un sitio que vendía medicamentos oftalmológicos — y dejé para después mejoras menores como las descripciones de producto. En mi compra real también encontré una inconsistencia de términos: \"transporte\" en vez de \"envío\", la palabra con la que el usuario en México conecta más.",
+          },
+          {
+            type: "media",
+            items: [
+              {
+                label: "Antes y después del sitio: paleta, tipografía, botones y contraste en precio y carrito",
+                src: "/assets/img/projects/tienda-novartis/antes-despues.webp",
+                alt: "Capturas del sitio antes y después que muestran los hallazgos: paleta de color, tipografía, botones y contraste en el precio y el carrito.",
+                ratio: "16 / 9",
+                size: "1720 × 968 px",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "**Qué hice (UI Kit):** Con estos hallazgos construí un UI Kit, primero en Adobe XD bajando los tokens de la identidad de Novartis, y lo migré a Figma cuando Farmalisto me indicó que no usaba Adobe XD, para facilitarles la implementación. Trabajé de cerca con el equipo de compliance para que propuestas como la categorización de medicamentos por especialidad cumplieran con COFEPRIS sin sugerir automedicación.",
+          },
+          { type: "h3", text: "2. Diagnóstico de facturación no comunicada" },
+          {
+            type: "p",
+            text: "**Qué hice:** La revisión mensual de llamadas al Call Center —una práctica recurrente, no un hallazgo aislado— mostró que la facturación era la queja recurrente. Mapeé el flujo de compra tal como estaba (AS IS) con capturas paso a paso y detecté que en ningún punto del proceso se comunicaba que la factura llegaba después de la entrega. Le pregunté directamente a Farmalisto, quien me explicó el proceso técnico real: la factura solo podía emitirse hasta 24 horas después de la entrega, por política de devoluciones — pero esa lógica nunca se comunicaba al cliente.",
+          },
+          {
+            type: "p",
+            text: "**Cómo lo resolví:** Llevé el hallazgo con mi jefa a Farmalisto para comunicarlo en el correo de confirmación y agregarlo a la sección de Ayuda, que ya existía en el sitio. Trabajé de la mano con la persona de contenido del equipo para redactar esos textos — yo identifiqué la necesidad y dirigí la implementación con la agencia; los textos los creamos juntas.",
+          },
+        ],
+      },
+      {
+        id: "los-limites",
+        title: "Los límites de dirigir sin ejecutar",
+        blocks: [
+          {
+            type: "p",
+            text: "Cuando mi carga de gestión creció, propuse que la agencia (ya BNN) hiciera un análisis de UX/UI más profundo para un rediseño completo del flujo de compra. Coordiné el inicio de ese trabajo, pero no lo vi concluido — no puedo decir que yo lo diseñé, solo puse la primera piedra, porque pasó tiempo antes de ver los resultados y yo ya no estaba para verlo terminado.",
+          },
+        ],
+      },
+      {
+        id: resultado,
+        title: "El resultado",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "**Farmalisto implementó el UI Kit completo**, que unificó la identidad visual del sitio con la de Novartis y sirvió de base para el refresh posterior del look & feel.",
+              "**La facturación bajó gradualmente** de estar entre las primeras quejas del Call Center a ocupar posiciones intermedias, en las revisiones mensuales de llamadas — y el Call Center empezó a resolver esas consultas redirigiendo a los clientes a la sección de Ayuda.",
+              "**Hoy el sitio organiza los medicamentos por especialidad** — una categorización que se construyó en conjunto con la investigación de BNN, y a la que yo solo di seguimiento, aunque el hilo inicial de alinearla con compliance sí fue mío.",
+            ],
+          },
+        ],
+      },
+      {
+        id: aprendi,
+        title: "Lo que aprendí",
+        blocks: [
+          {
+            type: "p",
+            text: "**Antes de proponer una solución, valido el problema de primera mano.** En Remesas fue como clienta en tienda; aquí, haciendo yo misma una compra real en Tienda Novartis para encontrar fallas de contraste y terminología que un reporte o una revisión de pantallas no necesariamente hubiera mostrado — es un instinto que reconozco como propio y constante: no quedarme con lo que reportan terceros si puedo validarlo yo misma. La lección más honesta es sobre los límites de dirigir sin ejecutar: cuando mi carga de gestión creció y la cuenta pasó a BNN para el rediseño más profundo, mi contribución real fue diagnosticar y poner en marcha ese trabajo — no diseñarlo ni verlo terminado, y lo reconozco sin intentar apropiarme del resultado final.",
+          },
+        ],
+      },
+    ],
+  },
+};
+
+// Orden circular: Remesas → Autocobro → Buen Fin → Tienda Novartis → Remesas
+// Orden de las tarjetas en el Home (01–04) y de la navegación anterior/siguiente entre casos

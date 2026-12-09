@@ -2,7 +2,7 @@
 // ilustraciones). Todas son decorativas: aria-hidden y sin texto.
 // Cada trazo usa pathLength="1" para poder "dibujarse" con stroke-dashoffset.
 
-import type { SkillIcon } from "@/content/home";
+import type { SkillIcon } from "@/content/types";
 
 type P = { className?: string };
 const svg = {

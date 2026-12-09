@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { neighbors, type Block, type CaseStudy as Case } from "@/content/cases";
-import { contact } from "@/content/home";
+import { mailto, neighbors, path } from "@/content/site";
+import type { Block, CaseStudy as Case, Lang } from "@/content/types";
+import { t, type UI } from "@/content/ui";
 import { ArrowLeft, ArrowRight, Mail } from "./Icons";
 import { Branch, Underline } from "./Strokes";
+import { ScreensCarousel } from "./ScreensCarousel";
 import { Dotted, MediaSlot, Rich, StatBlock, Tags } from "./ui";
 
-function Blocks({ blocks }: { blocks: Block[] }) {
+function Blocks({ blocks, lang, ui }: { blocks: Block[]; lang: Lang; ui: UI }) {
   return (
     <>
       {blocks.map((b, i) => {
@@ -28,7 +30,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
             return (
               <div key={i} className={`my-12 grid gap-6 ${b.items.length > 1 ? "md:grid-cols-2" : ""}`}>
                 {b.items.map((m) => (
-                  <MediaSlot key={m.src} media={m} />
+                  <MediaSlot key={m.src} media={m} lang={lang} />
                 ))}
               </div>
             );
@@ -37,6 +39,78 @@ function Blocks({ blocks }: { blocks: Block[] }) {
               <p key={i} className="reveal mt-6 max-w-[68ch] border-l-2 border-accent pl-4 text-base italic text-ink-2">
                 {b.text}
               </p>
+            );
+          case "quote":
+            return (
+              <figure key={i} className="reveal mb-10 border-l-2 border-accent pl-6">
+                <blockquote className="display text-[clamp(1.4rem,1.1rem+1vw,1.9rem)] leading-snug text-ink">
+                  <p>“{b.text}”</p>
+                </blockquote>
+                <figcaption className="eyebrow mt-3">{b.cite}</figcaption>
+              </figure>
+            );
+          case "list":
+            return (
+              <ul key={i} className="reveal prose-case mt-5 grid gap-4 first:mt-0">
+                {b.items.map((item) => (
+                  <li key={item} className="relative pl-6">
+                    <span aria-hidden="true" className="absolute left-0 top-[0.7em] size-1.5 rounded-full bg-accent" />
+                    <Rich text={item} />
+                  </li>
+                ))}
+              </ul>
+            );
+          case "screens":
+            return (
+              <ScreensCarousel
+                key={i}
+                label={b.label}
+                names={b.items.map((s) => s.name)}
+                prevLabel={ui.screens.prevLabel}
+                nextLabel={ui.screens.nextLabel}
+                slideWord={ui.screens.slideWord}
+                ofWord={ui.screens.of}
+                carouselWord={ui.screens.carousel}
+                slideRole={ui.screens.slide}
+              >
+                {b.items.map((s, j) => (
+                  <article key={s.name} className="card flex h-full flex-col overflow-hidden">
+                    <div className="p-3">
+                      <MediaSlot media={s.media} lang={lang} reveal={false} caption={false} />
+                    </div>
+                    <div className="grid gap-5 px-6 pb-7 pt-3 md:px-8">
+                      <h4 className="display text-[1.35rem] leading-tight">
+                        <span className="eyebrow mr-3 text-accent" aria-hidden="true">
+                          {String(j + 1).padStart(2, "0")}
+                        </span>
+                        {s.name}
+                      </h4>
+                      <dl className="grid gap-5 md:grid-cols-2 md:gap-8">
+                        <div className="grid content-start gap-1">
+                          <dt className="eyebrow text-[0.72rem]">{ui.screens.problem}</dt>
+                          <dd className="text-base text-ink-2">{s.asIs}</dd>
+                        </div>
+                        <div className="grid content-start gap-1">
+                          <dt className="eyebrow text-[0.72rem]">{ui.screens.solution}</dt>
+                          <dd className="text-base">{s.toBe}</dd>
+                        </div>
+                        <div className="grid gap-2 md:col-span-2">
+                          <dt className="eyebrow text-[0.72rem]">{ui.screens.heuristics}</dt>
+                          <dd>
+                            <ul className="flex flex-wrap gap-2">
+                              {s.heuristics.map((h) => (
+                                <li key={h} className="tag tag-sage normal-case tracking-normal">
+                                  {h}
+                                </li>
+                              ))}
+                            </ul>
+                          </dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </article>
+                ))}
+              </ScreensCarousel>
             );
           case "timeline":
             return (
@@ -65,8 +139,10 @@ function Blocks({ blocks }: { blocks: Block[] }) {
   );
 }
 
-export default function CaseStudy({ data }: { data: Case }) {
-  const { prev, next } = neighbors(data.slug);
+export default function CaseStudy({ data, lang }: { data: Case; lang: Lang }) {
+  const { prev, next } = neighbors(lang, data.slug);
+  const ui = t(lang);
+  const home = path(lang, "/");
 
   return (
     <>
@@ -74,14 +150,14 @@ export default function CaseStudy({ data }: { data: Case }) {
       <section className="relative overflow-hidden pt-28 md:pt-36" aria-labelledby="titulo-caso">
         <Branch className="parallax draw draw-scroll pointer-events-none absolute -right-6 top-20 hidden h-80 w-40 lg:block" />
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10">
-          <nav aria-label="Migas de pan" className="mb-10">
+          <nav aria-label={ui.caseStudy.breadcrumb} className="mb-10">
             <ol className="eyebrow flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/" className="link-inline normal-case tracking-normal">Inicio</Link>
+                <Link href={home} className="link-inline normal-case tracking-normal">{ui.caseStudy.home}</Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href="/#proyectos" className="link-inline normal-case tracking-normal">Proyectos</Link>
+                <Link href={`${home}#proyectos`} className="link-inline normal-case tracking-normal">{ui.caseStudy.projects}</Link>
               </li>
               <li aria-hidden="true">/</li>
               <li aria-current="page" className="normal-case tracking-normal text-ink">
@@ -91,26 +167,31 @@ export default function CaseStudy({ data }: { data: Case }) {
           </nav>
 
           <p className="eyebrow reveal mb-5">{data.eyebrow}</p>
-          <h1 id="titulo-caso" className="display h1-case reveal max-w-[18ch]">
+          <h1 id="titulo-caso" className="display h1-case reveal max-w-[24ch] text-balance">
             <Dotted text={data.title} />
           </h1>
           <Underline className="draw reveal mt-4 h-5 w-48 md:w-72" />
 
-          {/* Ficha rápida: bento de datos */}
-          <div className="mt-12 grid gap-4 lg:grid-cols-[1fr_1.4fr]">
-            <div className="card reveal flex flex-col gap-6 p-6 md:p-8">
-              <h2 className="eyebrow">Ficha rápida</h2>
-              <dl className="grid gap-5">
-                {data.facts.map((f) => (
-                  <div key={f.label} className="grid gap-1 border-b border-line pb-4 last:border-0 last:pb-0">
-                    <dt className="eyebrow text-[0.72rem]">{f.label}</dt>
-                    <dd className="text-base">{f.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <Tags tags={data.tags} />
+          {/* Portada a lo ancho de las 12 columnas */}
+          <MediaSlot media={data.cover} lang={lang} className="mt-12" />
+
+          {/* Ficha rápida debajo: un dato por columna en escritorio */}
+          <div className="card reveal mt-4 flex flex-col gap-6 p-6 md:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h2 className="eyebrow">{ui.caseStudy.facts}</h2>
+              <Tags tags={data.tags} label={ui.caseStudy.tags} />
             </div>
-            <MediaSlot media={data.cover} className="[&_.media-slot]:flex-1 [&_.media-slot]:min-h-64 [&_.media-slot]:aspect-auto!" />
+            <dl className={`grid gap-5 sm:grid-cols-2 lg:gap-0 ${data.facts.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+              {data.facts.map((f) => (
+                <div
+                  key={f.label}
+                  className="grid content-start gap-1 border-line max-lg:border-b max-lg:pb-4 max-lg:last:border-0 max-lg:last:pb-0 lg:border-l lg:px-6 lg:first:border-l-0 lg:first:pl-0"
+                >
+                  <dt className="eyebrow text-[0.72rem]">{f.label}</dt>
+                  <dd className="text-base">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
@@ -124,7 +205,7 @@ export default function CaseStudy({ data }: { data: Case }) {
               key={s.id}
               id={s.id}
               aria-labelledby={`h-${s.id}`}
-              className="grid gap-6 border-t border-mist py-16 md:grid-cols-[minmax(10rem,16rem)_1fr] md:gap-12 md:py-24 first:mt-20"
+              className="grid gap-6 border-t border-mist py-16 md:grid-cols-[minmax(10rem,16rem)_minmax(0,1fr)] md:gap-12 md:py-24 first:mt-20"
             >
               <div className="md:sticky md:top-28 md:self-start">
                 <p className="eyebrow mb-3 text-accent" aria-hidden="true">
@@ -134,7 +215,7 @@ export default function CaseStudy({ data }: { data: Case }) {
                   <Dotted text={s.title} />
                 </h2>
               </div>
-              <div className={isLesson ? "card reveal relative p-7 md:p-10" : ""}>
+              <div className={`min-w-0 ${isLesson ? "card reveal relative p-7 md:p-10" : ""}`}>
                 {isLesson && (
                   <span
                     aria-hidden="true"
@@ -144,7 +225,7 @@ export default function CaseStudy({ data }: { data: Case }) {
                   </span>
                 )}
                 <div className={isLesson ? "[&_p]:text-[clamp(1.2rem,1.1rem+0.5vw,1.4rem)] [&_p]:leading-[1.55] [&_p]:text-ink" : ""}>
-                  <Blocks blocks={s.blocks} />
+                  <Blocks blocks={s.blocks} lang={lang} ui={ui} />
                 </div>
               </div>
             </section>
@@ -155,21 +236,21 @@ export default function CaseStudy({ data }: { data: Case }) {
       {/* Otros proyectos + CTA */}
       <section aria-labelledby="otros" className="mx-auto max-w-[1240px] px-4 pb-24 sm:px-6 lg:px-10">
         <h2 id="otros" className="eyebrow mb-6 border-t border-mist pt-10">
-          Otros proyectos
+          {ui.caseStudy.more}
         </h2>
         <div className="grid gap-4 md:grid-cols-2">
           {[
-            { c: prev, dir: "Anterior", Icon: ArrowLeft },
-            { c: next, dir: "Siguiente", Icon: ArrowRight },
+            { c: prev, dir: "prev" as const, Icon: ArrowLeft },
+            { c: next, dir: "next" as const, Icon: ArrowRight },
           ].map(({ c, dir, Icon }) => (
-            <article key={dir} className={`card card-link reveal relative flex flex-col gap-3 p-6 md:p-8 ${dir === "Siguiente" ? "md:items-end md:text-right" : ""}`}>
+            <article key={dir} className={`card card-link reveal relative flex flex-col gap-3 p-6 md:p-8 ${dir === "next" ? "md:items-end md:text-right" : ""}`}>
               <p className="eyebrow flex items-center gap-2">
-                {dir === "Anterior" && <Icon className="arrow" />}
-                {dir}
-                {dir === "Siguiente" && <Icon className="arrow" />}
+                {dir === "prev" && <Icon className="arrow" />}
+                {ui.caseStudy[dir]}
+                {dir === "next" && <Icon className="arrow" />}
               </p>
               <h3 className="display h3">
-                <Link href={`/${c.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
+                <Link href={path(lang, `/${c.slug}`)} className="after:absolute after:inset-0 focus-visible:outline-none">
                   {c.title}
                 </Link>
               </h3>
@@ -180,11 +261,12 @@ export default function CaseStudy({ data }: { data: Case }) {
 
         <div className="card reveal mt-4 flex flex-col items-start gap-6 p-8 md:flex-row md:items-center md:justify-between md:p-10">
           <p className="display text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)]">
-            ¿Te gustó lo que viste<span className="dot">?</span>
+            {ui.caseStudy.ctaTitle}
+            <span className="dot">?</span>
           </p>
-          <a href={contact.mailto} className="btn btn-primary">
+          <a href={mailto(lang)} className="btn btn-primary">
             <Mail />
-            Escríbeme
+            {ui.caseStudy.cta}
           </a>
         </div>
       </section>

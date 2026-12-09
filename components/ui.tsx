@@ -1,8 +1,10 @@
 import Link from "next/link";
-import type { Media, Stat, CaseStudy } from "@/content/cases";
-import type { SkillIcon } from "@/content/home";
 import Image from "next/image";
+import { path } from "@/content/site";
+import type { CaseStudy, Lang, Media, SkillIcon, Stat } from "@/content/types";
+import { t } from "@/content/ui";
 import { ArrowRight } from "./Icons";
+import { CoverVideo } from "./CoverVideo";
 import { ToolIcon } from "./Strokes";
 
 /** Renderiza **negritas** dentro de un texto plano */
@@ -29,21 +31,70 @@ export function Dotted({ text, mark = "." }: { text: string; mark?: string }) {
 }
 
 /** Espacio reservado de imagen: reserva aspect-ratio y documenta ruta + alt */
-export function MediaSlot({ media, className = "" }: { media: Media; className?: string }) {
+export function MediaSlot({
+  media,
+  lang,
+  className = "",
+  reveal = true,
+  caption = true,
+}: {
+  media: Media;
+  lang: Lang;
+  className?: string;
+  /** false dentro de un carrusel: las diapositivas fuera de pantalla no deben quedar ocultas */
+  reveal?: boolean;
+  caption?: boolean;
+}) {
+  const ui = t(lang);
+  const fig = `${reveal ? "reveal " : ""}flex flex-col ${className}`;
+  // Ya hay imagen en public/ (ready: true): se muestra en lugar del recuadro pendiente
+  if (media.ready) {
+    return (
+      <figure className={fig}>
+        <div
+          className="media-frame relative overflow-hidden rounded-[var(--radius-card)] bg-surface"
+          style={{ aspectRatio: media.ratio ?? "16 / 9" }}
+        >
+          <Image src={media.src} alt={media.alt} fill sizes="(min-width: 1024px) 860px, 100vw" className="object-cover" />
+        </div>
+      </figure>
+    );
+  }
+  // Ya hay video: se muestra en lugar del recuadro pendiente
+  if (media.video) {
+    return (
+      <figure className={fig}>
+        <div
+          className="media-frame relative overflow-hidden rounded-[var(--radius-card)] bg-ink"
+          style={{ aspectRatio: media.ratio ?? "16 / 9" }}
+        >
+          <CoverVideo
+            src={media.video.src}
+            poster={media.video.poster}
+            label={media.alt}
+            pauseLabel={ui.media.pause}
+            playLabel={ui.media.play}
+          />
+        </div>
+      </figure>
+    );
+  }
   return (
-    <figure className={`reveal flex flex-col ${className}`}>
+    <figure className={fig}>
       <div
-        className="media-slot relative flex items-end p-5"
+        className="media-frame media-slot relative flex items-end p-5"
         style={{ aspectRatio: media.ratio ?? "16 / 9" }}
         role="img"
-        aria-label={`Imagen pendiente: ${media.alt}`}
+        aria-label={`${ui.media.pending}: ${media.alt}`}
         data-src={media.src}
       >
         <span className="eyebrow rounded-full bg-bg/90 px-3 py-1.5 text-ink-2" aria-hidden="true">
-          Imagen pendiente{media.optional ? " (opcional)" : ""}
+          {ui.media.pending}
+          {media.optional ? ` ${ui.media.optional}` : ""}
+          {media.size ? ` · ${media.size}` : ""}
         </span>
       </div>
-      <figcaption className="mt-3 text-sm text-ink-2">{media.label}</figcaption>
+      {caption && <figcaption className="mt-3 text-sm text-ink-2">{media.label}</figcaption>}
     </figure>
   );
 }
@@ -84,9 +135,9 @@ export function SectionHeading({
   );
 }
 
-export function Tags({ tags }: { tags: CaseStudy["tags"] }) {
+export function Tags({ tags, label }: { tags: CaseStudy["tags"]; label: string }) {
   return (
-    <ul className="flex flex-wrap gap-2" aria-label="Etiquetas">
+    <ul className="flex flex-wrap gap-2" aria-label={label}>
       {tags.map((t) => (
         <li key={t.label} className={`tag ${t.sage ? "tag-sage" : ""}`}>
           {t.label}
@@ -99,14 +150,17 @@ export function Tags({ tags }: { tags: CaseStudy["tags"] }) {
 /** Tarjeta modular de caso de estudio (Home) */
 export function CaseCard({
   data,
+  lang,
   index,
   mediaSize,
 }: {
   data: CaseStudy;
+  lang: Lang;
   index: number;
   /** Medida de exportación de la imagen de esta tarjeta, p. ej. "1300 × 800 px" */
   mediaSize: string;
 }) {
+  const ui = t(lang);
   // Misma altura para todas las imágenes: 16:10 en móvil (1 columna), fija desde tablet
   const frame = "relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] md:aspect-auto md:h-72 lg:h-[400px]";
   // Efecto cristal al hacer hover o al enfocar la tarjeta con teclado
@@ -126,14 +180,16 @@ export function CaseCard({
             <div className={glass}>
               {/* Pastilla "Ver caso →": sube un poco al aparecer el cristal */}
               <span className="inline-flex translate-y-2 items-center gap-2 rounded-full bg-bg/90 px-5 py-2.5 text-[0.95rem] font-medium text-ink shadow-sm transition-transform duration-500 ease-organic group-hover:translate-y-0 group-focus-within:translate-y-0 motion-reduce:translate-y-0 motion-reduce:transition-none">
-                Ver caso
+                {ui.card.view}
                 <ArrowRight className="text-accent" />
               </span>
             </div>
           </div>
         ) : (
           <div className={`media-slot flex items-end p-4 ${frame}`} aria-hidden="true">
-            <span className="eyebrow rounded-full bg-bg/90 px-3 py-1.5">Imagen pendiente · {mediaSize}</span>
+            <span className="eyebrow rounded-full bg-bg/90 px-3 py-1.5">
+              {ui.media.pending} · {mediaSize}
+            </span>
           </div>
         )}
       </div>
@@ -147,18 +203,18 @@ export function CaseCard({
         <h3 className="display h3 text-balance">
           {/* El enlace cubre toda la tarjeta (::after) para un objetivo táctil amplio */}
           <Link
-            href={`/${data.slug}`}
+            href={path(lang, `/${data.slug}`)}
             className="after:absolute after:inset-0 after:rounded-[var(--radius-card)] focus-visible:outline-none"
           >
             {data.title}
           </Link>
         </h3>
         <p className="text-base text-ink-2">
-          <span className="sr-only">Rol: </span>
+          <span className="sr-only">{ui.card.role}</span>
           {data.cardRole}
         </p>
         <div className="mt-auto flex items-end justify-between gap-4 pt-2">
-          <Tags tags={data.tags} />
+          <Tags tags={data.tags} label={ui.caseStudy.tags} />
           <span
             className="arrow inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-ink"
             aria-hidden="true"

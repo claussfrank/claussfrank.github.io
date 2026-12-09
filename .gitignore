@@ -49,3 +49,9 @@ next-env.d.ts
 /PORTFOLIO.md
 /especificaciones_de_dise_o_portafolio_ux_ui.md
 /Instrucciones/
+
+# Archivos originales pesados (video sin comprimir, etc.): solo locales
+/originales/
+
+# Carpeta de trabajo con Claude (plan, contenido por página, fichas técnicas): solo local
+/claude/

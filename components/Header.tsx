@@ -3,18 +3,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { path } from "@/content/site";
+import type { Lang } from "@/content/types";
+import { t } from "@/content/ui";
 import { Close, Menu } from "./Icons";
+import LangSwitch from "./LangSwitch";
 
-const nav = [
-  { id: "acercaDeMi", label: "Acerca de mí" },
-  { id: "proyectos", label: "Proyectos" },
-  { id: "habilidades", label: "Habilidades" },
-  { id: "cierre", label: "Contacto" },
-];
+// Mismas anclas en español e inglés: el selector de idioma lleva al mismo punto
+const ids = ["acercaDeMi", "proyectos", "habilidades", "cierre"] as const;
 
-export default function Header() {
+export default function Header({ lang }: { lang: Lang }) {
+  const ui = t(lang);
+  const nav = ids.map((id) => ({ id, label: ui.nav.items[id] }));
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const home = path(lang, "/");
+  const isHome = pathname === home || pathname === `${home}/`;
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // El menú se cierra solo al cambiar de página: queda ligado a la ruta donde se abrió
@@ -52,6 +55,7 @@ export default function Header() {
     );
     sections.forEach((s) => io.observe(s));
     return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- nav solo cambia con el idioma (recarga completa)
   }, [isHome]);
 
   // Cerrar el menú con Esc
@@ -67,7 +71,7 @@ export default function Header() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+  const href = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
   const current = (id: string) => {
     if (isHome) return active === id ? ("true" as const) : undefined;
     return id === "proyectos" ? ("page" as const) : undefined;
@@ -80,15 +84,15 @@ export default function Header() {
       }`}
       data-hidden={hidden && !open}
     >
-      <div className="mx-auto flex h-18 max-w-[1240px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex h-18 max-w-[1240px] items-center gap-3 px-4 sm:px-6 lg:px-10">
         <Link
-          href={isHome ? "#inicio" : "/"}
-          className="display flex min-h-11 items-center text-lg tracking-tight"
+          href={isHome ? "#inicio" : home}
+          className="display mr-auto flex min-h-11 items-center text-lg tracking-tight"
         >
           Claudia Franco<span className="dot" aria-hidden="true">.</span>
         </Link>
 
-        <nav aria-label="Principal" className="hidden md:block">
+        <nav aria-label={ui.nav.label} className="hidden md:block">
           <ul className="flex items-center gap-1">
             {nav.map((n) => (
               <li key={n.id}>
@@ -110,6 +114,8 @@ export default function Header() {
           </ul>
         </nav>
 
+        <LangSwitch lang={lang} />
+
         <button
           ref={toggleRef}
           type="button"
@@ -118,14 +124,14 @@ export default function Header() {
           aria-controls="menu-movil"
           onClick={() => setOpen(!open)}
         >
-          <span className="sr-only">{open ? "Cerrar menú" : "Abrir menú"}</span>
+          <span className="sr-only">{open ? ui.nav.close : ui.nav.open}</span>
           {open ? <Close /> : <Menu />}
         </button>
       </div>
 
       <nav
         id="menu-movil"
-        aria-label="Principal (móvil)"
+        aria-label={ui.nav.labelMobile}
         hidden={!open}
         className="border-t border-line px-4 pb-6 pt-2 md:hidden"
       >

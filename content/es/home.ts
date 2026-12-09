@@ -1,14 +1,9 @@
-// Texto de la Home — copiado tal cual de PORTFOLIO.md (PÁGINA: Index)
+// Texto del Home en ESPAÑOL — copiado tal cual de claude/aboutMe.md.
+// La versión en inglés (content/en/home.ts) debe tener la misma estructura: npm run check:i18n
 
-export const contact = {
-  email: "clauss.frank@gmail.com",
-  mailto: "mailto:clauss.frank@gmail.com?subject=Hablemos",
-  tel: "tel:+525545503063",
-  github: "https://github.com/claussfrank",
-  linkedin: "https://www.linkedin.com/in/clauss-frank/",
-};
+import type { HomeContent } from "../types";
 
-export const home = {
+export const home: HomeContent = {
   hero: {
     name: "Claudia Franco",
     roles: ["Diseñadora UX / UI", "Diseñadora Web", "Diseñadora Gráfica"],
@@ -25,6 +20,7 @@ export const home = {
       "Por eso te invito a seguir leyendo y ver cómo esto se transforma en un producto o una nueva funcionalidad. Pero si llevas prisa, ",
     closingLink: "ve directo a proyectos",
     closingAfter: ", ahí puedes verlo con calma.",
+    portraitAlt: "Claudia Franco sonriendo, con lentes y chamarra color crema, sentada en un vagón del metro.",
   },
 
   projects: {
@@ -78,6 +74,4 @@ export const home = {
     primary: "Escríbeme un correo",
     secondary: "Llámame",
   },
-} as const;
-
-export type SkillIcon = (typeof home.skills.items)[number]["icon"];
+};

@@ -1,28 +1,33 @@
-import { caseOrder, cases } from "@/content/cases";
-import { contact, home } from "@/content/home";
-import { Mail, Phone } from "@/components/Icons";
-import { Branch, Moon, Oval, Underline } from "@/components/Strokes";
 import Image from "next/image";
-import { CaseCard, SectionHeading, SkillCard } from "@/components/ui";
+import { contact, getCases, getHome, mailto } from "@/content/site";
+import { caseOrder, type Lang } from "@/content/types";
+import { Mail, Phone } from "./Icons";
+import LangRedirect from "./LangRedirect";
+import { Branch, Moon, Oval, Underline } from "./Strokes";
+import { CaseCard, SectionHeading, SkillCard } from "./ui";
 
 const shell = "mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10";
 
 // Grilla humana: módulos de tamaños distintos en lugar de columnas idénticas
-// Cada tarjeta: columnas que ocupa + medida de exportación de su imagen/video (al doble, para Retina)
+// Cada tarjeta: columnas que ocupa + medida de exportación de su imagen (al doble, para Retina)
+// Una entrada por posición en la grilla (el orden de los casos está en caseOrder, content/types.ts)
 const projectLayout = [
-  { span: "md:col-span-7", size: "1300 × 800 px" },
-  { span: "md:col-span-5", size: "900 × 800 px" },
-  { span: "md:col-span-5", size: "900 × 800 px" },
-  { span: "md:col-span-7", size: "1300 × 800 px" },
+  { span: "md:col-span-7", size: "1300 × 800 px" }, // 01 ancha
+  { span: "md:col-span-5", size: "900 × 800 px" }, //  02 angosta
+  { span: "md:col-span-5", size: "900 × 800 px" }, //  03 angosta
+  { span: "md:col-span-7", size: "1300 × 800 px" }, // 04 ancha
 ];
 const skillSpans = ["lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-5", "lg:col-span-7"];
 
-export default function Home() {
-  const { hero, about, projects, skills, closing } = home;
+/** Home de cualquiera de los dos idiomas (app/(es)/page.tsx y app/(en)/en/page.tsx) */
+export default function HomePage({ lang }: { lang: Lang }) {
+  const { hero, about, projects, skills, closing } = getHome(lang);
+  const cases = getCases(lang);
   const [leadBefore, leadAfter] = about.lead.split("Clau");
 
   return (
     <>
+      <LangRedirect lang={lang} />
       {/* ── 1. Inicio ──────────────────────────────────────────── */}
       <section id="inicio" aria-labelledby="titulo-inicio" className="relative flex min-h-[min(92svh,980px)] flex-col pt-24">
         <div className={`${shell} grid flex-1 items-center gap-10 py-10 md:grid-cols-[1.35fr_1fr]`}>
@@ -96,9 +101,9 @@ export default function Home() {
             <figure className="reveal md:sticky md:top-28 md:col-span-5 md:self-start">
               <Image
                 src="/assets/img/about/retrato.jpg"
-                alt="Claudia Franco sonriendo, con lentes y chamarra color crema, sentada en un vagón del metro."
-                width={1200}
-                height={1607}
+                alt={about.portraitAlt}
+                width={900}
+                height={1200}
                 sizes="(min-width: 768px) 40vw, 100vw"
                 className="h-auto w-full rounded-[var(--radius-card)] object-cover"
               />
@@ -119,7 +124,7 @@ export default function Home() {
           <div className="grid gap-4 md:grid-cols-12">
             {caseOrder.map((slug, i) => (
               <div key={slug} className={projectLayout[i].span}>
-                <CaseCard data={cases[slug]} index={i} mediaSize={projectLayout[i].size} />
+                <CaseCard lang={lang} data={cases[slug]} index={i} mediaSize={projectLayout[i].size} />
               </div>
             ))}
           </div>
@@ -166,7 +171,7 @@ export default function Home() {
               <div className="flex flex-col gap-8">
                 <p className="text-ink">{closing.text}</p>
                 <div className="flex flex-wrap gap-3">
-                  <a href={contact.mailto} className="btn btn-primary">
+                  <a href={mailto(lang)} className="btn btn-primary">
                     <Mail />
                     {closing.primary}
                   </a>
