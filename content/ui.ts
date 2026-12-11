@@ -1,7 +1,8 @@
 // Textos fijos de la interfaz (menú, etiquetas, botones), en los dos idiomas.
 // El contenido de cada página vive en content/es y content/en; aquí solo lo que
 // se repite en todas las páginas.
-// EN: alineado con claude/aboutMe_EN.md; lo que no viene ahí, pendiente de aprobación de Claudia.
+// EN: alineado con claude/aboutMe_EN.md; lo que no viene ahí lo redactó Claude
+// (textos de la plantilla de casos revisados por encargo de Claudia, 2026-12-10).
 
 import type { Lang } from "./types";
 
@@ -39,8 +40,18 @@ const ui = {
       more: "Otros proyectos",
       prev: "Anterior",
       next: "Siguiente",
-      ctaTitle: "¿Te gustó lo que viste",
+      ctaTitle: "¿Armamos la próxima",
       cta: "Escríbeme",
+      caseWord: "Caso",
+      scope: "Alcance del trabajo",
+      measured: "Resultados medidos",
+    },
+    zoom: {
+      open: "Ampliar",
+      beforeAfter: "antes y después",
+      dialog: "Imagen ampliada",
+      close: "Cerrar imagen ampliada",
+      hint: "Clic en la imagen para acercar o alejar",
     },
     screens: {
       problem: "Problema (AS-IS)",
@@ -55,6 +66,8 @@ const ui = {
     },
     media: { pending: "Imagen pendiente", optional: "(opcional)", pause: "Pausar video", play: "Reproducir video" },
     card: { view: "Ver caso", role: "Rol: " },
+    hero: { index: "Portafolio UX/UI", year: "2026" },
+    skills: { prev: "Habilidad anterior", next: "Habilidad siguiente" },
   },
   en: {
     site: {
@@ -88,8 +101,18 @@ const ui = {
       more: "More projects",
       prev: "Previous",
       next: "Next",
-      ctaTitle: "Liked what you saw",
+      ctaTitle: "Shall we plan the next one",
       cta: "Email me",
+      caseWord: "Case",
+      scope: "Scope of work",
+      measured: "Measured results",
+    },
+    zoom: {
+      open: "Enlarge",
+      beforeAfter: "before and after",
+      dialog: "Enlarged image",
+      close: "Close enlarged image",
+      hint: "Click the image to zoom in or out",
     },
     screens: {
       problem: "Problem (AS-IS)",
@@ -104,6 +127,8 @@ const ui = {
     },
     media: { pending: "Image pending", optional: "(optional)", pause: "Pause video", play: "Play video" },
     card: { view: "View case", role: "Role: " },
+    hero: { index: "UX/UI Portfolio", year: "2026" },
+    skills: { prev: "Previous skill", next: "Next skill" },
   },
 } satisfies Record<Lang, unknown>;
 

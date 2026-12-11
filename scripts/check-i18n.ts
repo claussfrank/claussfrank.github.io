@@ -10,7 +10,7 @@ import { cases as en } from "../content/en/cases.ts";
 import { home as homeEn } from "../content/en/home.ts";
 import { cases as es } from "../content/es/cases.ts";
 import { home as homeEs } from "../content/es/home.ts";
-import type { Block, CaseSlug, CaseStudy, HomeContent, Media } from "../content/types.ts";
+import type { Block, CaseBlock, CaseSlug, CaseStudy, EditorialCase, HomeContent, LegacyCase, Media } from "../content/types.ts";
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -46,15 +46,63 @@ function compare(where: string, a: string[], b: string[]) {
   }
 }
 
+/** "Huella" de un bloque editorial: tipo, ancla, número de elementos, imágenes y cifras */
+function editorialKey(b: CaseBlock): string {
+  switch (b.kind) {
+    case "split":
+      return `split#${b.id}(${b.paragraphs.length} párrafos${b.callout ? " + recuadro" : ""})`;
+    case "numbered":
+      return `numbered#${b.id}(${b.items.length})`;
+    case "roles":
+      return `roles#${b.id}(${b.items.length}${b.note ? " + nota" : ""})`;
+    case "decision":
+      return `decision(${b.items.length})`;
+    case "result":
+      return `result#${b.id}(${b.items.length})`;
+    case "learned":
+      return `learned#${b.id}(${b.paragraphs.length} párrafos)`;
+    case "steps":
+      return `steps#${b.id}[${b.steps
+        .map((s) =>
+          [
+            `${s.blocks?.length ?? 0} bloques`,
+            s.intro ? "intro" : "",
+            s.pills ? `${s.pills.length} pills` : "",
+            s.media ? mediaKey(s.media) : "",
+            s.screens
+              ? s.screens.items
+                  .map((x) => `${mediaKey(x.image)} · ${x.toBe.length} puntos${x.toBeIntro ? " + intro" : ""} · ${x.heuristics.length} heurísticas`)
+                  .join(" ; ")
+              : "",
+          ].join(" "),
+        )
+        .join(" | ")}]`;
+  }
+}
+
+function checkEditorial(slug: CaseSlug, a: EditorialCase, b: EditorialCase) {
+  compare(`/${slug} · cifras del brief`, [a.brief.stats.variant, ...a.brief.stats.items.map((s) => s.value)], [b.brief.stats.variant, ...b.brief.stats.items.map((s) => s.value)]);
+  compare(`/${slug} · bloques`, a.blocks.map(editorialKey), b.blocks.map(editorialKey));
+}
+
 function checkCase(slug: CaseSlug, a: CaseStudy, b: CaseStudy) {
   if (a === b) {
     warnings.push(`/${slug}: el inglés todavía usa el texto en español (TODO-EN)`);
     return;
   }
   compare(`/${slug} · ficha rápida`, a.facts.map(() => "dato"), b.facts.map(() => "dato"));
-  compare(`/${slug} · etiquetas`, a.tags.map((t) => String(!!t.sage)), b.tags.map((t) => String(!!t.sage)));
   compare(`/${slug} · portada`, [mediaKey(a.cover)], [mediaKey(b.cover)]);
   compare(`/${slug} · imagen de tarjeta`, [a.card?.image ?? "-"], [b.card?.image ?? "-"]);
+  compare(`/${slug} · formato`, [a.format ?? "legacy"], [b.format ?? "legacy"]);
+  if (a.format === "editorial" || b.format === "editorial") {
+    if (a.format === "editorial" && b.format === "editorial") checkEditorial(slug, a, b);
+    return;
+  }
+  checkLegacy(slug, a, b);
+}
+
+function checkLegacy(slug: CaseSlug, a: LegacyCase, b: LegacyCase) {
+  compare(`/${slug} · etiquetas`, a.tags.map((t) => String(!!t.sage)), b.tags.map((t) => String(!!t.sage)));
   compare(`/${slug} · secciones`, a.sections.map((s) => s.id), b.sections.map((s) => s.id));
   a.sections.forEach((s, i) => {
     const t = b.sections[i];
@@ -69,7 +117,9 @@ function checkHome(a: HomeContent, b: HomeContent) {
   }
   compare("Home · subtítulos del hero", a.hero.roles.map(() => "rol"), b.hero.roles.map(() => "rol"));
   compare("Home · habilidades", a.skills.items.map((s) => s.icon), b.skills.items.map((s) => s.icon));
-  if (!b.about.lead.includes("Clau")) errors.push('Home · about.lead en inglés debe incluir "Clau" (lleva el óvalo dibujado)');
+  compare("Home · párrafos de Acerca de mí", a.about.expedition.map(() => "p"), b.about.expedition.map(() => "p"));
+  compare("Home · tarjeta de IA", [mediaKey(a.lab.media), a.lab.link ? "con enlace" : "sin enlace"], [mediaKey(b.lab.media), b.lab.link ? "con enlace" : "sin enlace"]);
+  if (!b.about.lead.includes("Clau")) errors.push('Home · about.lead en inglés debe incluir "Clau" (va en ciruela como firma)');
 }
 
 checkHome(homeEs, homeEn);

@@ -3,7 +3,7 @@
 // viñetas e imágenes, en el mismo orden). Revísalo con: npm run check:i18n
 // Los id de sección se quedan en español: son las anclas, iguales en los dos idiomas.
 // Textos que no vienen en los documentos (alt de imágenes, etiquetas, metadescripción):
-// propuesta pendiente de aprobación de Claudia.
+// redactados por Claude. En Remesas, revisados y ajustados por encargo de Claudia (2026-12-10).
 
 import type { CaseSlug, CaseStudy } from "../types";
 
@@ -14,224 +14,277 @@ const aprendi = "lo-que-aprendi";
 
 export const cases: Record<CaseSlug, CaseStudy> = {
   remesas: {
+    format: "editorial",
     slug: "remesas",
+    shortName: "Remittances",
     title: "From a confusing flow to a clear process",
     eyebrow: "Remittance Withdrawal · OXXO / Grupo Ti México",
     description:
       "UX/UI redesign of the Remittance Withdrawal flow in OXXO's XPOS point of sale: 5 critical screens and a standardized modal system across XPOS and Delphi, designed around the cashier's cognitive load.",
     cardRole: "UX/UI Designer in the development cell",
-    tags: [{ label: "UX Research", sage: true }, { label: "Point of sale" }],
+    evidence: "5 screens · 2 technologies",
     facts: [
       { label: "Company", value: "Grupo Ti México (OXXO client)" },
       { label: "Role", value: "UX/UI Designer in the development cell" },
-      { label: "Duration", value: "6 months" },
-      { label: "Period", value: "First half of 2026" },
+      { label: "Duration", value: "6 months, first half of 2026" },
     ],
     cover: {
-      label: "Remittance Withdrawal case cover",
-      src: "/assets/img/projects/remesas/cover.webp",
+      label: "Cover of the Remittance Withdrawal case",
+      src: "/img/pantallas/remesas/cover.webp",
       alt: "Screens of the redesigned Remittance Withdrawal flow in OXXO's point of sale.",
       ratio: "16 / 9",
       video: {
-        src: "/assets/img/projects/remesas/cover.mp4",
-        poster: "/assets/img/projects/remesas/cover.jpg",
+        src: "/img/pantallas/remesas/cover.mp4",
+        poster: "/img/pantallas/remesas/cover.jpg",
       },
     },
-    card: { image: "/assets/img/projects/remesas/card.jpg" },
-    sections: [
+    card: { image: "/img/fotos/proyectos/remesas.jpg" },
+    brief: {
+      quote: { text: "The goal is to reduce friction at the point of sale.", cite: "Original project brief" },
+      stats: {
+        variant: "alcance",
+        items: [
+          { value: "5", label: "Screens redesigned" },
+          { value: "6", label: "Modal types" },
+          { value: "3", label: "User-story epics" },
+          { value: "32", label: "Closing document pages" },
+        ],
+      },
+    },
+    blocks: [
       {
+        kind: "split",
         id: reto,
         title: "The Challenge",
-        blocks: [
-          {
-            type: "quote",
-            text: "The goal is to reduce friction at the point of sale.",
-            cite: "Original project brief",
-          },
-          {
-            type: "p",
-            text: "OXXO is the largest convenience store chain in Mexico and Latin America, part of FEMSA — with thousands of stores running the same point-of-sale system, XPOS. In the Remittance Withdrawal flow, cashiers were denying the service, telling customers \"there's no system\" — without anyone initially knowing why. The Product Owner had a hypothesis: the flow was too tedious and the on-screen messages confused cashiers. Validating that hypothesis was the project's first step, before designing anything. Every denied service cost OXXO its commission and left the customer without access to their money.",
-          },
-          {
-            type: "p",
-            text: "**Redesign goal:** optimize the flow by reorganizing the visual hierarchy of the screens and adding progress guides that support correct execution in-store — reducing service denial, the cashier's cognitive load, and improving the customer's understanding of the process.",
-          },
+        paragraphs: [
+          "OXXO is the largest convenience store chain in Mexico and Latin America, part of FEMSA — with thousands of stores running the same point-of-sale system, XPOS. In the Remittance Withdrawal flow, cashiers were denying the service, telling customers \"there's no system\" — without anyone initially knowing why.",
+          "The Product Owner had a hypothesis: the flow was too tedious and the on-screen messages confused cashiers. Validating that hypothesis was the project's first step, before designing anything. Every denied service cost OXXO its commission and left the customer without access to their money.",
         ],
+        callout: {
+          label: "Redesign goal",
+          text: "Optimize the flow by reorganizing the visual hierarchy of the screens and adding progress guides that support correct execution in-store — reducing service denial, the cashier's cognitive load, and improving the customer's understanding of the process.",
+        },
       },
       {
+        kind: "numbered",
         id: "restricciones",
         title: "Constraints",
-        blocks: [
-          {
-            type: "list",
-            items: [
-              "Two different technology environments coexisting in the same flow: XPOS (the point-of-sale system, built in C# and XAML) and the interfaces built in Delphi — any visual standard had to work in both.",
-              "Delphi is made up of different interface themes, and these themes only support color in VCL (BGR) format, not hexadecimal — that limited how far the visual redesign could go in that part of the flow.",
-              "No direct channel to cashiers — I conducted my own field research (see \"How I validated it\").",
-              "The cashier is the real user: high cognitive load (selling, watching for theft, attending customers) — no new screen could ask them to think any harder than they already did.",
-            ],
-          },
+        items: [
+          "Two different technology environments coexisting in the same flow: XPOS (the point-of-sale system, built in C# and XAML) and the interfaces built in Delphi — any visual standard had to work in both.",
+          "Delphi is made up of different interface themes, and these themes only support color in VCL (BGR) format, not hexadecimal — that limited how far the visual redesign could go in that part of the flow.",
+          "No direct channel to cashiers — I conducted my own field research (see \"How I validated it\").",
+          "The cashier is the real user: high cognitive load (selling, watching for theft, attending customers) — no new screen could ask them to think any harder than they already did.",
         ],
       },
       {
+        kind: "roles",
         id: "mi-rol",
         title: "My Role",
-        blocks: [
-          {
-            type: "p",
-            text: "Research & Discovery (analyzing cashier behavior and friction points), Interaction Design (optimized flows), Visual Design (a system that improves quick identification of services and payment methods), and Usability Validation (heuristics and accessibility applied to each screen). Scope: 3 epics of user stories centered on search, service visualization, and payment method management.",
-          },
+        items: [
+          { label: "Research & Discovery", text: "Analyzing cashier behavior and friction points." },
+          { label: "Interaction Design", text: "Optimized flows." },
+          { label: "Visual Design", text: "A system that improves quick identification of services and payment methods." },
+          { label: "Usability Validation", text: "Heuristics and accessibility applied to each screen." },
         ],
+        note: "Scope: 3 epics of user stories centered on search, service visualization, and payment method management.",
       },
       {
+        kind: "steps",
         id: resolvi,
         title: "How I Solved It",
-        blocks: [
-          { type: "h3", text: "Research" },
+        steps: [
           {
-            type: "p",
-            text: "**What I did:** With no direct channel to cashiers, I validated the service firsthand: a family member in the United States sent me a real remittance, and I went to collect it at an OXXO store — a Mystery Shopper session. On a first attempt, I was denied the service; at a different time, it was processed, and I was able to see the whole process up close.",
-          },
-          {
-            type: "p",
-            text: "**How I validated it — what I saw in-store:** Even though it wasn't peak hours, a line formed while the transaction was being completed — direct evidence of how slow the process was for the cashier. Some of the screens he had to fill out were confusing: one field looked disabled when it actually required information. I confirmed firsthand that the process wasn't simple for either the customer or the cashier. In parallel, I mapped out every flow exactly as the cashier saw it, together with QA, in FigJam mapping sessions.",
-          },
-          {
-            type: "p",
-            text: "**How I validated it with QA — confirming the PO's hypothesis:** The mapping confirmed that the flow was tedious and the messages confusing, and it made that specific: every modal had a different visual style from the next (visual inconsistency), several carried ambiguous text that didn't make clear what action came next (confusing text), some modals had a function that already existed on another screen (duplicate function, like a repeated \"Cancel\" button), and some screens showed the sender's and recipient's information mixed together instead of separated (scrambled information). That mapping fed directly into QA's test case matrix.",
-          },
-          {
-            type: "media",
-            items: [
+            title: "Research",
+            blocks: [
               {
-                label: "Flow map in FigJam made with QA, showing the 4 finding types",
-                src: "/assets/img/projects/remesas/mapa-flujos.webp",
-                alt: "Flow map in FigJam made with QA that marks the 4 finding types: visual inconsistency, confusing text, duplicate function and scrambled information.",
-                ratio: "16 / 9",
+                label: "What I did",
+                text: "With no direct channel to cashiers, I validated the service firsthand: a family member in the United States sent me a real remittance, and I went to collect it at an OXXO store — a Mystery Shopper session. On a first attempt, I was denied the service; at a different time, it was processed, and I was able to see the whole process up close.",
+              },
+              {
+                label: "How I validated it — what I saw in-store",
+                text: "Even though it wasn't peak hours, a line formed while the transaction was being completed — direct evidence of how slow the process was for the cashier. Some of the screens he had to fill out were confusing: one field looked disabled when it actually required information. I confirmed firsthand that the process wasn't simple for either the customer or the cashier. In parallel, I mapped out every flow exactly as the cashier saw it, together with QA, in FigJam mapping sessions.",
               },
             ],
+            media: {
+              label: "Mystery Shopper session at an OXXO store",
+              src: "/img/fotos/remesas/mystery-shopper.jpg",
+              alt: "Mystery Shopper session: collecting a real remittance at an OXXO store.",
+              ratio: "4 / 3",
+              size: "840 × 630 px",
+              optional: true,
+            },
           },
-          { type: "h3", text: "5 Screens, AS-IS → TO-BE" },
           {
-            type: "p",
-            text: "With that, I redesigned 5 critical screens in the flow (HU-02 through HU-06), each validated against Nielsen's and Gestalt's heuristics:",
-          },
-          {
-            type: "screens",
-            label: "AS-IS / TO-BE comparison of the 5 screens",
-            items: [
+            title: "Confirming the PO's hypothesis",
+            blocks: [
               {
-                name: "Privacy Notice",
-                asIs: "Legal content competed visually with operational information in a small modal",
-                toBe: "Full screen, with a step indicator (1 of 4) that gives context on where you are in the process",
-                heuristics: ["Visibility of system status", "Minimalism and visual hierarchy"],
-                media: {
-                  label: "Privacy Notice: before and after",
-                  src: "/assets/img/projects/remesas/pantalla-1-aviso-privacidad.webp",
-                  alt: "Comparison of the Privacy Notice screen: on the left the previous version (AS-IS) and on the right the redesign (TO-BE).",
-                  ratio: "16 / 9",
-                  size: "1720 × 968 px",
-                },
-              },
-              {
-                name: "Requirements Validation",
-                asIs: "Modal over the sales screen, competing with promotional elements; high data-omission rate",
-                toBe: "Full-screen checklist + explicit warning (\"Don't release the withdrawal if the details don't match. It could be fraud!\")",
-                heuristics: ["Error prevention", "Recognition over recall"],
-                media: {
-                  label: "Requirements Validation: before and after",
-                  src: "/assets/img/projects/remesas/pantalla-2-validacion-requisitos.webp",
-                  alt: "Comparison of the Requirements Validation screen: on the left the previous version (AS-IS) and on the right the redesign (TO-BE).",
-                  ratio: "16 / 9",
-                  size: "1720 × 968 px",
-                },
-              },
-              {
-                name: "Shipment Details",
-                asIs: "Amount and recipient diluted among multiple fields with no hierarchy",
-                toBe: "Amount to deliver and recipient's name given greater visual weight; action buttons controlled by validation",
-                heuristics: ["Visual hierarchy and focus on critical information", "Error prevention"],
-                media: {
-                  label: "Shipment Details: before and after",
-                  src: "/assets/img/projects/remesas/pantalla-3-datos-envio.webp",
-                  alt: "Comparison of the Shipment Details screen: on the left the previous version (AS-IS) and on the right the redesign (TO-BE).",
-                  ratio: "16 / 9",
-                  size: "1720 × 968 px",
-                },
-              },
-              {
-                name: "Recipient Details",
-                asIs: "Fields grouped with no segmentation, high cognitive load",
-                toBe: "Information organized into 4 clear blocks (personal details, address, ID, service details)",
-                heuristics: ["Grouping and visual hierarchy (Gestalt)", "Recognition over recall"],
-                media: {
-                  label: "Recipient Details: before and after",
-                  src: "/assets/img/projects/remesas/pantalla-4-datos-beneficiario.webp",
-                  alt: "Comparison of the Recipient Details screen: on the left the previous version (AS-IS) and on the right the redesign (TO-BE).",
-                  ratio: "16 / 9",
-                  size: "1720 × 968 px",
-                },
-              },
-              {
-                name: "Successful Transaction",
-                asIs: "Generic confirmation, no guidance on the next step",
-                toBe: "Modal with a direct action message (\"Hand the cash and the receipt to the customer\") + explicit confirmation that the receipt printed",
-                heuristics: ["Visibility of system status", "Explicit action guidance"],
-                media: {
-                  label: "Successful Transaction: before and after",
-                  src: "/assets/img/projects/remesas/pantalla-5-transaccion-exitosa.webp",
-                  alt: "Comparison of the Successful Transaction screen: on the left the previous version (AS-IS) and on the right the redesign (TO-BE).",
-                  ratio: "16 / 9",
-                  size: "1720 × 968 px",
-                },
+                label: "How I validated it with QA",
+                text: "The mapping confirmed that the flow was tedious and the messages confusing, and it made that specific: every modal had a different visual style from the next (visual inconsistency), several carried ambiguous text that didn't make clear what action came next (confusing text), some modals had a function that already existed on another screen (duplicate function, like a repeated \"Cancel\" button), and some screens showed the sender's and recipient's information mixed together instead of separated (scrambled information). That mapping fed directly into QA's test case matrix.",
               },
             ],
+            pills: ["Visual inconsistency", "Confusing text", "Duplicate function", "Scrambled information"],
+            media: {
+              label: "Flow map in FigJam made with QA, showing the 4 finding types",
+              src: "/img/pantallas/remesas/mapa-flujos.webp",
+              alt: "Flow map in FigJam made with QA marking the 4 finding types: visual inconsistency, confusing text, duplicate function and scrambled information.",
+              ratio: "4 / 3",
+              size: "840 × 630 px",
+            },
           },
-          { type: "h3", text: "Modal System" },
           {
-            type: "p",
-            text: "**What I did:** Beyond the 5 screens, I found that the system's modals and messages were inconsistent in tone, hierarchy, and behavior between XPOS and Delphi — two different technologies coexisting in the same flow. OXXO already had a defined graphic standard for XPOS, shared as a PDF; my job was to adapt that standard to Delphi, not to create one from scratch. I sat down with the developers to identify which Delphi theme was the best fit for reproducing the same structure that already existed at the point of sale (header, main message, visual support, actions), including resolving the color constraint (Delphi only supports VCL/BGR format). The adapted standard covers 6 types: loading and processing, validation and confirmation, warning and error, cancellation, provider informational messages (Western Union), and device interaction (OCR, Smart Cash Drawer).",
+            title: "5 screens, AS-IS → TO-BE",
+            intro: "With that, I redesigned 5 critical screens in the flow (HU-02 through HU-06), each validated against Nielsen's and Gestalt's heuristics.",
+            screens: {
+              label: "Redesigned screens",
+              items: [
+                {
+                  name: "Privacy Notice",
+                  asIs: "Legal content competed visually with operational information in a small modal.",
+                  toBe: [
+                    "Full screen.",
+                    "A step indicator (1 of 4) that gives context on where you are in the process.",
+                  ],
+                  heuristics: ["Visibility of system status", "Minimalism and visual hierarchy"],
+                  image: {
+                    label: "Privacy Notice: before and after",
+                    src: "/img/pantallas/remesas/pantalla-1-aviso-privacidad.webp",
+                    alt: "Before-and-after comparison of the Privacy Notice screen.",
+                    ratio: "4 / 5",
+                    size: "864 × 1080",
+                  },
+                },
+                {
+                  name: "Requirements Validation",
+                  asIs: "Modal over the sales screen, competing with promotional elements; high data-omission rate.",
+                  toBe: [
+                    "Full-screen checklist.",
+                    "Explicit warning (\"Don't release the withdrawal if the details don't match. It could be fraud!\").",
+                  ],
+                  heuristics: ["Error prevention", "Recognition over recall"],
+                  image: {
+                    label: "Requirements Validation: before and after",
+                    src: "/img/pantallas/remesas/pantalla-2-validacion-requisitos.webp",
+                    alt: "Before-and-after comparison of the Requirements Validation screen.",
+                    ratio: "4 / 5",
+                    size: "864 × 1080",
+                  },
+                },
+                {
+                  name: "Shipment Details",
+                  asIs: "Amount and recipient diluted among multiple fields with no hierarchy.",
+                  toBe: [
+                    "Amount to deliver and recipient's name given greater visual weight.",
+                    "Action buttons controlled by validation.",
+                  ],
+                  heuristics: ["Visual hierarchy and focus on critical information", "Error prevention"],
+                  image: {
+                    label: "Shipment Details: before and after",
+                    src: "/img/pantallas/remesas/pantalla-3-datos-envio.webp",
+                    alt: "Before-and-after comparison of the Shipment Details screen.",
+                    ratio: "4 / 5",
+                    size: "864 × 1080",
+                  },
+                },
+                {
+                  name: "Recipient Details",
+                  asIs: "Fields grouped with no segmentation, high cognitive load.",
+                  toBeIntro: "Information organized into 4 clear blocks:",
+                  toBe: [
+                    "Personal details.",
+                    "Address.",
+                    "ID.",
+                    "Service details.",
+                  ],
+                  heuristics: ["Grouping and visual hierarchy (Gestalt)", "Recognition over recall"],
+                  image: {
+                    label: "Recipient Details: before and after",
+                    src: "/img/pantallas/remesas/pantalla-4-datos-beneficiario.webp",
+                    alt: "Before-and-after comparison of the Recipient Details screen.",
+                    ratio: "4 / 5",
+                    size: "864 × 1080",
+                  },
+                },
+                {
+                  name: "Successful Transaction",
+                  asIs: "Generic confirmation, no guidance on the next step.",
+                  toBe: [
+                    "Modal with a direct action message (\"Hand the cash and the receipt to the customer\").",
+                    "Explicit confirmation that the receipt printed.",
+                  ],
+                  heuristics: ["Visibility of system status", "Explicit action guidance"],
+                  image: {
+                    label: "Successful Transaction: before and after",
+                    src: "/img/pantallas/remesas/pantalla-5-transaccion-exitosa.webp",
+                    alt: "Before-and-after comparison of the Successful Transaction screen.",
+                    ratio: "4 / 5",
+                    size: "864 × 1080",
+                  },
+                },
+              ],
+            },
           },
           {
-            type: "media",
-            items: [
+            title: "Modal System",
+            blocks: [
               {
-                label: "Modal system table: types and current vs. new screen",
-                src: "/assets/img/projects/remesas/sistema-modales.webp",
-                alt: "Modal system table with its 6 types and an example of the current screen next to the new one.",
-                ratio: "16 / 9",
+                label: "What I did",
+                text: "Beyond the 5 screens, I found that the system's modals and messages were inconsistent in tone, hierarchy, and behavior between XPOS and Delphi — two different technologies coexisting in the same flow. OXXO already had a defined graphic standard for XPOS, shared as a PDF; my job was to adapt that standard to Delphi, not to create one from scratch. I sat down with the developers to identify which Delphi theme was the best fit for reproducing the same structure that already existed at the point of sale (header, main message, visual support, actions), including resolving the color constraint (Delphi only supports VCL/BGR format). The adapted standard covers 6 types: loading and processing, validation and confirmation, warning and error, cancellation, provider informational messages (Western Union), and device interaction (OCR, Smart Cash Drawer).",
+              },
+              {
+                label: "How I validated it",
+                text: "I simplified the final confirmation modal — it had three buttons (Yes, No, Cancel); I removed \"Cancel\" as a duplicate action, leaving a clear binary decision to reduce the cashier's load at that moment.",
               },
             ],
-          },
-          {
-            type: "p",
-            text: "**How I validated it:** I simplified the final confirmation modal — it had three buttons (Yes, No, Cancel); I removed \"Cancel\" as a duplicate action, leaving a clear binary decision to reduce the cashier's load at that moment.",
+            media: {
+              label: "Modal system table: types and current vs. new screen",
+              src: "/img/pantallas/remesas/sistema-modales.webp",
+              alt: "Modal system table with its 6 types and an example of the current screen next to the new one.",
+              ratio: "4 / 3",
+              size: "840 × 630 px",
+            },
           },
         ],
       },
       {
+        kind: "decision",
+        label: "Decision record",
+        items: [
+          { term: "Root cause", text: "Alert messages mistaken for error messages; cluttered screens; no direct channel to cashiers." },
+          { term: "Discarded alternative", text: "A second flow proposal with an extra step, clearer but with a higher development cost." },
+          {
+            term: "Accepted trade-off",
+            text: "Visual polish and extra clarity were sacrificed in exchange for guaranteed compatibility with Delphi's VCL libraries (BGR color).",
+          },
+        ],
+      },
+      {
+        kind: "result",
         id: resultado,
         title: "The Result",
-        blocks: [
+        items: [
+          { title: "Positive qualitative validation", text: "In controlled pilot-store tests at OXXO, observed remotely by video call." },
           {
-            type: "list",
-            items: [
-              "**Positive qualitative validation** in controlled pilot-store tests at OXXO, observed remotely by video call.",
-              "**Documented collaborative process:** the flows were shared with operations staff for direct feedback from real-world context, and the resulting adjustments refined the solutions before closing.",
-              "**No citable impact figure:** the team, in general, never had access to specific metrics at the national level — regardless of my leaving the project.",
-              "**Formal closing deliverable:** a 32-page document with AS-IS/TO-BE, applied heuristics, and the standardized modal system, delivered to Grupo Ti México.",
-            ],
+            title: "Documented collaborative process",
+            text: "The flows were shared with operations staff for direct feedback from real-world context, and the resulting adjustments refined the solutions before closing.",
+          },
+          {
+            title: "No citable impact figure",
+            text: "The team, in general, never had access to specific metrics at the national level — regardless of my leaving the project.",
+          },
+          {
+            title: "Formal closing deliverable",
+            text: "A 32-page document with AS-IS/TO-BE, applied heuristics, and the standardized modal system, delivered to Grupo Ti México.",
           },
         ],
       },
       {
+        kind: "learned",
         id: aprendi,
         title: "What I Learned",
-        blocks: [
-          {
-            type: "p",
-            text: "**When there's no direct channel to the real user, you have to build your own.** Doing my own field research as a customer (Mystery Shopper) — not just trusting what the Product Owner reported — confirmed pain points that were already known and revealed others that fell outside this project's scope. The second lesson was about scope: an isolated modal is never an isolated problem — by standardizing system messages across two different technologies, I understood that a flow's consistency lives in the screens as much as in everything around them.",
-          },
+        lead: "When there's no direct channel to the real user, you have to build your own.",
+        paragraphs: [
+          "Doing my own field research as a customer (Mystery Shopper) — not just trusting what the Product Owner reported — confirmed pain points that were already known and revealed others that fell outside this project's scope.",
+          "The second lesson was about scope: an isolated modal is never an isolated problem — by standardizing system messages across two different technologies, I understood that a flow's consistency lives in the screens as much as in everything around them.",
         ],
       },
     ],
@@ -244,6 +297,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
     description:
       "Redesign of the Look & Feel and UI of OXXO's self-checkout: a tokenized UI Kit, vertical and horizontal formats, 6 audio alerts, and a modal validated with 39 usability tests on Maze. In production since August 2025.",
     cardRole: "Led the Look & Feel and UI design, co-developed the UI Kit",
+    evidence: "39 usability tests",
     tags: [{ label: "Design System" }, { label: "Usability testing", sage: true }],
     facts: [
       { label: "Company", value: "Grupo Ti México (OXXO client)" },
@@ -261,7 +315,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
       ratio: "16 / 9",
       size: "1920 × 1080 px",
     },
-    card: { image: "/assets/img/projects/autocobro/card.jpg" },
+    card: { image: "/img/fotos/proyectos/autocobro.jpg" },
     sections: [
       {
         id: reto,
@@ -487,6 +541,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
     description:
       "Design and development of Best Buy Mexico's Buen Fin landing page: +3,905% in revenue in 2019 and +60% in 2020, splitting each category into its own landing page with complementary products.",
     cardRole: "Web Designer and Developer",
+    evidence: "+3,905% revenue",
     tags: [{ label: "E-commerce" }, { label: "Design + code" }],
     facts: [
       { label: "Company", value: "Best Buy Mexico (the Mexican subsidiary, no longer operating)" },
@@ -500,7 +555,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
       ratio: "16 / 9",
       size: "1920 × 1080 px",
     },
-    card: { image: "/assets/img/projects/buen-fin/card.jpg" },
+    card: { image: "/img/fotos/proyectos/buen-fin.jpg" },
     sections: [
       {
         id: reto,
@@ -642,6 +697,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
     description:
       "Continuous diagnosis of the Novartis Store: a UI Kit that unified the site's visual identity with Novartis's own, and clear communication of the billing process that reduced Call Center complaints.",
     cardRole: "Web and UX Expert, Digital Hub",
+    evidence: "UI Kit implemented",
     tags: [{ label: "UX diagnosis" }, { label: "Healthcare", sage: true }],
     facts: [
       { label: "Company", value: "Novartis (Novartis Store, medication e-commerce)" },
@@ -655,7 +711,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
       ratio: "16 / 9",
       size: "1920 × 1080 px",
     },
-    card: { image: "/assets/img/projects/tienda-novartis/card.jpg" },
+    card: { image: "/img/fotos/proyectos/tienda-novartis.jpg" },
     sections: [
       {
         id: reto,

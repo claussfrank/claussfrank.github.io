@@ -6,15 +6,21 @@ import type { HomeContent } from "../types";
 export const home: HomeContent = {
   hero: {
     name: "Claudia Franco",
-    roles: ["UX / UI Designer", "Web Designer", "Graphic Designer"],
+    tagline: "A UX designer who understands technology to connect users and business.",
+    cta: "View projects",
+    roles: ["UX / UI Designer", "Web designer", "Graphic designer"],
   },
 
   about: {
     title: "About Me",
     lead:
-      "Hi, I'm Clau: I research and analyze behavior to ground decisions, and that helps me build functional interfaces that solve a real need, using graphic design as the visual language to communicate the brand clearly and coherently. I look for my proposals to connect development engineering, user needs, and business goals.",
-    expedition:
-      "To keep this from feeling tedious, think of my portfolio as a trip out to the field, the forest, or anywhere outside the city: out there, it's just you and the tools you brought with you. Each project, then, is a different expedition. Some are already built and need improvements; others start from zero. On some I can propose and implement changes; on others, technical and business constraints set how far I can go. What never changes is the goal: that every decision have a reason behind it, no matter how much the ground shifts. When design, business, and development come together, it doesn't just solve a need — the user comes back to the product without having to think twice.",
+      "Hi, I'm Clau: I research and analyze behavior to ground decisions, and that helps me build functional interfaces that solve a real need, using graphic design as the visual language to communicate the brand clearly and coherently.",
+    leadNext:
+      "I look for my proposals to connect development engineering, user needs, and business goals.",
+    expedition: [
+      "To keep this from feeling tedious, think of my portfolio as a trip out to the field, the forest, or anywhere outside the city: out there, it's just you and the tools you brought with you. Each project, then, is a different expedition. Some are already built and need improvements; others start from zero. On some I can propose and implement changes; on others, technical and business constraints set how far I can go.",
+      "What never changes is the goal: that every decision have a reason behind it, no matter how much the ground shifts. When design, business, and development come together, it doesn't just solve a need — the user comes back to the product without having to think twice.",
+    ],
     // El último párrafo enlaza "go straight to Projects" → #proyectos
     closingBefore:
       "So I invite you to keep reading and see how this turns into a product or a new feature. But if you're in a hurry, ",
@@ -27,6 +33,20 @@ export const home: HomeContent = {
     title: "Projects",
     intro:
       "These are some of the expeditions I've been on. None followed the same route: each project had its own terrain, its own risks, and its own way of getting solved, but that was never a reason to stop. I always move forward with what I have and look for clarity as I go, almost always talking to whoever knows the terrain better than I do. Click into each one to see how I thought through the path.",
+  },
+
+  lab: {
+    label: "Exploring applied AI · Personal project",
+    title: "AI drafts it, the rules decide it",
+    text: "Smart Quoting Tool for Balloon Decoration. I separated the rules engine, which calculates the tier and price, from the AI agent, which only drafts the sales proposal.",
+    // No link until the project page exists (link: { label: "View project", href: "/en/cotizador-ia" })
+    media: {
+      label: "Quoting tool screen",
+      src: "/img/pantallas/cotizador-ia/cotizador.webp",
+      alt: "Screen of the Smart Quoting Tool for Balloon Decoration.",
+      ratio: "4 / 3",
+      size: "840 × 630 px",
+    },
   },
 
   skills: {
@@ -68,7 +88,7 @@ export const home: HomeContent = {
   },
 
   closing: {
-    title: "Liked what you saw",
+    title: "Shall we plan the next one",
     text:
       "Every expedition leaves me better prepared for the next one, and I'd love for us to plan the next one together. If you want to collaborate, or feel like I could help you build something this good, write to me — my contact details are right below.",
     primary: "Email me",

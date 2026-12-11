@@ -13,9 +13,11 @@
   --c-sage: #8fa998;      /* Salvia — SOLO fondo de etiqueta */
   --c-mist: #a8b0ae;      /* Niebla — divisores y trazos */
   --c-border: #d5cec2;    /* Borde de tarjeta */
+  --c-tag: #b0b5b3;       /* Gris etiqueta: solo fondo de pill, texto carbón 7.5:1 (reemplaza a salvia) */
+  --c-pink: #ff4f9f;      /* Rosa: solo sobre carbón (6.3:1) o ciruela (4.2:1, texto grande / iconos) */
 
   --radius-card: 1.5rem;
-  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-organic: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -27,12 +29,13 @@
   --color-sage: var(--c-sage);
   --color-mist: var(--c-mist);
   --color-line: var(--c-border);
+  --color-tag: var(--c-tag);
 
   --font-display: var(--font-jakarta);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains);
+  --font-sans: var(--font-jakarta);
+  --font-condensed: var(--font-anton);
 
-  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-organic: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ── Base ─────────────────────────────────────────────────────── */
@@ -44,9 +47,9 @@ html {
 body {
   background: var(--c-bg);
   color: var(--c-text);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
   font-size: 1.125rem; /* 18px */
-  line-height: 1.6;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -75,14 +78,40 @@ body {
 .h2      { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); }
 .h3      { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); font-weight: 700; }
 
+/* Condensada en mayúsculas: títulos de sección y cifras grandes (estilo cartel).
+   Las mayúsculas van con text-transform: el lector de pantalla lee la palabra normal. */
+.poster {
+  font-family: var(--font-anton), "Arial Narrow", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  /* 1.08: con menos, los acentos y la ¿ en mayúscula (Ó, Á, Í) chocan con la línea de arriba */
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.t-mega    { font-size: clamp(4rem, 1.5rem + 11vw, 11rem); }
+.t-section { font-size: clamp(3.25rem, 1.6rem + 6vw, 7.5rem); }
+/* Título monumental a lo ancho (Proyectos): cabe en una línea de 320px a 1920px */
+.t-lineup  { font-size: clamp(3.5rem, 15vw, 15.5rem); }
+@media (min-width: 768px) {
+  .t-lineup { font-size: clamp(3.5rem, 0.5rem + 17vw, 15.5rem); }
+}
+.t-stat    { font-size: clamp(2.5rem, 1.8rem + 2.4vw, 3.5rem); line-height: 1; }
+/* Casos de estudio (plantilla editorial) */
+.t-case    { font-size: clamp(3.5rem, 1rem + 7.5vw, 8rem); }
+.t-h2      { font-size: clamp(3rem, 1.6rem + 4.4vw, 5.5rem); }
+.t-step    { font-size: 2.5rem; line-height: 1; }
+
 /* Punto ciruela: el "hilo conductor" de autoría */
 .dot { color: var(--c-accent); }
 
+/* Etiquetas / metadatos: misma Plus Jakarta Sans en mayúsculas espaciadas (máx. 2 tipografías) */
 .eyebrow {
-  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
   font-size: 0.8125rem;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: var(--c-text-2);
 }
 
@@ -97,6 +126,49 @@ body {
 }
 .prose-case p + p { margin-top: 1.25rem; }
 .prose-case strong { font-weight: 600; }
+
+/* ── Secciones de color ──────────────────────────────────────────
+   Redefinen los tokens dentro de la sección: texto, bordes, botones y el
+   anillo de foco se adaptan solos. Contraste verificado (WCAG AA):
+   carbón  → texto #F4EFE6 13.6:1 · apoyo #BDB7AC 7.8:1 · acento rosa #FF4F9F 5.1:1
+   ciruela → texto #F4EFE6 9.6:1  · apoyo #DCC3CE 6.7:1 · acento crema 9.6:1 */
+.theme-ink {
+  --c-bg: #222423;
+  --c-surface: #2c2f2d;
+  --c-text: #f4efe6;
+  --c-text-2: #bdb7ac;
+  /* Rosa: variante luminosa del ciruela, solo para secciones de fondo oscuro */
+  --c-accent: var(--c-pink);
+  --c-mist: #4a4d4b;
+  --c-border: #3d403e;
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+.theme-plum {
+  --c-bg: #6a2142;
+  --c-surface: #5c1c39;
+  --c-text: #f4efe6;
+  --c-text-2: #dcc3ce;
+  --c-accent: #f4efe6;
+  --c-mist: #8a4664;
+  --c-border: #84405f;
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+/* Arena: sección clara alterna (apoyo #5C5E5B 5.1:1) */
+.theme-sand {
+  --c-surface: #f4efe6;
+  background: #eae2d3;
+}
+
+/* Marcador de sección: fila de etiquetas mono arriba de cada sección */
+.marker {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--c-mist);
+}
 
 /* ── Componentes ──────────────────────────────────────────────── */
 .card {
@@ -128,10 +200,25 @@ body {
   translate: 4px 0;
 }
 
+/* Pill = categoría corta que solo informa (rol, tipo de hallazgo, evidencia). Sin borde: no se pulsa. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.5rem 0.875rem;
+  background: var(--c-tag);
+  color: #222423;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
 .tag {
   display: inline-flex;
   align-items: center;
-  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -184,9 +271,8 @@ body {
   border-color: var(--c-accent);
   color: var(--c-accent);
 }
+/* El icono del botón conserva su color en hover/foco (sigue al texto) */
 .btn svg { transition: color 0.35s, translate 0.35s var(--ease-organic); }
-.btn:hover svg, .btn:focus-visible svg { color: var(--c-accent); }
-.btn-secondary:hover svg { color: currentColor; }
 
 .link-inline {
   text-decoration: underline;
@@ -285,31 +371,27 @@ body {
   stroke-dashoffset: 0;
 }
 
-/* Trazo vinculado al scroll cuando el navegador lo soporta */
-@supports (animation-timeline: view()) {
-  .js .draw-scroll path {
-    transition: none;
-    animation: draw-in linear both;
-    animation-timeline: view();
-    animation-range: entry 10% cover 45%;
-  }
+/* Imagen ampliada (components/case/ImageZoom.tsx): <dialog> a pantalla completa, fondo carbón 92% */
+.zoom-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1.5rem;
+  border: 0;
+  background: transparent;
+  overflow: auto;
 }
-@keyframes draw-in {
-  from { stroke-dashoffset: 1; }
-  to   { stroke-dashoffset: 0; }
+.zoom-dialog[open] {
+  display: grid;
+  place-items: center;
+  animation: zoom-fade 0.35s var(--ease-organic);
 }
-
-/* Parallax sutil para ilustraciones decorativas de fondo */
-@supports (animation-timeline: scroll()) {
-  .parallax {
-    animation: drift linear both;
-    animation-timeline: view();
-  }
-}
-@keyframes drift {
-  from { transform: translateY(8%); }
-  to   { transform: translateY(-8%); }
-}
+.zoom-dialog::backdrop { background: rgb(34 36 35 / 0.92); }
+@keyframes zoom-fade { from { opacity: 0; } }
 
 /* Header que aparece al subir */
 .site-header {
@@ -338,3 +420,10 @@ body {
   .btn:focus-visible { translate: none; scale: none; }
   .site-header[data-hidden="true"] { transform: none; }
 }
+
+/* En la sección ciruela el acento es crema: la sombra y el borde del hover usan el rosa
+   para comportarse igual que en el resto del sitio. El icono conserva su color. */
+.theme-plum .btn-primary:hover,
+.theme-plum .btn-primary:focus-visible { box-shadow: 4px 4px 0 0 var(--c-pink); }
+.theme-plum .btn-secondary:hover,
+.theme-plum .btn-secondary:focus-visible { border-color: var(--c-pink); color: var(--c-text); }

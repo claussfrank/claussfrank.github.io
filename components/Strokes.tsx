@@ -1,5 +1,5 @@
-// Ilustraciones de línea fina PROVISIONALES (Claudia hará el rediseño completo de
-// ilustraciones). Todas son decorativas: aria-hidden y sin texto.
+// Ilustraciones de línea fina PROVISIONALES: luna del hero e íconos de Habilidades
+// (Claudia hará el rediseño de ilustraciones). Decorativas: aria-hidden y sin texto.
 // Cada trazo usa pathLength="1" para poder "dibujarse" con stroke-dashoffset.
 
 import type { SkillIcon } from "@/content/types";
@@ -13,50 +13,6 @@ const svg = {
   focusable: false,
 };
 
-/** Subrayado a mano alzada bajo una palabra clave */
-export const Underline = ({ className }: P) => (
-  <svg {...svg} viewBox="0 0 400 24" preserveAspectRatio="none" className={className}>
-    <path
-      pathLength={1}
-      d="M4 16c60-8 130-11 200-9 62 2 120 5 190-3"
-      stroke="var(--c-accent)"
-      strokeWidth={3}
-    />
-    <path
-      pathLength={1}
-      d="M40 21c70-5 160-6 300-4"
-      stroke="var(--c-mist)"
-      strokeWidth={1.5}
-    />
-  </svg>
-);
-
-/** Óvalo que enmarca una palabra */
-export const Oval = ({ className }: P) => (
-  <svg {...svg} viewBox="0 0 220 90" preserveAspectRatio="none" className={className}>
-    <path
-      pathLength={1}
-      d="M120 8C60 4 10 22 8 46c-2 26 52 40 112 38 58-2 96-18 94-42C212 18 160 6 98 10"
-      stroke="var(--c-accent)"
-      strokeWidth={1.75}
-    />
-  </svg>
-);
-
-/** Rama botánica abstracta */
-export const Branch = ({ className }: P) => (
-  <svg {...svg} viewBox="0 0 160 320" className={className}>
-    <g stroke="var(--c-mist)" strokeWidth={1.25}>
-      <path pathLength={1} d="M80 316C78 240 86 160 76 90 70 50 82 20 96 4" />
-      <path pathLength={1} d="M79 250c-22-6-40-24-46-48 22 4 40 20 46 48Z" />
-      <path pathLength={1} d="M81 200c20-8 36-28 40-52-20 6-36 24-40 52Z" />
-      <path pathLength={1} d="M78 150c-20-8-34-26-36-48 20 6 34 24 36 48Z" />
-      <path pathLength={1} d="M79 104c16-8 28-24 30-42-16 6-28 20-30 42Z" />
-      <path pathLength={1} d="M84 56c-12-6-20-18-20-32 12 5 20 16 20 32Z" />
-    </g>
-    <circle cx="96" cy="6" r="3" fill="var(--c-accent)" />
-  </svg>
-);
 
 /** Luna de línea fina para el hero (placeholder de la ilustración de la luna) */
 export const Moon = ({ className }: P) => (

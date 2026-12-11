@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { path } from "@/content/site";
-import type { CaseStudy, Lang, Media, SkillIcon, Stat } from "@/content/types";
+import type { CaseStudy, LegacyCase, Lang, Media, SkillIcon, Stat } from "@/content/types";
 import { t } from "@/content/ui";
 import { ArrowRight } from "./Icons";
 import { CoverVideo } from "./CoverVideo";
@@ -30,6 +30,18 @@ export function Dotted({ text, mark = "." }: { text: string; mark?: string }) {
   );
 }
 
+/** Pregunta con los dos signos (¿ ?) en color; en inglés solo el final */
+export function Question({ text }: { text: string }) {
+  const open = text.startsWith("¿");
+  return (
+    <>
+      {open && <span className="dot">¿</span>}
+      {open ? text.slice(1) : text}
+      <span className="dot">?</span>
+    </>
+  );
+}
+
 /** Espacio reservado de imagen: reserva aspect-ratio y documenta ruta + alt */
 export function MediaSlot({
   media,
@@ -37,10 +49,13 @@ export function MediaSlot({
   className = "",
   reveal = true,
   caption = true,
+  fit = "cover",
 }: {
   media: Media;
   lang: Lang;
   className?: string;
+  /** "contain": la imagen completa sin recortar, sobre fondo crema (antes/después, tablas) */
+  fit?: "cover" | "contain";
   /** false dentro de un carrusel: las diapositivas fuera de pantalla no deben quedar ocultas */
   reveal?: boolean;
   caption?: boolean;
@@ -52,10 +67,16 @@ export function MediaSlot({
     return (
       <figure className={fig}>
         <div
-          className="media-frame relative overflow-hidden rounded-[var(--radius-card)] bg-surface"
+          className={`media-frame relative overflow-hidden rounded-[var(--radius-card)] ${fit === "contain" ? "bg-bg" : "bg-surface"}`}
           style={{ aspectRatio: media.ratio ?? "16 / 9" }}
         >
-          <Image src={media.src} alt={media.alt} fill sizes="(min-width: 1024px) 860px, 100vw" className="object-cover" />
+          <Image
+            src={media.src}
+            alt={media.alt}
+            fill
+            sizes="(min-width: 1024px) 860px, 100vw"
+            className={fit === "contain" ? "object-contain" : "object-cover"}
+          />
         </div>
       </figure>
     );
@@ -135,7 +156,7 @@ export function SectionHeading({
   );
 }
 
-export function Tags({ tags, label }: { tags: CaseStudy["tags"]; label: string }) {
+export function Tags({ tags, label }: { tags: LegacyCase["tags"]; label: string }) {
   return (
     <ul className="flex flex-wrap gap-2" aria-label={label}>
       {tags.map((t) => (
@@ -147,65 +168,57 @@ export function Tags({ tags, label }: { tags: CaseStudy["tags"]; label: string }
   );
 }
 
-/** Tarjeta modular de caso de estudio (Home) */
-export function CaseCard({
-  data,
-  lang,
+/** Marcador de sección (estilo cartel): número + nombre a la izquierda, folio a la derecha.
+ *  Es decorativo: el encabezado real de la sección viene después. */
+export function SectionMarker({
   index,
-  mediaSize,
+  label,
+  total,
+  folio = "Claudia Franco",
 }: {
-  data: CaseStudy;
-  lang: Lang;
-  index: number;
-  /** Medida de exportación de la imagen de esta tarjeta, p. ej. "1300 × 800 px" */
-  mediaSize: string;
+  index: string;
+  label: string;
+  total: string;
+  /** Texto del folio de la derecha: "Claudia Franco" en el Home, el nombre del caso en los casos */
+  folio?: string;
 }) {
-  const ui = t(lang);
-  // Misma altura para todas las imágenes: 16:10 en móvil (1 columna), fija desde tablet
-  const frame = "relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] md:aspect-auto md:h-72 lg:h-[400px]";
-  // Efecto cristal al hacer hover o al enfocar la tarjeta con teclado
-  const glass =
-    "pointer-events-none absolute inset-0 flex items-center justify-center rounded-[inherit] bg-bg/10 opacity-0 backdrop-blur-[2px] ring-1 ring-inset ring-white/40 transition-opacity duration-500 ease-organic group-hover:opacity-100 group-focus-within:opacity-100 motion-reduce:transition-none";
-
   return (
-    <article
-      className="card card-link reveal group relative flex h-full flex-col overflow-hidden"
-      style={{ "--reveal-delay": `${(index % 2) * 90}ms` } as React.CSSProperties}
+    <div className="marker eyebrow" aria-hidden="true">
+      <span>
+        <span className="text-accent">{index}</span> — {label}
+      </span>
+      <span className="hidden sm:inline">
+        {folio} — {index} / {total}
+      </span>
+    </div>
+  );
+}
+
+/** Fila de proyecto del Home: número · eyebrow + título + rol · imagen. Toda la fila es el enlace. */
+export function ProjectRow({ data, lang, index }: { data: CaseStudy; lang: Lang; index: number }) {
+  const ui = t(lang);
+  return (
+    <li
+      className="reveal group relative grid gap-5 border-t border-line py-8 md:grid-cols-[4rem_minmax(0,1fr)_14rem] md:items-start md:gap-8 md:py-10 lg:grid-cols-[5.5rem_minmax(0,1fr)_20rem] lg:gap-12 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-accent"
+      style={{ "--reveal-delay": `${index * 80}ms` } as React.CSSProperties}
     >
-      <div className="p-3">
-        {data.card ? (
-          <div className={frame} aria-hidden="true">
-            {/* Decorativa: el título enlazado ya describe la tarjeta */}
-            <Image src={data.card.image} alt="" fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover" />
-            <div className={glass}>
-              {/* Pastilla "Ver caso →": sube un poco al aparecer el cristal */}
-              <span className="inline-flex translate-y-2 items-center gap-2 rounded-full bg-bg/90 px-5 py-2.5 text-[0.95rem] font-medium text-ink shadow-sm transition-transform duration-500 ease-organic group-hover:translate-y-0 group-focus-within:translate-y-0 motion-reduce:translate-y-0 motion-reduce:transition-none">
-                {ui.card.view}
-                <ArrowRight className="text-accent" />
-              </span>
-            </div>
-          </div>
-        ) : (
-          <div className={`media-slot flex items-end p-4 ${frame}`} aria-hidden="true">
-            <span className="eyebrow rounded-full bg-bg/90 px-3 py-1.5">
-              {ui.media.pending} · {mediaSize}
-            </span>
-          </div>
-        )}
-      </div>
-      <div className="flex flex-1 flex-col gap-4 px-6 pb-7 pt-3 md:px-8">
-        <p className="eyebrow flex items-center gap-3">
-          <span className="text-accent" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}
+      {/* Número grande: gris en reposo, acento al hover/foco de la fila */}
+      <span
+        className="poster hidden text-[clamp(2.5rem,1.8rem+1.6vw,3.5rem)] text-ink-2 transition-colors duration-300 ease-organic group-hover:text-accent group-has-[a:focus-visible]:text-accent md:block"
+        aria-hidden="true"
+      >
+        {String(index + 1).padStart(2, "0")}
+      </span>
+      <div className="flex flex-col gap-3">
+        <p className="eyebrow">
+          <span className="text-accent md:hidden" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")} ·{" "}
           </span>
           {data.eyebrow}
         </p>
-        <h3 className="display h3 text-balance">
-          {/* El enlace cubre toda la tarjeta (::after) para un objetivo táctil amplio */}
-          <Link
-            href={path(lang, `/${data.slug}`)}
-            className="after:absolute after:inset-0 after:rounded-[var(--radius-card)] focus-visible:outline-none"
-          >
+        <h3 className="display max-w-[26ch] text-[clamp(1.5rem,1.1rem+1.4vw,2.375rem)] leading-[1.1]">
+          {/* El enlace cubre toda la fila (::after); la imagen lleva pointer-events-none para no taparlo */}
+          <Link href={path(lang, `/${data.slug}`)} className="after:absolute after:inset-0 focus-visible:outline-none">
             {data.title}
           </Link>
         </h3>
@@ -213,54 +226,60 @@ export function CaseCard({
           <span className="sr-only">{ui.card.role}</span>
           {data.cardRole}
         </p>
-        <div className="mt-auto flex items-end justify-between gap-4 pt-2">
-          <Tags tags={data.tags} label={ui.caseStudy.tags} />
-          <span
-            className="arrow inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-ink"
-            aria-hidden="true"
-          >
-            <ArrowRight />
-          </span>
-        </div>
+        {/* Evidencia: una cifra o hecho real del caso (pill: solo informa) */}
+        <span className="pill self-start">{data.evidence}</span>
+        <span className="arrow eyebrow mt-1 inline-flex items-center gap-2 text-ink" aria-hidden="true">
+          {ui.card.view}
+          {/* 24px → 32px al hover con scale (no mueve el texto ni cambia la altura de la fila) */}
+          <ArrowRight className="size-6 origin-left text-accent transition-transform duration-300 ease-organic group-hover:translate-x-2 group-hover:scale-[1.3334] motion-reduce:transition-none" />
+        </span>
       </div>
-    </article>
+      <div className="pointer-events-none relative order-first aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] bg-surface md:order-none md:aspect-[4/3]" aria-hidden="true">
+        {data.card && (
+          // Decorativa: el título enlazado ya describe la fila
+          <Image
+            src={data.card.image}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 20rem, (min-width: 768px) 14rem, 100vw"
+            className="object-cover transition-transform duration-700 ease-organic group-hover:scale-[1.03] motion-reduce:transition-none"
+          />
+        )}
+      </div>
+    </li>
   );
 }
 
-/** Micro-tarjeta de habilidad blanda */
-export function SkillCard({
+/** Habilidad blanda: sin caja, separada por una línea arriba (como una ficha).
+ *  Va dentro de SkillsCarousel, por eso no lleva "reveal" (las de fuera de pantalla quedarían ocultas). */
+export function SkillItem({
   icon,
   tool,
   title,
   text,
   index,
-  className = "",
 }: {
   icon: SkillIcon;
   tool: string;
   title: string;
   text: string;
   index: number;
-  className?: string;
 }) {
   return (
-    <article
-      className={`card reveal group flex flex-col gap-5 p-7 md:p-8 ${className}`}
-      style={{ "--reveal-delay": `${(index % 3) * 90}ms` } as React.CSSProperties}
-    >
+    <div className="group flex h-full flex-col gap-4 border-t border-ink pt-6">
       <div className="flex items-start justify-between">
         <span className="draw text-ink transition-transform duration-500 ease-organic group-hover:-rotate-6">
           <ToolIcon name={icon} />
         </span>
         <span className="eyebrow" aria-hidden="true">
-          {tool}
+          {String(index + 1).padStart(2, "0")} · {tool}
         </span>
       </div>
       <h3 className="display h3">
         <Dotted text={title} />
       </h3>
       <p className="text-base leading-relaxed text-ink-2">{text}</p>
-    </article>
+    </div>
   );
 }
 

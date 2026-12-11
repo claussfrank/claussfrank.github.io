@@ -131,7 +131,7 @@ export function ScreensCarousel({
               }`}
             >
               {/* En celular solo el número; el nombre completo desde tablet (y siempre para lector de pantalla) */}
-              <span aria-hidden="true" className="font-mono text-xs md:mr-2 md:opacity-70">
+              <span aria-hidden="true" className="font-sans text-xs font-semibold md:mr-2 md:opacity-70">
                 {pad(i + 1)}
               </span>
               <span className="sr-only md:not-sr-only">{n}</span>

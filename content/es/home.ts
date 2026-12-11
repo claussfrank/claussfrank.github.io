@@ -1,4 +1,4 @@
-// Texto del Home en ESPAÑOL — copiado tal cual de claude/aboutMe.md.
+// Texto del Home en ESPAÑOL — copiado tal cual de claude/design-handoff/contenido/aboutMe.md.
 // La versión en inglés (content/en/home.ts) debe tener la misma estructura: npm run check:i18n
 
 import type { HomeContent } from "../types";
@@ -6,15 +6,21 @@ import type { HomeContent } from "../types";
 export const home: HomeContent = {
   hero: {
     name: "Claudia Franco",
-    roles: ["Diseñadora UX / UI", "Diseñadora Web", "Diseñadora Gráfica"],
+    tagline: "Diseñadora UX que entiende la tecnología para conectar usuario y negocio.",
+    cta: "Ver proyectos",
+    roles: ["Diseñadora UX / UI", "Diseñadora web", "Diseñadora gráfica"],
   },
 
   about: {
     title: "Acerca de mí",
     lead:
-      "Hola, soy Clau: investigo y analizo comportamientos para fundamentar decisiones, y eso me ayuda a construir interfaces funcionales que resuelven una necesidad, basándome en el diseño gráfico como lenguaje visual para comunicar la marca con claridad y coherencia. Busco que mis propuestas conecten la ingeniería de desarrollo, las necesidades del usuario y los objetivos del negocio.",
-    expedition:
-      "Para que esto no te resulte tan tedioso, piensa en mi portafolio como una salida al campo, al bosque o a cualquier lugar fuera de la ciudad: ahí afuera solo cuentas tú y las herramientas que llevas contigo. Cada proyecto, entonces, es una expedición distinta. Algunas ya están construidas y piden mejoras; otras empiezan desde cero. En algunas puedo proponer e implementar cambios; en otras, las restricciones técnicas y de negocio marcan qué tan lejos puedo llegar. Lo que nunca cambia es el objetivo: que cada decisión tenga una razón de ser, sin importar cuánto se mueva el terreno. Cuando el área de diseño, negocio y desarrollo se alinean, no solo se resuelve una necesidad, sino que el usuario vuelve a usar el producto sin tener que pensarlo dos veces.",
+      "Hola, soy Clau: investigo y analizo comportamientos para fundamentar decisiones, y eso me ayuda a construir interfaces funcionales que resuelven una necesidad, basándome en el diseño gráfico como lenguaje visual para comunicar la marca con claridad y coherencia.",
+    leadNext:
+      "Busco que mis propuestas conecten la ingeniería de desarrollo, las necesidades del usuario y los objetivos del negocio.",
+    expedition: [
+      "Para que esto no te resulte tan tedioso, piensa en mi portafolio como una salida al campo, al bosque o a cualquier lugar fuera de la ciudad: ahí afuera solo cuentas tú y las herramientas que llevas contigo. Cada proyecto, entonces, es una expedición distinta. Algunas ya están construidas y piden mejoras; otras empiezan desde cero. En algunas puedo proponer e implementar cambios; en otras, las restricciones técnicas y de negocio marcan qué tan lejos puedo llegar.",
+      "Lo que nunca cambia es el objetivo: que cada decisión tenga una razón de ser, sin importar cuánto se mueva el terreno. Cuando el área de diseño, negocio y desarrollo se alinean, no solo se resuelve una necesidad, sino que el usuario vuelve a usar el producto sin tener que pensarlo dos veces.",
+    ],
     // El último párrafo enlaza "ve directo a proyectos" → #proyectos
     closingBefore:
       "Por eso te invito a seguir leyendo y ver cómo esto se transforma en un producto o una nueva funcionalidad. Pero si llevas prisa, ",
@@ -27,6 +33,20 @@ export const home: HomeContent = {
     title: "Proyectos",
     intro:
       "Estas son algunas de las expediciones que he recorrido. Ninguna siguió la misma ruta: cada proyecto tuvo su propio terreno, sus propios riesgos y su forma de resolverse, pero eso nunca fue razón para detenerme. Siempre avanzo con lo que tengo y busco claridad conforme camino, casi siempre hablando con quien conoce el terreno mejor que yo. Entra a cada uno para ver cómo pensé el camino.",
+  },
+
+  lab: {
+    label: "Explorando IA aplicada · Proyecto personal",
+    title: "La IA redacta, las reglas deciden",
+    text: "Cotizador Inteligente para Decoración con Globos. Separé el motor de reglas, que calcula nivel y precio, del agente de IA, que solo redacta la propuesta comercial.",
+    // Sin enlace hasta que exista la página del proyecto (link: { label: "Ver proyecto", href: "/cotizador-ia" })
+    media: {
+      label: "Pantalla del cotizador",
+      src: "/img/pantallas/cotizador-ia/cotizador.webp",
+      alt: "Pantalla del Cotizador Inteligente para Decoración con Globos.",
+      ratio: "4 / 3",
+      size: "840 × 630 px",
+    },
   },
 
   skills: {
@@ -68,7 +88,7 @@ export const home: HomeContent = {
   },
 
   closing: {
-    title: "¿Te gustó lo que viste",
+    title: "¿Armamos la próxima",
     text:
       "Cada expedición me deja mejor preparada para la siguiente, y me encantaría que armemos la próxima juntos. Si quieres colaborar o sientes que puedo ayudarte a construir algo así de bueno, escríbeme, aquí abajo tienes mis datos de contacto.",
     primary: "Escríbeme un correo",

@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { mailto, neighbors, path } from "@/content/site";
-import type { Block, CaseStudy as Case, Lang } from "@/content/types";
+import type { Block, CaseStudy as Case, LegacyCase, Lang } from "@/content/types";
 import { t, type UI } from "@/content/ui";
 import { ArrowLeft, ArrowRight, Mail } from "./Icons";
-import { Branch, Underline } from "./Strokes";
+import EditorialCase from "./case/EditorialCase";
 import { ScreensCarousel } from "./ScreensCarousel";
-import { Dotted, MediaSlot, Rich, StatBlock, Tags } from "./ui";
+import { Dotted, MediaSlot, Question, Rich, StatBlock, Tags } from "./ui";
 
 function Blocks({ blocks, lang, ui }: { blocks: Block[]; lang: Lang; ui: UI }) {
   return (
@@ -139,7 +139,12 @@ function Blocks({ blocks, lang, ui }: { blocks: Block[]; lang: Lang; ui: UI }) {
   );
 }
 
+/** Casos en formato editorial → plantilla nueva; el resto, la anterior (hasta migrarlos) */
 export default function CaseStudy({ data, lang }: { data: Case; lang: Lang }) {
+  return data.format === "editorial" ? <EditorialCase data={data} lang={lang} /> : <LegacyCaseStudy data={data} lang={lang} />;
+}
+
+function LegacyCaseStudy({ data, lang }: { data: LegacyCase; lang: Lang }) {
   const { prev, next } = neighbors(lang, data.slug);
   const ui = t(lang);
   const home = path(lang, "/");
@@ -148,7 +153,6 @@ export default function CaseStudy({ data, lang }: { data: Case; lang: Lang }) {
     <>
       {/* Encabezado del caso */}
       <section className="relative overflow-hidden pt-28 md:pt-36" aria-labelledby="titulo-caso">
-        <Branch className="parallax draw draw-scroll pointer-events-none absolute -right-6 top-20 hidden h-80 w-40 lg:block" />
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10">
           <nav aria-label={ui.caseStudy.breadcrumb} className="mb-10">
             <ol className="eyebrow flex flex-wrap items-center gap-2">
@@ -170,7 +174,6 @@ export default function CaseStudy({ data, lang }: { data: Case; lang: Lang }) {
           <h1 id="titulo-caso" className="display h1-case reveal max-w-[24ch] text-balance">
             <Dotted text={data.title} />
           </h1>
-          <Underline className="draw reveal mt-4 h-5 w-48 md:w-72" />
 
           {/* Portada a lo ancho de las 12 columnas */}
           <MediaSlot media={data.cover} lang={lang} className="mt-12" />
@@ -261,8 +264,7 @@ export default function CaseStudy({ data, lang }: { data: Case; lang: Lang }) {
 
         <div className="card reveal mt-4 flex flex-col items-start gap-6 p-8 md:flex-row md:items-center md:justify-between md:p-10">
           <p className="display text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)]">
-            {ui.caseStudy.ctaTitle}
-            <span className="dot">?</span>
+            <Question text={ui.caseStudy.ctaTitle} />
           </p>
           <a href={mailto(lang)} className="btn btn-primary">
             <Mail />

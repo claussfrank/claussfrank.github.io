@@ -1,28 +1,26 @@
 import Image from "next/image";
 import { contact, getCases, getHome, mailto } from "@/content/site";
 import { caseOrder, type Lang } from "@/content/types";
-import { Mail, Phone } from "./Icons";
+import { t } from "@/content/ui";
+import { ArrowRight, Mail, Phone } from "./Icons";
 import LangRedirect from "./LangRedirect";
-import { Branch, Moon, Oval, Underline } from "./Strokes";
-import { CaseCard, SectionHeading, SkillCard } from "./ui";
+import { SkillsCarousel } from "./SkillsCarousel";
+import { Moon } from "./Strokes";
+import { Dotted, MediaSlot, ProjectRow, Question, SectionHeading, SectionMarker, SkillItem } from "./ui";
 
 const shell = "mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10";
+// Número total de secciones para el folio de los marcadores ("02 / 04")
+const TOTAL = "04";
 
-// Grilla humana: módulos de tamaños distintos en lugar de columnas idénticas
-// Cada tarjeta: columnas que ocupa + medida de exportación de su imagen (al doble, para Retina)
-// Una entrada por posición en la grilla (el orden de los casos está en caseOrder, content/types.ts)
-const projectLayout = [
-  { span: "md:col-span-7", size: "1300 × 800 px" }, // 01 ancha
-  { span: "md:col-span-5", size: "900 × 800 px" }, //  02 angosta
-  { span: "md:col-span-5", size: "900 × 800 px" }, //  03 angosta
-  { span: "md:col-span-7", size: "1300 × 800 px" }, // 04 ancha
-];
-const skillSpans = ["lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-5", "lg:col-span-7"];
-
-/** Home de cualquiera de los dos idiomas (app/(es)/page.tsx y app/(en)/en/page.tsx) */
+/**
+ * Home de cualquiera de los dos idiomas (app/(es)/page.tsx y app/(en)/en/page.tsx).
+ * Ritmo de color por sección (estilo cartel): crema → crema → carbón → arena → ciruela.
+ */
 export default function HomePage({ lang }: { lang: Lang }) {
-  const { hero, about, projects, skills, closing } = getHome(lang);
+  const { hero, about, projects, lab, skills, closing } = getHome(lang);
   const cases = getCases(lang);
+  const ui = t(lang);
+  const labels = ui.nav.items;
   const [leadBefore, leadAfter] = about.lead.split("Clau");
 
   return (
@@ -30,21 +28,31 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <LangRedirect lang={lang} />
       {/* ── 1. Inicio ──────────────────────────────────────────── */}
       <section id="inicio" aria-labelledby="titulo-inicio" className="relative flex min-h-[min(92svh,980px)] flex-col pt-24">
-        <div className={`${shell} grid flex-1 items-center gap-10 py-10 md:grid-cols-[1.35fr_1fr]`}>
+        {/* Cabecera índice de portada editorial: "PORTAFOLIO UX/UI ······ 2026" */}
+        <div className={`${shell} w-full`}>
+          <p className="marker eyebrow">
+            <span>{ui.hero.index}</span>
+            <span className="text-accent">{ui.hero.year}</span>
+          </p>
+        </div>
+        <div className={`${shell} grid w-full flex-1 items-center gap-10 py-10 md:grid-cols-[1.35fr_1fr]`}>
           <div>
-            <h1 id="titulo-inicio" className="display h1-hero reveal">
+            <h1 id="titulo-inicio" className="poster t-mega reveal">
               <span className="block">Claudia</span>
-              <span className="relative inline-block">
-                Franco
-                <Underline className="draw absolute -bottom-3 left-0 h-5 w-full md:-bottom-5" />
-              </span>
-              <span className="dot inline-block origin-bottom-left -rotate-12" aria-hidden="true">
+              Franco
+              <span className="dot" aria-hidden="true">
                 .
               </span>
             </h1>
+            {/* Frase de presentación (borrador) + botón a Proyectos */}
+            <p className="reveal mt-7 max-w-[30ch] text-2xl font-semibold leading-[1.3] tracking-[-0.01em]">{hero.tagline}</p>
+            <a href="#proyectos" className="btn btn-primary reveal mt-7">
+              {hero.cta}
+              <ArrowRight />
+            </a>
           </div>
           <div className="reveal relative mx-auto w-full max-w-sm md:max-w-none" style={{ "--reveal-delay": "150ms" } as React.CSSProperties}>
-            {/* Placeholder de la ilustración de la luna */}
+            {/* Ilustración de la luna (línea fina; placeholder hasta la ilustración final) */}
             <Moon className="draw w-full" />
           </div>
         </div>
@@ -68,118 +76,146 @@ export default function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* ── 2. Acerca de mí (bitácora bento) ───────────────────── */}
-      <section id="acercaDeMi" aria-labelledby="titulo-acerca" className="py-20 md:py-28">
+      {/* ── 2. Acerca de mí ─────────────────────────────────────── */}
+      <section id="acercaDeMi" aria-labelledby="titulo-acerca" className="pb-20 pt-16 md:pb-28 md:pt-20">
         <div className={shell}>
+          <SectionMarker index="01" label={labels.acercaDeMi} total={TOTAL} />
           <SectionHeading id="titulo-acerca" title={about.title} srOnly />
-          <div className="grid gap-12 md:grid-cols-12 md:gap-16">
-            {/* Columna de texto: párrafos sueltos, sin tarjetas, todos con el mismo tamaño y estilo */}
-            <div className="flex max-w-[68ch] flex-col gap-8 md:col-span-7">
-              <p className="reveal text-ink">
+          {/* Ficha ejecutiva: retrato 4:5 a la izquierda + texto en columna limpia */}
+          <div className="mt-12 flex flex-wrap items-start gap-12 md:mt-16">
+            <figure className="reveal relative aspect-[4/5] w-full min-w-0 max-w-[380px] flex-[0_1_380px] overflow-hidden rounded-[var(--radius-card)] bg-surface">
+              <Image src="/img/fotos/about/retrato.jpg" alt={about.portraitAlt} fill sizes="(min-width: 768px) 380px, 100vw" className="object-cover" />
+            </figure>
+            <div className="min-w-0 max-w-[68ch] flex-[1_1_520px]">
+              {/* Entrada destacada; "Clau" en ciruela como firma */}
+              <p className="reveal mb-6 text-2xl font-semibold leading-[1.35] tracking-[-0.01em]">
                 {leadBefore}
-                <span className="relative inline-block">
-                  Clau
-                  <Oval className="draw pointer-events-none absolute -inset-x-3 -inset-y-2 h-[calc(100%+1rem)] w-[calc(100%+1.5rem)]" />
-                </span>
+                <span className="text-accent">Clau</span>
                 {leadAfter}
               </p>
-              <p className="reveal text-ink">{about.expedition}</p>
-              {/* Tercer párrafo: fila propia a lo ancho de las 12 columnas */}
-              <p className="reveal text-ink md:col-span-7">
+              <p className="reveal mb-5">{about.leadNext}</p>
+              {about.expedition.map((p) => (
+                <p key={p} className="reveal mb-5 text-ink-2">
+                  {p}
+                </p>
+              ))}
+              <p className="reveal text-ink-2">
                 {about.closingBefore}
-                <a href="#proyectos" className="link-inline">
+                <a href="#proyectos" className="link-inline font-semibold text-accent">
                   {about.closingLink}
                 </a>
                 {about.closingAfter}
-                <span aria-hidden="true" className="display ml-2 text-accent">↓</span>
               </p>
-
-
             </div>
-
-            {/* Retrato: se queda fijo mientras se lee el texto en escritorio */}
-            <figure className="reveal md:sticky md:top-28 md:col-span-5 md:self-start">
-              <Image
-                src="/assets/img/about/retrato.jpg"
-                alt={about.portraitAlt}
-                width={900}
-                height={1200}
-                sizes="(min-width: 768px) 40vw, 100vw"
-                className="h-auto w-full rounded-[var(--radius-card)] object-cover"
-              />
-            </figure>
-
-
           </div>
         </div>
       </section>
 
-      {/* ── 3. Proyectos ──────────────────────────────────────── */}
-      <section id="proyectos" aria-labelledby="titulo-proyectos" className="border-t border-mist py-20 md:py-28">
+      {/* ── 3. Proyectos: sección oscura, título + intro y lista numerada a lo ancho ── */}
+      <section id="proyectos" aria-labelledby="titulo-proyectos" className="theme-ink py-20 md:py-28">
         <div className={shell}>
-          <div className="grid gap-6 md:grid-cols-[1fr_1.2fr] md:items-end md:gap-16">
-            <SectionHeading index="01" id="titulo-proyectos" title={projects.title} />
-            <p className="reveal mb-10 max-w-[60ch] text-ink-2 md:mb-14">{projects.intro}</p>
+          <SectionMarker index="02" label={labels.proyectos} total={TOTAL} />
+          {/* Título monumental a lo ancho + folio "(04)": la única pieza en Anton de la sección */}
+          <h2 id="titulo-proyectos" className="poster t-lineup reveal mt-10 md:mt-14">
+            {projects.title}
+            <span className="dot" aria-hidden="true">.</span>
+            <sup className="eyebrow ml-2 align-top text-[clamp(0.875rem,0.6rem+0.8vw,1.25rem)] md:ml-4" aria-hidden="true">
+              <span className="text-accent">({String(caseOrder.length).padStart(2, "0")})</span>
+            </sup>
+          </h2>
+          <div className="mt-8 grid lg:grid-cols-12">
+            <p className="reveal max-w-[52ch] text-ink-2 lg:col-span-6 lg:col-start-7">{projects.intro}</p>
           </div>
-          <div className="grid gap-4 md:grid-cols-12">
+          <ol className="mt-16 border-b border-line">
             {caseOrder.map((slug, i) => (
-              <div key={slug} className={projectLayout[i].span}>
-                <CaseCard lang={lang} data={cases[slug]} index={i} mediaSize={projectLayout[i].size} />
-              </div>
+              <ProjectRow key={slug} data={cases[slug]} lang={lang} index={i} />
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* ── 4. Habilidades Blandas ────────────────────────────── */}
+      {/* ── Explorando IA aplicada: tarjeta única, proyecto personal (fuera de los casos de cliente) ── */}
+      <section aria-labelledby="titulo-lab" className={`${shell} py-24 md:py-30`}>
+        <div className="reveal flex flex-wrap items-center gap-x-12 gap-y-8 rounded-[var(--radius-card)] bg-surface p-6 md:p-10">
+          <div className="min-w-0 flex-[1_1_480px]">
+            <p className="eyebrow mb-3">
+              <span className="text-accent">{lab.label}</span>
+            </p>
+            <h2 id="titulo-lab" className="display mb-3 text-[1.875rem] leading-[1.1]">
+              <Dotted text={lab.title} />
+            </h2>
+            <p className="text-base text-ink-2">{lab.text}</p>
+            {lab.link && (
+              <a href={lab.link.href} className="eyebrow mt-5 inline-flex min-h-11 items-center gap-2 text-ink">
+                {lab.link.label}
+                <ArrowRight className="text-accent" />
+              </a>
+            )}
+          </div>
+          {/* --c-surface local = crema: el recuadro pendiente se distingue sobre la tarjeta arena */}
+          <MediaSlot
+            media={lab.media}
+            lang={lang}
+            fit="contain"
+            reveal={false}
+            caption={false}
+            className="w-full min-w-0 max-w-[380px] flex-[0_1_380px] [--c-surface:var(--c-bg)] [&_.media-frame]:rounded-2xl"
+          />
+        </div>
+      </section>
+
+      {/* ── 4. Habilidades Blandas: sección arena, fichas separadas por línea ── */}
       <section
         id="habilidades"
         aria-labelledby="titulo-habilidades"
-        className="relative overflow-hidden border-t border-mist py-20 md:py-28"
+        className="theme-sand relative overflow-hidden py-20 md:py-28"
       >
-        <Branch className="parallax draw draw-scroll pointer-events-none absolute -left-10 top-24 hidden h-96 w-48 xl:block" />
         <div className={shell}>
-          <div className="grid gap-6 md:grid-cols-[1fr_1.2fr] md:items-end md:gap-16">
-            <SectionHeading index="02" id="titulo-habilidades" title={skills.title} />
-            <p className="reveal mb-10 max-w-[60ch] text-ink-2 md:mb-14">{skills.intro}</p>
+          <SectionMarker index="03" label={labels.habilidades} total={TOTAL} />
+          <div className="mt-12 grid gap-8 md:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
+            <h2 id="titulo-habilidades" className="poster t-section reveal">
+              {skills.title}
+              <span className="dot" aria-hidden="true">.</span>
+            </h2>
+            <p className="reveal max-w-[52ch] text-ink-2">{skills.intro}</p>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
-            {skills.items.map((s, i) => (
-              <SkillCard
-                key={s.title}
-                {...s}
-                index={i}
-                className={`${skillSpans[i]} ${i === 4 ? "md:col-span-2" : ""}`}
-              />
-            ))}
+          <div className="mt-16">
+            <SkillsCarousel
+              label={skills.title}
+              names={skills.items.map((s) => s.title)}
+              prevLabel={ui.skills.prev}
+              nextLabel={ui.skills.next}
+              ofWord={ui.screens.of}
+              carouselWord={ui.screens.carousel}
+              slideRole={ui.screens.slide}
+            >
+              {skills.items.map((s, i) => (
+                <SkillItem key={s.title} {...s} index={i} />
+              ))}
+            </SkillsCarousel>
           </div>
         </div>
       </section>
 
-      {/* ── 5. Cierre ─────────────────────────────────────────── */}
-      <section id="cierre" aria-labelledby="titulo-cierre" className="pb-20 md:pb-28">
+      {/* ── 5. Cierre: sección ciruela ─────────────────────────── */}
+      <section id="cierre" aria-labelledby="titulo-cierre" className="theme-plum py-20 md:py-28">
         <div className={shell}>
-          <div className="card reveal relative overflow-hidden px-7 py-14 md:px-16 md:py-20">
-            <div className="grid gap-10 md:grid-cols-[1.3fr_1fr] md:items-end">
-              <div>
-                <h2 id="titulo-cierre" className="display h2 max-w-[14ch]">
-                  {closing.title}
-                  <span className="dot ml-1 inline-block rotate-12">?</span>
-                </h2>
-                <Underline className="draw mt-4 h-5 w-56" />
-              </div>
-              <div className="flex flex-col gap-8">
-                <p className="text-ink">{closing.text}</p>
-                <div className="flex flex-wrap gap-3">
-                  <a href={mailto(lang)} className="btn btn-primary">
-                    <Mail />
-                    {closing.primary}
-                  </a>
-                  <a href={contact.tel} className="btn btn-secondary">
-                    <Phone />
-                    {closing.secondary}
-                  </a>
-                </div>
+          <SectionMarker index="04" label={labels.cierre} total={TOTAL} />
+          <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
+            <h2 id="titulo-cierre" className="poster t-section reveal">
+              <Question text={closing.title} />
+            </h2>
+            <div className="reveal flex flex-col gap-8">
+              <p className="text-ink">{closing.text}</p>
+              <div className="flex flex-wrap gap-3">
+                <a href={mailto(lang)} className="btn btn-primary">
+                  <Mail />
+                  {closing.primary}
+                </a>
+                <a href={contact.tel} className="btn btn-secondary">
+                  <Phone />
+                  {closing.secondary}
+                </a>
               </div>
             </div>
           </div>

@@ -71,6 +71,14 @@ export const Close = ({ className }: P) => (
   </svg>
 );
 
+/** Lupa con "+" (botón Ampliar) */
+export const ZoomIn = ({ className }: P) => (
+  <svg {...base} className={className}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-4-4M11 8v6M8 11h6" />
+  </svg>
+);
+
 export const Pause = ({ className }: P) => (
   <svg {...base} className={className}>
     <path d="M9 6v12M15 6v12" />

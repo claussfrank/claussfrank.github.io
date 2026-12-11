@@ -28,7 +28,7 @@ export default function LangSwitch({ lang }: { lang: Lang }) {
         // Mismo punto de la página en el otro idioma (las anclas son iguales)
         if (window.location.hash) e.currentTarget.href = target.href + window.location.hash;
       }}
-      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line px-3 font-mono text-xs tracking-[0.08em] text-ink transition-colors hover:border-accent hover:text-accent"
+      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line px-3 text-xs font-semibold tracking-[0.1em] text-ink transition-colors hover:border-accent hover:text-accent"
     >
       <span aria-hidden="true">{target.lang.toUpperCase()}</span>
       <span className="sr-only">{ui.lang.switchTo}</span>

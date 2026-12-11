@@ -21,7 +21,12 @@ Texto entre `**dobles asteriscos**` sale en negritas.
 
 ## Imágenes
 
-Van en `public/assets/img/projects/<caso>/` con el nombre que indica cada recuadro "Imagen pendiente". Para mostrarlas, agrega `ready: true` a esa imagen en los dos archivos de casos (ES y EN).
+Hay dos tipos, en carpetas separadas:
+
+- **Pantallas** (capturas de UI, diagramas, tablas): van directo a `public/img/pantallas/<caso>/`, **sin tratamiento** (color real).
+- **Fotos** (retrato, portadas de proyecto, fotos de contexto): el original va en `img-src/fotos/…` y se corre `npm run fotos`, que lo entona (blancos → crema, negros → carbón, saturación −10 %) y lo escribe en `public/img/fotos/…` con la misma ruta. Nunca se tratan dos veces porque el original no se toca.
+
+Usa el nombre que indica cada recuadro "Imagen pendiente". Para mostrarla, agrega `ready: true` a esa imagen en los dos archivos de contenido (ES y EN).
 
 ## Comandos
 
