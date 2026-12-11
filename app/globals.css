@@ -10,7 +10,6 @@
   --c-text: #222423;      /* Carbón profundo — 13.6:1 */
   --c-text-2: #5c5e5b;    /* Gris piedra — 5.7:1 */
   --c-accent: #6a2142;    /* Ciruela — puntuación, iconos, hover, foco */
-  --c-sage: #8fa998;      /* Salvia — SOLO fondo de etiqueta */
   --c-mist: #a8b0ae;      /* Niebla — divisores y trazos */
   --c-border: #d5cec2;    /* Borde de tarjeta */
   --c-tag: #b0b5b3;       /* Gris etiqueta: solo fondo de pill, texto carbón 7.5:1 (reemplaza a salvia) */
@@ -26,7 +25,6 @@
   --color-ink: var(--c-text);
   --color-ink-2: var(--c-text-2);
   --color-accent: var(--c-accent);
-  --color-sage: var(--c-sage);
   --color-mist: var(--c-mist);
   --color-line: var(--c-border);
   --color-tag: var(--c-tag);
@@ -171,35 +169,6 @@ body {
 }
 
 /* ── Componentes ──────────────────────────────────────────────── */
-.card {
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-card);
-}
-
-/* Rebeldía sutil (neo-brutalismo): sombra plana desplazada en ciruela */
-.card-link {
-  transition:
-    opacity 0.9s var(--ease-organic),
-    transform 0.9s var(--ease-organic),
-    translate 0.4s var(--ease-organic),
-    box-shadow 0.4s var(--ease-organic),
-    border-color 0.4s var(--ease-organic);
-}
-.card-link:hover,
-.card-link:has(a:focus-visible) {
-  border-color: var(--c-accent);
-  box-shadow: 4px 4px 0 0 var(--c-accent);
-  translate: -2px -2px;
-}
-.card-link .arrow { transition: translate 0.4s var(--ease-organic), color 0.4s, border-color 0.4s; }
-.card-link:hover .arrow,
-.card-link:has(a:focus-visible) .arrow {
-  color: var(--c-accent);
-  border-color: var(--c-accent);
-  translate: 4px 0;
-}
-
 /* Pill = categoría corta que solo informa (rol, tipo de hallazgo, evidencia). Sin borde: no se pulsa. */
 .pill {
   display: inline-flex;
@@ -213,24 +182,6 @@ body {
   line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-}
-
-.tag {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-jakarta), system-ui, sans-serif;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid var(--c-text);
-  color: var(--c-text);
-  line-height: 1.2;
-}
-.tag-sage {
-  background: var(--c-sage);
-  border-color: var(--c-sage);
 }
 
 .btn {
@@ -322,14 +273,6 @@ body {
     transform 0.9s var(--ease-organic);
   transition-delay: var(--reveal-delay, 0ms);
 }
-.js .reveal.card-link {
-  transition:
-    opacity 0.9s var(--ease-organic) var(--reveal-delay, 0ms),
-    transform 0.9s var(--ease-organic) var(--reveal-delay, 0ms),
-    translate 0.4s var(--ease-organic),
-    box-shadow 0.4s var(--ease-organic),
-    border-color 0.4s var(--ease-organic);
-}
 .js .reveal.is-in {
   opacity: 1;
   transform: none;
@@ -414,8 +357,6 @@ body {
   .js .draw path,
   .js .draw circle,
   .js .draw ellipse { stroke-dashoffset: 0; }
-  .card-link:hover,
-  .card-link:has(a:focus-visible),
   .btn:hover,
   .btn:focus-visible { translate: none; scale: none; }
   .site-header[data-hidden="true"] { transform: none; }

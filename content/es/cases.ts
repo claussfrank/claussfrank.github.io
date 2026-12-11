@@ -13,7 +13,6 @@ const aprendi = "lo-que-aprendi";
 
 export const cases: Record<CaseSlug, CaseStudy> = {
   remesas: {
-    format: "editorial",
     slug: "remesas",
     shortName: "Remesas",
     title: "De un flujo confuso a un proceso claro",
@@ -293,13 +292,13 @@ export const cases: Record<CaseSlug, CaseStudy> = {
 
   autocobro: {
     slug: "autocobro",
+    shortName: "Autocobro",
     title: "Rediseño de Autocobro: un Look & Feel más atractivo y consistente",
     eyebrow: "Nuevo lineamiento gráfico · Autocobro · OXXO / Grupo Ti México",
     description:
       "Rediseño del Look & Feel y la UI del autocobro (self-checkout) de OXXO: UI Kit tokenizado, formatos vertical y horizontal, 6 alertas de audio y un modal validado con 39 pruebas de usabilidad en Maze. En producción desde agosto de 2025.",
     cardRole: "Dirigí el Look & Feel y la UI, co-desarrollé el UI Kit",
     evidence: "39 pruebas de usabilidad",
-    tags: [{ label: "Design System" }, { label: "Pruebas de usabilidad", sage: true }],
     facts: [
       { label: "Empresa", value: "Grupo Ti México (cliente OXXO)" },
       { label: "Rol", value: "Dirigí el diseño del Look & Feel y la UI, co-desarrollé el UI Kit" },
@@ -311,225 +310,268 @@ export const cases: Record<CaseSlug, CaseStudy> = {
     ],
     cover: {
       label: "Portada del caso Autocobro",
-      src: "/assets/img/projects/autocobro/cover.webp",
+      src: "/img/pantallas/autocobro/cover.webp",
       alt: "Pantallas del nuevo Look & Feel del autocobro de OXXO en formato vertical y horizontal.",
       ratio: "16 / 9",
       size: "1920 × 1080 px",
     },
     card: { image: "/img/fotos/proyectos/autocobro.jpg" },
-    sections: [
+    brief: {
+      // Frase propia del caso (sin comillas ni fuente)
+      quote: { text: "El reto central era rediseñar el sistema completo sin romper la operación." },
+      stats: {
+        variant: "resultado",
+        items: [
+          { value: "39", label: "Pruebas de usabilidad" },
+          { value: "14 s", label: "Vs. 17 s de las otras" },
+          { value: "6", label: "Alertas de audio" },
+        ],
+      },
+    },
+    blocks: [
       {
+        kind: "split",
         id: reto,
         title: "El reto",
-        blocks: [
-          {
-            type: "p",
-            text: "OXXO opera sistemas de autocobro (self-checkout) en sucursales seleccionadas, enfocadas en tiendas turísticas y ubicaciones estratégicas. Después del MVP1 co-desarrollé un UI Kit para las versiones siguientes, lo que nos dio consistencia de diseño y lineamientos establecidos — esa base fue justo lo que facilitó ajustar el nuevo Look & Feel: al tener tokens y variables ya definidos en Figma, actualizar la nueva versión fue mucho más rápido. El backlog de esa nueva versión había ido acumulando necesidades con el tiempo, y el reto central era rediseñar el sistema completo sin romper la operación. Durante ese rediseño se identificaron varias áreas de mejora; una de ellas fue el modal de \"Resumen de compra\", que mostraba la cantidad y el monto de la compra **anterior** (pensado para que el colaborador detectara posibles robos), pero el siguiente cliente en la fila no tenía contexto de por qué aparecía esa información y no sabía cómo cerrarlo — justo el tipo de confusión que se traduce en filas más largas y más intervención de personal, lo contrario de lo que el autocobro busca.",
-          },
+        paragraphs: [
+          "OXXO opera sistemas de autocobro (self-checkout) en sucursales seleccionadas, enfocadas en tiendas turísticas y ubicaciones estratégicas. Después del MVP1 co-desarrollé un UI Kit para las versiones siguientes, lo que nos dio consistencia de diseño y lineamientos establecidos — esa base fue justo lo que facilitó ajustar el nuevo Look & Feel: al tener tokens y variables ya definidos en Figma, actualizar la nueva versión fue mucho más rápido.",
+          "El backlog de esa nueva versión había ido acumulando necesidades con el tiempo, y el reto central era rediseñar el sistema completo sin romper la operación.",
         ],
+        callout: {
+          label: "Un ejemplo: el modal de \"Resumen de compra\"",
+          text: "Durante ese rediseño se identificaron varias áreas de mejora; una de ellas fue el modal de \"Resumen de compra\", que mostraba la cantidad y el monto de la compra **anterior** (pensado para que el colaborador detectara posibles robos), pero el siguiente cliente en la fila no tenía contexto de por qué aparecía esa información y no sabía cómo cerrarlo — justo el tipo de confusión que se traduce en filas más largas y más intervención de personal, lo contrario de lo que el autocobro busca.",
+        },
       },
       {
+        kind: "numbered",
         id: "restricciones",
         title: "Restricciones",
-        blocks: [
-          {
-            type: "list",
-            items: [
-              "Fecha límite dura: el siguiente release salía el 8 de agosto de 2025 — si no se llegaba, había que esperar casi un mes al que seguía.",
-              "Había que llevar a la nueva versión todas las pantallas de las versiones anteriores (venta a menores, Fast Food, cobro de servicios) y adaptarlas a dos formatos, vertical y horizontal, con resoluciones diferentes.",
-              "Migración en paralelo de formato horizontal (original) a vertical (nuevo mobiliario) — sin modificar la lógica del flujo existente.",
-              "Incorporar alertas de sonido sin presupuesto para voces de terceros.",
-            ],
-          },
+        items: [
+          "Fecha límite dura: el siguiente release salía el 8 de agosto de 2025 — si no se llegaba, había que esperar casi un mes al que seguía.",
+          "Había que llevar a la nueva versión todas las pantallas de las versiones anteriores (venta a menores, Fast Food, cobro de servicios) y adaptarlas a dos formatos, vertical y horizontal, con resoluciones diferentes.",
+          "Migración en paralelo de formato horizontal (original) a vertical (nuevo mobiliario) — sin modificar la lógica del flujo existente.",
+          "Incorporar alertas de sonido sin presupuesto para voces de terceros.",
         ],
       },
       {
+        kind: "roles",
         id: "mi-rol",
         title: "Mi rol",
-        blocks: [
-          {
-            type: "p",
-            text: "Autocobro fue mi principal proyecto desde que entré a GTIM en febrero de 2023, aunque no el único. El equipo trabajaba bajo modelo Scrum: cada sprint tenía distintas historias según lo que tocara implementar, y así nombraban cada nueva implementación como un \"MVP\" — el autocobro ya estaba en producción cuando llegué. Participé en los MVPs siguientes, incluido el que incorporó el programa de lealtad, el menú de Fast Food y el cobro de servicios, antes de llegar al MVP4 + MVP4.1: el nuevo Look & Feel, en agosto de 2025, que es el foco de este caso. Fui responsable de diseño de Autocobro de forma continua hasta noviembre de 2025, con otros proyectos de punto de venta corriendo en paralelo. En el MVP4 dirigí el diseño del proyecto con tres desarrolladores ejecutando; mi compañera Sofi apoyaba en tareas puntuales cuando tenía espacio — las pruebas de usabilidad en Maze las hicimos juntas. Co-desarrollé el UI Kit con variables tokenizadas de color, tipografía y espaciado, además de piezas gráficas como iconografía y banners.",
-          },
+        tags: ["Dirección de diseño", "Diseño de UI", "UI Kit tokenizado", "Pruebas de usabilidad"],
+        paragraphs: [
+          "Autocobro fue mi principal proyecto desde que entré a GTIM en febrero de 2023, aunque no el único. El equipo trabajaba bajo modelo Scrum: cada sprint tenía distintas historias según lo que tocara implementar, y así nombraban cada nueva implementación como un \"MVP\" — el autocobro ya estaba en producción cuando llegué. Participé en los MVPs siguientes, incluido el que incorporó el programa de lealtad, el menú de Fast Food y el cobro de servicios, antes de llegar al MVP4 + MVP4.1: el nuevo Look & Feel, en agosto de 2025, que es el foco de este caso. Fui responsable de diseño de Autocobro de forma continua hasta noviembre de 2025, con otros proyectos de punto de venta corriendo en paralelo.",
+          "En el MVP4 dirigí el diseño del proyecto con tres desarrolladores ejecutando; mi compañera Sofi apoyaba en tareas puntuales cuando tenía espacio — las pruebas de usabilidad en Maze las hicimos juntas. Co-desarrollé el UI Kit con variables tokenizadas de color, tipografía y espaciado, además de piezas gráficas como iconografía y banners.",
         ],
       },
       {
+        kind: "steps",
         id: resolvi,
         title: "Cómo lo resolví",
-        blocks: [
+        intro:
+          "Trabajamos en cascada durante los 6 meses de ideación y maduración del proyecto, basado en el backlog de necesidades de OXXO: se diseñaba, se validaba con el PO, y se mandaba a desarrollo guiado por las historias de cada sprint. Al final, pruebas de funcionamiento con QA y pruebas piloto en tiendas específicas — ahí fue donde detectamos el problema del modal de \"Resumen de compra\" que describo más abajo.",
+        steps: [
           {
-            type: "p",
-            text: "Trabajamos en cascada durante los 6 meses de ideación y maduración del proyecto, basado en el backlog de necesidades de OXXO: se diseñaba, se validaba con el PO, y se mandaba a desarrollo guiado por las historias de cada sprint. Al final, pruebas de funcionamiento con QA y pruebas piloto en tiendas específicas — ahí fue donde detectamos el problema del modal de \"Resumen de compra\" que describo más abajo.",
-          },
-          { type: "h3", text: "1. Ideación" },
-          {
-            type: "p",
-            text: "**Benchmark — Qué hice:** Durante este proyecto el benchmark competitivo fue una herramienta que usé de forma recurrente, no solo para una decisión puntual: revisé los autocobros de Walmart, Soriana y Sam's Club para identificar patrones y la posición de elementos clave, como el botón de pagar — en los tres, abajo a la derecha, el más grande y visible del set — y así no rediseñar desde cero algo que el mercado ya tenía resuelto.",
-          },
-          {
-            type: "p",
-            text: "**Cómo lo validé:** Cuando el PO cuestionó por qué el botón de pagar iba abajo a la derecha (en e-commerce web suele ir arriba), sostuve la decisión con el benchmark y la Ley de Jakob: la gente ya trae un modelo mental de otros autocobros físicos, y diseñar contra ese modelo aumenta el error, no lo reduce. El botón se quedó ahí.",
-          },
-          {
-            type: "p",
-            text: "**Identificación de flujos — Qué hice:** Antes de pasar a diseño, armé una presentación para el PO con el análisis completo del flujo vigente: qué pantallas se iban a ver afectadas por la nueva versión vertical, qué limitantes técnicas existían y cómo se podía resolver cada punto. Ahí mismo identificamos en qué puntos del flujo iban a aparecer las nuevas alertas visuales y auditivas, buscando mantener la privacidad del cliente sin dejar de informar al colaborador (cajero) de lo que estaba pasando en todo momento.",
-          },
-          {
-            type: "media",
-            items: [
+            title: "Benchmark competitivo",
+            blocks: [
               {
-                label: "Presentación para el PO: análisis de flujo, limitantes y pantallas afectadas por la versión vertical",
-                src: "/assets/img/projects/autocobro/presentacion-po.webp",
-                alt: "Diapositiva de la presentación para el Product Owner con el análisis del flujo vigente, las limitantes técnicas y las pantallas afectadas por la versión vertical.",
-                ratio: "16 / 9",
-                size: "1720 × 968 px",
-              },
-            ],
-          },
-          { type: "h3", text: "2. Diseño" },
-          {
-            type: "p",
-            text: "**General — Qué hice:** Analicé la propuesta que el equipo de OXXO ya tenía y busqué referencias visuales de la identidad de marca — solo contaba con el brand book: los colores de OXXO y sus lineamientos generales, nada más específico. Partiendo de esas referencias armé un vision board y presenté dos propuestas de lineamiento gráfico: una más simple, que migraba lo que ya existía con una perspectiva 2D; y otra en estilo 3D, que fue la elegida porque las referencias gráficas de marca que OXXO compartió apuntaban a evocar una percepción amigable y de conexión con el cliente. Hice una paleta de colores para la iconografía, tomando variantes para los colores primarios, secundarios, etc. Los materiales gráficos se crearon sobre una retícula para las ilustraciones; los íconos existentes se mantuvieron y diseñé los nuevos que hicieron falta.",
-          },
-          {
-            type: "media",
-            items: [
-              {
-                label: "UI Kit / Look & Feel nuevo: ilustraciones, paleta y componentes",
-                src: "/assets/img/projects/autocobro/ui-kit.webp",
-                alt: "UI Kit del nuevo Look & Feel del autocobro: ilustraciones en estilo 3D, paleta de color y componentes.",
-                ratio: "16 / 9",
-                size: "1720 × 968 px",
-              },
-            ],
-          },
-          {
-            type: "p",
-            text: "**Alertas de audio — Qué hice:** Creé las alertas de mensaje hablado en Adobe Audition (para no usar voces de terceros sin derechos) y descargué de una librería de sonidos las alertas de confirmación y error. 6 alertas de audio se integraron a producción.",
-          },
-          {
-            type: "p",
-            text: "**GIFs de alerta — Qué hice:** También diseñé GIFs animados para las alertas que necesitaban captar la atención del colaborador de inmediato — como \"Ayuda\" y la validación de venta de productos restringidos a menores — para que el autocobro fuera más llamativo justo en esos puntos críticos del flujo.",
-          },
-          {
-            type: "media",
-            items: [
-              {
-                label: "Alerta animada: Ayuda / validación de venta restringida a menores",
-                src: "/assets/img/projects/autocobro/alertas.gif",
-                alt: "Alerta animada del autocobro que pide la ayuda del colaborador para validar la venta de un producto restringido a menores.",
-                ratio: "16 / 9",
-                size: "1720 × 968 px",
-              },
-            ],
-          },
-          { type: "h3", text: "3. Coordinación de áreas" },
-          {
-            type: "p",
-            text: "**Qué hice:** Documenté toda la entrega en un Excel maestro con antes/después de cada pantalla y links a Figma — se volvió la fuente única de información para que desarrollo y QA no tuvieran que preguntarme uno por uno — y compartí las especificaciones vía Figma Dev Mode con los tres desarrolladores.",
-          },
-          {
-            type: "media",
-            items: [
-              {
-                label: "Excel maestro de entrega: antes/después por pantalla y links a Figma",
-                src: "/assets/img/projects/autocobro/excel-maestro.webp",
-                alt: "Excel maestro de la entrega con el antes y después de cada pantalla y los links a Figma.",
-                ratio: "16 / 9",
-                size: "1720 × 968 px",
-              },
-            ],
-          },
-          { type: "h3", text: "4. El modal de \"Resumen de compra\"" },
-          {
-            type: "p",
-            text: "**Contexto:** Cuando se hicieron las pruebas piloto, identificamos que las personas se quedaban esperando mucho tiempo a que el modal se cerrara solo: tocaban la pantalla y no pasaba nada. Esto generó colas y tiempos de espera largos.",
-          },
-          {
-            type: "p",
-            text: "**Qué hice:** Junto con Sofi, validamos con 39 pruebas de usabilidad remotas en Maze, en 2 días, cuál de 3 variantes comunicaba mejor que había que tocar o escanear para continuar. Propuse la variante con una **X** para cerrar el modal, un patrón que se reconoce sin leer.",
-          },
-          {
-            type: "stats",
-            items: [
-              { value: "39", label: "pruebas de usabilidad remotas en Maze" },
-              { value: "2", label: "días para probar y presentar" },
-              { value: "3", label: "variantes de “Resumen de compra”" },
-            ],
-          },
-          {
-            type: "p",
-            text: "**Validación — Prueba de usabilidad:** Fue la ganadora, pero no sin iterar — los mapas de calor mostraron que 7 de 13 usuarios tocaban el total y el número de artículos creyendo que eran botones. Eliminé el contorno amarillo que esos elementos compartían con los botones de acción y, junto con desarrollo, acordamos que todo el modal funcionara como zona de cierre.",
-          },
-          {
-            type: "media",
-            items: [
-              {
-                label: "Las 3 variantes de \"Resumen de compra\" probadas en Maze",
-                src: "/assets/img/projects/autocobro/variantes-maze.webp",
-                alt: "Las tres variantes de la pantalla “Resumen de compra” probadas en Maze, una junto a otra.",
-                ratio: "4 / 3",
-                size: "840 × 630 px",
+                label: "Qué hice",
+                text: "Durante este proyecto el benchmark competitivo fue una herramienta que usé de forma recurrente, no solo para una decisión puntual: revisé los autocobros de Walmart, Soriana y Sam's Club para identificar patrones y la posición de elementos clave, como el botón de pagar — en los tres, abajo a la derecha, el más grande y visible del set — y así no rediseñar desde cero algo que el mercado ya tenía resuelto.",
               },
               {
-                label: "El mismo diseño en formato vertical y horizontal",
-                src: "/assets/img/projects/autocobro/vertical-horizontal.webp",
-                alt: "Comparación lado a lado del mismo diseño en formato de pantalla vertical y horizontal.",
-                ratio: "4 / 3",
-                size: "840 × 630 px",
+                label: "Cómo lo validé",
+                text: "Cuando el PO cuestionó por qué el botón de pagar iba abajo a la derecha (en e-commerce web suele ir arriba), sostuve la decisión con el benchmark y la Ley de Jakob: la gente ya trae un modelo mental de otros autocobros físicos, y diseñar contra ese modelo aumenta el error, no lo reduce. El botón se quedó ahí.",
               },
             ],
+            media: {
+              label: "Benchmark: autocobros de Walmart, Soriana y Sam's Club",
+              src: "/img/pantallas/autocobro/benchmark.webp",
+              alt: "Benchmark de los autocobros de Walmart, Soriana y Sam's Club: en los tres, el botón de pagar está abajo a la derecha y es el más grande.",
+              ratio: "4 / 3",
+              size: "840 × 630 px",
+            },
+          },
+          {
+            title: "Identificación de flujos",
+            blocks: [
+              {
+                label: "Qué hice",
+                text: "Antes de pasar a diseño, armé una presentación para el PO con el análisis completo del flujo vigente: qué pantallas se iban a ver afectadas por la nueva versión vertical, qué limitantes técnicas existían y cómo se podía resolver cada punto. Ahí mismo identificamos en qué puntos del flujo iban a aparecer las nuevas alertas visuales y auditivas, buscando mantener la privacidad del cliente sin dejar de informar al colaborador (cajero) de lo que estaba pasando en todo momento.",
+              },
+            ],
+            media: {
+              label: "Presentación para el PO: análisis de flujo, limitantes y pantallas afectadas por la versión vertical",
+              src: "/img/pantallas/autocobro/presentacion-po.webp",
+              alt: "Diapositiva de la presentación para el Product Owner con el análisis del flujo vigente, las limitantes técnicas y las pantallas afectadas por la versión vertical.",
+              ratio: "4 / 3",
+              size: "840 × 630 px",
+            },
+          },
+          {
+            title: "Nuevo Look & Feel: de 2D a 3D",
+            blocks: [
+              {
+                label: "Qué hice",
+                text: "Analicé la propuesta que el equipo de OXXO ya tenía y busqué referencias visuales de la identidad de marca — solo contaba con el brand book: los colores de OXXO y sus lineamientos generales, nada más específico. Partiendo de esas referencias armé un vision board y presenté dos propuestas de lineamiento gráfico: una más simple, que migraba lo que ya existía con una perspectiva 2D; y otra en estilo 3D, que fue la elegida porque las referencias gráficas de marca que OXXO compartió apuntaban a evocar una percepción amigable y de conexión con el cliente. Hice una paleta de colores para la iconografía, tomando variantes para los colores primarios, secundarios, etc. Los materiales gráficos se crearon sobre una retícula para las ilustraciones; los íconos existentes se mantuvieron y diseñé los nuevos que hicieron falta. Con todo esto, migré el UI Kit que ya existía desde el MVP1 a uno más robusto, con nuevos elementos y mejor documentado.",
+              },
+            ],
+            media: {
+              label: "UI Kit robusto: ilustraciones, paleta y componentes documentados",
+              src: "/img/pantallas/autocobro/ui-kit.webp",
+              alt: "UI Kit del nuevo Look & Feel del autocobro: ilustraciones en estilo 3D, paleta de color y componentes documentados.",
+              ratio: "4 / 3",
+              size: "840 × 630 px",
+            },
+          },
+          {
+            title: "Alertas de audio y GIFs",
+            blocks: [
+              {
+                label: "Alertas de audio — Qué hice",
+                text: "Creé las alertas de mensaje hablado en Adobe Audition (para no usar voces de terceros sin derechos) y descargué de una librería de sonidos las alertas de confirmación y error. 6 alertas de audio se integraron a producción.",
+              },
+              {
+                label: "GIFs de alerta — Qué hice",
+                text: "También diseñé GIFs animados para las alertas que necesitaban captar la atención del colaborador de inmediato — como \"Ayuda\" y la validación de venta de productos restringidos a menores — para que el autocobro fuera más llamativo justo en esos puntos críticos del flujo.",
+              },
+            ],
+            media: {
+              label: "Alerta animada: Ayuda / validación de venta restringida a menores",
+              src: "/img/pantallas/autocobro/alertas.gif",
+              alt: "Alerta animada del autocobro que pide la ayuda del colaborador para validar la venta de un producto restringido a menores.",
+              ratio: "4 / 3",
+              size: "840 × 630 px",
+            },
+          },
+          {
+            title: "Coordinación de áreas",
+            blocks: [
+              {
+                label: "Qué hice",
+                text: "Documenté toda la entrega en un Excel maestro con antes/después de cada pantalla y links a Figma — se volvió la fuente única de información para que desarrollo y QA no tuvieran que preguntarme uno por uno — y compartí las especificaciones vía Figma Dev Mode con los tres desarrolladores.",
+              },
+            ],
+            media: {
+              label: "Excel maestro de entrega: antes/después por pantalla y links a Figma",
+              src: "/img/pantallas/autocobro/excel-maestro.webp",
+              alt: "Excel maestro de entrega con el antes y después de cada pantalla y los links a Figma.",
+              ratio: "4 / 3",
+              size: "840 × 630 px",
+            },
+          },
+          {
+            title: "El modal de \"Resumen de compra\"",
+            intro:
+              "Cuando se hicieron las pruebas piloto, identificamos que las personas se quedaban esperando mucho tiempo a que el modal se cerrara solo: tocaban la pantalla y no pasaba nada. Esto generó colas y tiempos de espera largos.",
+            blocks: [
+              {
+                label: "Qué hice",
+                text: "Junto con Sofi, validamos con 39 pruebas de usabilidad remotas en Maze, en 2 días, cuál de 3 variantes comunicaba mejor que había que tocar o escanear para continuar. Propuse la variante con una **X** para cerrar el modal, un patrón que se reconoce sin leer.",
+              },
+              {
+                label: "Cómo lo validé — prueba de usabilidad",
+                text: "Fue la ganadora, pero no sin iterar — los mapas de calor mostraron que 7 de 13 usuarios tocaban el total y el número de artículos creyendo que eran botones. Eliminé el contorno amarillo que esos elementos compartían con los botones de acción y, junto con desarrollo, acordamos que todo el modal funcionara como zona de cierre.",
+              },
+            ],
+            feature: {
+              label: "La prueba en Maze",
+              stats: [
+                { value: "39", label: "Pruebas en Maze" },
+                { value: "2", label: "Días" },
+                { value: "3", label: "Variantes" },
+                { value: "7 / 13", label: "Tocaban el total" },
+              ],
+              media: [
+                {
+                  label: "Las 3 variantes de \"Resumen de compra\" probadas en Maze",
+                  src: "/img/pantallas/autocobro/variantes-maze.webp",
+                  alt: "Las tres variantes del modal \"Resumen de compra\" probadas en Maze, una junto a otra.",
+                  ratio: "16 / 9",
+                  size: "1720 × 968 px",
+                },
+                {
+                  label: "El mismo diseño en formato vertical y horizontal",
+                  src: "/img/pantallas/autocobro/vertical-horizontal.webp",
+                  alt: "Comparación lado a lado del mismo diseño en formato de pantalla vertical y horizontal.",
+                  ratio: "16 / 9",
+                  size: "1720 × 968 px",
+                },
+              ],
+            },
           },
         ],
       },
       {
+        kind: "decision",
+        label: "Ficha de decisión",
+        items: [
+          {
+            term: "Decisión tomada",
+            text: "Variante \"X\" para cerrar el modal, validada y ajustada con datos de Maze; posición del botón de pagar sostenida con benchmark + Ley de Jakob; estilo 3D del UI Kit elegido sobre una alternativa 2D más simple, por la percepción amigable que buscaba OXXO.",
+          },
+          {
+            term: "Alternativa descartada",
+            text: "Separar en dos pasos la decisión de tarjeta Spin + identificación (no se aprobó, criterio de menos clics del PO); propuesta de lineamiento gráfico 2D (se eligió la 3D).",
+          },
+          {
+            term: "Trade-off asumido",
+            text: "Se priorizó velocidad de ejecución (14 s) sobre la variante de mayor comprensión, por decisión del PO para reducir filas.",
+          },
+        ],
+      },
+      {
+        kind: "split",
         id: "una-decision",
         title: "Una decisión que no salió como yo quería",
-        blocks: [
+        paragraphs: [
+          "Un modal le pedía al cliente dos decisiones a la vez: si tenía tarjeta Spin y cómo identificarse (tarjeta física o celular). Yo quería separarlas en dos pasos para bajar la carga cognitiva — el cliente de autocobro, a diferencia del cajero, no tiene a nadie que le dé contexto en el momento. El PO priorizó menos clics, un criterio interno de OXXO, y la decisión se quedó en un solo paso.",
+        ],
+        points: [
           {
-            type: "p",
-            text: "Un modal le pedía al cliente dos decisiones a la vez: si tenía tarjeta Spin y cómo identificarse (tarjeta física o celular). Yo quería separarlas en dos pasos para bajar la carga cognitiva — el cliente de autocobro, a diferencia del cajero, no tiene a nadie que le dé contexto en el momento. El PO priorizó menos clics, un criterio interno de OXXO, y la decisión se quedó en un solo paso.",
+            label: "Qué cambié en su lugar",
+            text: "Ya que no se separó el paso, mejoré lo que sí podía controlar — jerarquía visual, proximidad entre los dos grupos de opciones, e iconos descriptivos para que cada decisión se leyera como un bloque distinto, no como una sola pregunta larga.",
           },
           {
-            type: "p",
-            text: "**Qué cambié en su lugar:** ya que no se separó el paso, mejoré lo que sí podía controlar — jerarquía visual, proximidad entre los dos grupos de opciones, e iconos descriptivos para que cada decisión se leyera como un bloque distinto, no como una sola pregunta larga.",
-          },
-          {
-            type: "p",
-            text: "**Si lo volviera a hacer:** llegaría con datos, no solo con el argumento de carga cognitiva. Una prueba rápida comparando ambas versiones (un paso vs. dos) habría dado al PO algo más concreto que medir contra \"menos clics\", en vez de dejarlo como una preferencia de criterio contra otra.",
+            label: "Si lo volviera a hacer",
+            text: "Llegaría con datos, no solo con el argumento de carga cognitiva. Una prueba rápida comparando ambas versiones (un paso vs. dos) habría dado al PO algo más concreto que medir contra \"menos clics\", en vez de dejarlo como una preferencia de criterio contra otra.",
           },
         ],
       },
       {
+        kind: "result",
         id: resultado,
         title: "El resultado",
-        blocks: [
+        stats: [
+          { value: "14 s", label: "Vs. 17 s promedio" },
+          { value: "6", label: "Alertas en producción" },
+          { value: "298.0", label: "Release a tiempo" },
+        ],
+        items: [
           {
-            type: "stats",
-            items: [
-              { value: "14 s", label: "con la X, frente a 17 s en promedio de las otras variantes" },
-              { value: "6", label: "alertas de audio en producción" },
-            ],
+            title: "Validación directa en tienda piloto",
+            text: "Los usuarios ya no tocaron fuera del modal ni confundieron la zona de precios con botones.",
           },
           {
-            type: "list",
-            items: [
-              "**Validación directa en tienda piloto:** los usuarios ya no tocaron fuera del modal ni confundieron la zona de precios con botones.",
-              "**6 alertas de audio en producción**, con guion propio para evitar derechos de voz de terceros.",
-              "**Comprensión empatada entre las 3 variantes probadas;** la opción de la X no era la más fácil de entender, pero sí la más rápida de ejecutar (14s frente a 17s en promedio de las otras) — el PO priorizó esa velocidad para reducir las filas en caja.",
-              "**OXXO adoptó el UI Kit maestro** como base de su nuevo lineamiento visual, y el proyecto salió en la fecha límite.",
-            ],
+            title: "6 alertas de audio en producción",
+            text: "Con guion propio para evitar derechos de voz de terceros.",
+          },
+          {
+            title: "Comprensión empatada entre las 3 variantes probadas",
+            text: "La opción de la X no era la más fácil de entender, pero sí la más rápida de ejecutar (14s frente a 17s en promedio de las otras) — el PO priorizó esa velocidad para reducir las filas en caja.",
+          },
+          {
+            title: "OXXO adoptó el UI Kit maestro",
+            text: "Como base de su nuevo lineamiento visual — la documentación quedó tan bien hecha que OXXO la pidió para su propia biblioteca interna — y el proyecto salió en la fecha límite.",
           },
         ],
       },
       {
+        kind: "learned",
         id: aprendi,
         title: "Lo que aprendí",
-        blocks: [
-          {
-            type: "p",
-            text: "**Un patrón no es solo visual — a veces hay que ganárselo con datos, no con el argumento correcto.** La lección más clara del proyecto fue la importancia de ser muy explícita en las instrucciones de las pruebas de usabilidad, para no introducir sesgos en los resultados. La segunda, más honesta, viene del modal de la tarjeta Spin: cuando mi argumento de carga cognitiva no fue suficiente frente al criterio del PO, entendí que la evidencia específica pesa más que la razón general — es la misma lógica que después usé, con éxito, para defender la posición del botón de pagar con el benchmark de Walmart, Soriana y Sam's.",
-          },
+        lead: "Un patrón no es solo visual — a veces hay que ganárselo con datos, no con el argumento correcto.",
+        paragraphs: [
+          "La lección más clara del proyecto fue la importancia de ser muy explícita en las instrucciones de las pruebas de usabilidad, para no introducir sesgos en los resultados.",
+          "La segunda, más honesta, viene del modal de la tarjeta Spin: cuando mi argumento de carga cognitiva no fue suficiente frente al criterio del PO, entendí que la evidencia específica pesa más que la razón general — es la misma lógica que después usé, con éxito, para defender la posición del botón de pagar con el benchmark de Walmart, Soriana y Sam's.",
         ],
       },
     ],
@@ -537,13 +579,13 @@ export const cases: Record<CaseSlug, CaseStudy> = {
 
   "buen-fin": {
     slug: "buen-fin",
+    shortName: "Buen Fin",
     title: "+3,905% de revenue con una landing categorizada",
     eyebrow: "Buen Fin 2019 · Best Buy México",
     description:
       "Diseño y desarrollo de la landing de Buen Fin de Best Buy México: +3,905% de revenue en 2019 y +60% en 2020, separando cada categoría en su propia landing con productos complementarios.",
     cardRole: "Diseñadora y desarrolladora web",
     evidence: "+3,905% revenue",
-    tags: [{ label: "E-commerce" }, { label: "Diseño + código" }],
     facts: [
       { label: "Empresa", value: "Best Buy México (la filial mexicana, que ya no opera)" },
       { label: "Rol", value: "Diseñadora y desarrolladora web — diseño y desarrollo propios" },
@@ -551,141 +593,146 @@ export const cases: Record<CaseSlug, CaseStudy> = {
     ],
     cover: {
       label: "Portada del caso Buen Fin",
-      src: "/assets/img/projects/buen-fin/cover.webp",
+      src: "/img/pantallas/buen-fin/cover.webp",
       alt: "Landing de Buen Fin 2019 de Best Buy México con el carrusel de mejores ofertas.",
       ratio: "16 / 9",
       size: "1920 × 1080 px",
     },
     card: { image: "/img/fotos/proyectos/buen-fin.jpg" },
-    sections: [
+    brief: {
+      // Frase propia del caso (sin comillas ni fuente)
+      quote: { text: "Cualquier decisión en la landing tiene un impacto amplificado por el volumen de tráfico de temporada." },
+      // Cada año contra el año inmediato anterior (no se suman): el año va en la etiqueta
+      stats: {
+        variant: "resultado",
+        items: [
+          { value: "+3,905%", label: "Revenue 2019" },
+          { value: "+98%", label: "Tráfico orgánico 2019" },
+          { value: "+60%", label: "Revenue 2020" },
+          { value: "+150%", label: "Sesiones 2020" },
+        ],
+      },
+    },
+    blocks: [
       {
+        kind: "split",
         id: reto,
         title: "El reto",
-        blocks: [
-          {
-            type: "p",
-            text: "El Buen Fin es la campaña de e-commerce más grande del año en México — equivalente al Black Friday, pero de varios días. Cualquier decisión en la landing tiene un impacto amplificado por el volumen de tráfico de temporada. Antes de 2018, la URL de la campaña cambiaba cada año, lo que impedía medir o comparar el desempeño histórico de una edición a otra.",
-          },
+        paragraphs: [
+          "El Buen Fin es la campaña de e-commerce más grande del año en México — equivalente al Black Friday, pero de varios días. Cualquier decisión en la landing tiene un impacto amplificado por el volumen de tráfico de temporada.",
+          "Antes de 2018, la URL de la campaña cambiaba cada año, lo que impedía medir o comparar el desempeño histórico de una edición a otra.",
         ],
       },
       {
+        kind: "numbered",
         id: "restricciones",
         title: "Restricciones",
-        blocks: [
-          {
-            type: "list",
-            items: [
-              "Sin URL fija ni medición histórica antes de 2018 — no había con qué comparar el desempeño.",
-              "Sin mentor ni título de UX todavía — tomé Buen Fin sola, apoyándome en la metodología que estaba explorando por mi cuenta, con meetups e información en internet.",
-              "Dos perfiles de usuario distintos a atender en la misma landing: quienes ya sabían qué producto querían, y quienes solo buscaban aprovechar ofertas.",
-              "Construcción propia: wireframes → artes en Photoshop → prototipo en Adobe XD → código (HTML/CSS/JS) sobre el CMS propio de Best Buy, reutilizando widgets ya aprobados para evitar vulnerabilidades.",
-            ],
-          },
+        items: [
+          "Sin URL fija ni medición histórica antes de 2018 — no había con qué comparar el desempeño.",
+          "Sin mentor ni título de UX todavía — tomé Buen Fin sola, apoyándome en la metodología que estaba explorando por mi cuenta, con meetups e información en internet.",
+          "Dos perfiles de usuario distintos a atender en la misma landing: quienes ya sabían qué producto querían, y quienes solo buscaban aprovechar ofertas.",
+          "Construcción propia: wireframes → artes en Photoshop → prototipo en Adobe XD → código (HTML/CSS/JS) sobre el CMS propio de Best Buy, reutilizando widgets ya aprobados para evitar vulnerabilidades.",
         ],
       },
       {
+        kind: "roles",
         id: "mi-rol",
         title: "Mi rol",
-        blocks: [
-          {
-            type: "p",
-            text: "**2018:** participé junto con mi jefe en fijar la URL de la campaña de forma permanente e implementar GTM y SEO, para poder medir resultados a futuro.",
-          },
-          {
-            type: "p",
-            text: "**2019 en adelante:** cuando mi jefe se fue, yo era quien más conocía la plataforma, y el reemplazo apenas había llegado — como ya había sacado adelante el Hot Sale antes, me dieron la confianza para tomar Buen Fin a mi cargo por completo: diseño, prototipado y desarrollo.",
-          },
+        tags: ["Diseño web", "Prototipado", "Desarrollo front-end", "SEO y analítica"],
+        paragraphs: [
+          "2018: participé junto con mi jefe en fijar la URL de la campaña de forma permanente e implementar GTM y SEO, para poder medir resultados a futuro.",
+          "2019 en adelante: cuando mi jefe se fue, yo era quien más conocía la plataforma, y el reemplazo apenas había llegado — como ya había sacado adelante el Hot Sale antes, me dieron la confianza para tomar Buen Fin a mi cargo por completo: diseño, prototipado y desarrollo.",
         ],
       },
       {
+        kind: "steps",
         id: resolvi,
         title: "Cómo lo resolví",
-        blocks: [
-          { type: "h3", text: "1. Buen Fin 2019" },
+        steps: [
           {
-            type: "p",
-            text: "**Qué hice:** Construí la landing para los dos perfiles de usuario a la vez: arriba, un carrusel de mejores ofertas para quien solo buscaba aprovechar descuentos, rotado cada día conforme se agotaba el inventario; abajo, categorización por tipo de producto para quien ya sabía qué quería comprar. Implementé también la campaña anticipada \"best fin\", definida por Marketing.",
-          },
-          {
-            type: "p",
-            text: "**Cómo lo validé:** Con Marketing identificamos los dos perfiles antes de diseñar, y el carrusel se ajustaba en vivo según el inventario real disponible cada día de la campaña.",
-          },
-          {
-            type: "media",
-            items: [
+            title: "Buen Fin 2019",
+            blocks: [
               {
-                label: "Landing Buen Fin 2019: vista completa con el carrusel superior y la categorización por producto",
-                src: "/assets/img/projects/buen-fin/landing-2019.webp",
-                alt: "Landing de Buen Fin 2019 de Best Buy México: carrusel de mejores ofertas arriba y categorización por tipo de producto abajo.",
-                ratio: "16 / 9",
-                size: "1720 × 968 px",
+                label: "Qué hice",
+                text: "Construí la landing para los dos perfiles de usuario a la vez: arriba, un carrusel de mejores ofertas para quien solo buscaba aprovechar descuentos, rotado cada día conforme se agotaba el inventario; abajo, categorización por tipo de producto para quien ya sabía qué quería comprar. Implementé también la campaña anticipada \"best fin\", definida por Marketing.",
+              },
+              {
+                label: "Cómo lo validé",
+                text: "Con Marketing identificamos los dos perfiles antes de diseñar, y el carrusel se ajustaba en vivo según el inventario real disponible cada día de la campaña.",
               },
             ],
+            media: {
+              label: "Landing Buen Fin 2019: vista completa con el carrusel superior y la categorización por producto",
+              src: "/img/pantallas/buen-fin/landing-2019.webp",
+              alt: "Landing de Buen Fin 2019 de Best Buy México: carrusel de mejores ofertas arriba y categorización por tipo de producto abajo.",
+              ratio: "4 / 3",
+              size: "840 × 630 px",
+            },
           },
-          { type: "h3", text: "2. Buen Fin 2020" },
           {
-            type: "p",
-            text: "**Qué hice:** La landing con las ofertas solo vivía mientras duraba la campaña — de ahí saqué el análisis de Hotjar, correspondiente a ese periodo. El resto del año se apagaban las promociones y solo quedaba el SEO para mantener la página viva, normalmente con un mensaje agradeciendo a la clientela el buen resultado del año anterior y anticipando nuevas ofertas. Con un año de comportamiento real en Hotjar, vi que el carrusel era lo primero en lo que la gente daba clic, pero las ofertas complementarias (de mejor margen para el negocio) se perdían para quienes ya sabían qué comprar. Separé cada categoría en su propia landing hija (ej. bestbuy-pantallas), coloqué los productos complementarios (attach) directamente dentro de esas promociones por categoría, y agregué un timer de urgencia.",
-          },
-          {
-            type: "media",
-            items: [
+            title: "Buen Fin 2020",
+            blocks: [
               {
-                label: "Landing Buen Fin 2020: vista completa",
-                src: "/assets/img/projects/buen-fin/landing-2020.webp",
-                alt: "Landing de Buen Fin 2020 de Best Buy México con las categorías separadas en landings hijas y el timer de urgencia.",
-                ratio: "16 / 9",
-                size: "1720 × 968 px",
+                label: "Qué hice",
+                text: "La landing con las ofertas solo vivía mientras duraba la campaña — de ahí saqué el análisis de Hotjar, correspondiente a ese periodo. El resto del año se apagaban las promociones y solo quedaba el SEO para mantener la página viva, normalmente con un mensaje agradeciendo a la clientela el buen resultado del año anterior y anticipando nuevas ofertas. Con un año de comportamiento real en Hotjar, vi que el carrusel era lo primero en lo que la gente daba clic, pero las ofertas complementarias (de mejor margen para el negocio) se perdían para quienes ya sabían qué comprar. Separé cada categoría en su propia landing hija (ej. bestbuy-pantallas), coloqué los productos complementarios (attach) directamente dentro de esas promociones por categoría, y agregué un timer de urgencia.",
               },
             ],
+            media: {
+              label: "Landing Buen Fin 2020: vista completa",
+              src: "/img/pantallas/buen-fin/landing-2020.webp",
+              alt: "Landing de Buen Fin 2020 de Best Buy México con las categorías separadas en landings hijas y el timer de urgencia.",
+              ratio: "4 / 3",
+              size: "840 × 630 px",
+            },
           },
         ],
       },
       {
+        kind: "decision",
+        label: "Ficha de decisión",
+        items: [
+          {
+            term: "Decisión tomada",
+            text: "Landing categorizada + carrusel (2019); landings hijas por categoría + productos complementarios (attach) dentro de la promoción + timer de urgencia (2020).",
+          },
+          {
+            term: "Alternativa descartada",
+            text: "En 2020 se consideró mantener el carrusel único, que ya había funcionado el año anterior, pero se descartó porque el comportamiento en Hotjar mostraba que limitaba la exposición de las ofertas complementarias para quienes ya sabían qué querían comprar.",
+          },
+          {
+            term: "Trade-off asumido",
+            text: "2019, sin trade-off clásico (atendió dos perfiles de usuario a la vez); 2020, más esfuerzo de construcción a cambio de mejor exposición de oferta y margen.",
+          },
+        ],
+      },
+      {
+        kind: "result",
         id: resultado,
         title: "El resultado",
-        blocks: [
+        items: [
           {
-            type: "stats",
-            caption: "2019 vs. 2018",
-            items: [
-              { value: "+3,905%", label: "de revenue" },
-              { value: "+98%", label: "de tráfico orgánico" },
-            ],
+            title: "2019",
+            text: "+3,905% de revenue y +98% de tráfico orgánico frente al año anterior. Ese tráfico orgánico representó ~3.1% del revenue total de la landing.",
           },
           {
-            type: "stats",
-            caption: "2020 vs. 2019",
-            items: [
-              { value: "+60%", label: "de revenue" },
-              { value: "+150%", label: "de sesiones" },
-            ],
+            title: "2020",
+            text: "+60% de revenue y +150% de sesiones frente a 2019, atribuidos a la separación en landings por categoría y a la estrategia de colocar productos complementarios en las promociones.",
           },
           {
-            type: "list",
-            items: [
-              "**2019:** +3,905% de revenue y +98% de tráfico orgánico frente al año anterior. Ese tráfico orgánico representó ~3.1% del revenue total de la landing.",
-              "**2020:** +60% de revenue y +150% de sesiones frente a 2019, atribuidos a la separación en landings por categoría y a la estrategia de colocar productos complementarios en las promociones.",
-            ],
-          },
-          {
-            type: "note",
-            text: "Son resultados de dos años distintos, cada uno medido contra el año inmediato anterior — no se suman entre sí.",
-          },
-          {
-            type: "list",
-            items: ["Coordiné operativamente con el equipo de Best Buy USA el tema de URL y SEO."],
+            title: "Coordinación con Best Buy USA",
+            text: "Coordiné operativamente con el equipo de Best Buy USA el tema de URL y SEO.",
           },
         ],
+        note: "Son resultados de dos años distintos, cada uno medido contra el año inmediato anterior — no se suman entre sí.",
       },
       {
+        kind: "learned",
         id: aprendi,
         title: "Lo que aprendí",
-        blocks: [
-          {
-            type: "p",
-            text: "**Sostener un resultado y hacerlo crecer es distinto a tener un solo golpe de suerte.** 2019 fue mi primera campaña completamente sola — días sin dormir bien, pero muy satisfactorio ver el resultado. Lo que más valoro en retrospectiva es lo que vino después: en 2020, en vez de repetir la fórmula que ya había funcionado, usé datos de comportamiento real para cuestionarla y evolucionarla. Curiosamente, fue en Best Buy donde conocí a Sofi — la misma compañera con la que, años después, validaría las pruebas de usabilidad de Autocobro en GTIM.",
-          },
+        lead: "Sostener un resultado y hacerlo crecer es distinto a tener un solo golpe de suerte.",
+        paragraphs: [
+          "2019 fue mi primera campaña completamente sola — días sin dormir bien, pero muy satisfactorio ver el resultado. Lo que más valoro en retrospectiva es lo que vino después: en 2020, en vez de repetir la fórmula que ya había funcionado, usé datos de comportamiento real para cuestionarla y evolucionarla.",
+          "Curiosamente, fue en Best Buy donde conocí a Sofi — la misma compañera con la que, años después, validaría las pruebas de usabilidad de Autocobro en GTIM.",
         ],
       },
     ],
@@ -693,13 +740,13 @@ export const cases: Record<CaseSlug, CaseStudy> = {
 
   "tienda-novartis": {
     slug: "tienda-novartis",
+    shortName: "Tienda Novartis",
     title: "De un sitio visualmente inconsistente a una experiencia que comunica lo que el cliente necesita saber",
     eyebrow: "Tienda Novartis · Novartis",
     description:
       "Diagnóstico continuo de la Tienda Novartis: un UI Kit que unificó la identidad visual del sitio con la de Novartis y una comunicación del proceso de facturación que bajó las quejas en el Call Center.",
     cardRole: "Web and UX Expert, Digital Hub",
     evidence: "UI Kit implementado",
-    tags: [{ label: "Diagnóstico UX" }, { label: "Salud", sage: true }],
     facts: [
       { label: "Empresa", value: "Novartis (Tienda Novartis, e-commerce de medicamentos)" },
       { label: "Rol", value: "Web and UX Expert, Digital Hub, equipo de Transformación Digital" },
@@ -707,132 +754,341 @@ export const cases: Record<CaseSlug, CaseStudy> = {
     ],
     cover: {
       label: "Portada del caso Tienda Novartis",
-      src: "/assets/img/projects/tienda-novartis/cover.webp",
+      src: "/img/pantallas/tienda-novartis/cover.webp",
       alt: "Sitio de la Tienda Novartis con los medicamentos organizados por especialidad.",
       ratio: "16 / 9",
       size: "1920 × 1080 px",
     },
     card: { image: "/img/fotos/proyectos/tienda-novartis.jpg" },
-    sections: [
+    brief: {
+      // Frase propia del caso (sin comillas ni fuente)
+      quote: {
+        text: "Tanto la claridad visual del sitio como la comunicación del proceso de facturación son piezas críticas para la confianza del cliente.",
+      },
+      // Sin cifras medidas en este caso: alcance del trabajo
+      stats: {
+        variant: "alcance",
+        items: [
+          { value: "10", label: "URLs diagnosticadas" },
+          { value: "2", label: "Diagnósticos reales" },
+          { value: "2", label: "Agencias dirigidas" },
+        ],
+      },
+    },
+    blocks: [
       {
+        kind: "split",
         id: reto,
         title: "El reto",
-        blocks: [
-          {
-            type: "p",
-            text: "La Tienda Novartis elimina intermediarios en la compra de medicamentos — muchos de ellos costosos y cubiertos por aseguradoras que piden la factura para trámites de reembolso. Ahí, tanto la claridad visual del sitio como la comunicación del proceso de facturación son piezas críticas para la confianza del cliente. Estuve a cargo de la calidad de esa experiencia durante todo mi paso por Novartis, con dos diagnósticos reales en momentos distintos: al inicio, un sitio con inconsistencia visual (colores, tipografía, botones, contraste); más adelante, un proceso de facturación que nunca se comunicaba al cliente y que se había vuelto una de las quejas más frecuentes del Call Center.",
-          },
+        paragraphs: [
+          "La Tienda Novartis elimina intermediarios en la compra de medicamentos — muchos de ellos costosos y cubiertos por aseguradoras que piden la factura para trámites de reembolso. Ahí, tanto la claridad visual del sitio como la comunicación del proceso de facturación son piezas críticas para la confianza del cliente.",
+          "Estuve a cargo de la calidad de esa experiencia durante todo mi paso por Novartis, con dos diagnósticos reales en momentos distintos: al inicio, un sitio con inconsistencia visual (colores, tipografía, botones, contraste); más adelante, un proceso de facturación que nunca se comunicaba al cliente y que se había vuelto una de las quejas más frecuentes del Call Center.",
         ],
       },
       {
+        kind: "numbered",
         id: "restricciones",
         title: "Restricciones",
-        blocks: [
-          {
-            type: "list",
-            items: [
-              "El sitio lo gestionaba un tercero (primero Farmalisto, después BNN para artes) — yo diagnosticaba y dirigía, no ejecutaba directamente el código ni los artes finales.",
-              "Todo cambio debía cumplir con la regulación de COFEPRIS — por ejemplo, la categorización de medicamentos por especialidad tenía que evitar que el sitio sugiriera automedicación.",
-              "La emisión de la factura dependía de un proceso técnico fijo (solo se podía emitir 24 horas después de la entrega, por política de devoluciones) que no se podía cambiar — la solución tenía que ser de comunicación, no de proceso.",
-              "Carga de trabajo en paralelo: al mismo tiempo era responsable de Medforum y de las landings de social media de áreas terapéuticas, lo que eventualmente me llevó a delegar la ejecución de las mejoras de la tienda.",
-            ],
-          },
+        items: [
+          "El sitio lo gestionaba un tercero (primero Farmalisto, después BNN para artes) — yo diagnosticaba y dirigía, no ejecutaba directamente el código ni los artes finales.",
+          "Todo cambio debía cumplir con la regulación de COFEPRIS — por ejemplo, la categorización de medicamentos por especialidad tenía que evitar que el sitio sugiriera automedicación.",
+          "La emisión de la factura dependía de un proceso técnico fijo (solo se podía emitir 24 horas después de la entrega, por política de devoluciones) que no se podía cambiar — la solución tenía que ser de comunicación, no de proceso.",
+          "Carga de trabajo en paralelo: al mismo tiempo era responsable de Medforum y de las landings de social media de áreas terapéuticas, lo que eventualmente me llevó a delegar la ejecución de las mejoras de la tienda.",
         ],
       },
       {
+        kind: "roles",
         id: "mi-rol",
         title: "Mi rol",
-        blocks: [
-          {
-            type: "p",
-            text: "Fui Web and UX Expert, Digital Hub, dentro del equipo de Transformación Digital de Novartis, reportando a la Digital and E-Commerce Manager. Responsable de asegurar la calidad de la experiencia de Tienda Novartis a lo largo de toda mi estancia (2021–2022), haciendo diagnóstico continuo y dirigiendo a las agencias externas que ejecutaban. A medida que mi carga de trabajo creció, propuse a mi jefa delegar la ejecución de las mejoras de la tienda y quedarme en coordinación y supervisión — dando seguimiento por correo a cada cambio, con su estado actual y el esperado.",
-          },
+        tags: ["Diagnóstico UX", "Sistema de diseño", "Dirección de agencias", "Accesibilidad"],
+        paragraphs: [
+          "Fui Web and UX Expert, Digital Hub, dentro del equipo de Transformación Digital de Novartis, reportando a la Digital and E-Commerce Manager. Responsable de asegurar la calidad de la experiencia de Tienda Novartis a lo largo de toda mi estancia (2021–2022), haciendo diagnóstico continuo y dirigiendo a las agencias externas que ejecutaban.",
+          "A medida que mi carga de trabajo creció, propuse a mi jefa delegar la ejecución de las mejoras de la tienda y quedarme en coordinación y supervisión — dando seguimiento por correo a cada cambio, con su estado actual y el esperado.",
         ],
       },
       {
+        kind: "steps",
         id: resolvi,
         title: "Cómo lo resolví",
-        blocks: [
-          { type: "h3", text: "1. Diagnóstico visual y sistema de diseño (inicio de 2021)" },
+        steps: [
           {
-            type: "p",
-            text: "**Qué hice:** Al iniciar en Novartis, mapeé las 10 URLs de contenido del sitio (programa de lealtad, aviso de privacidad, términos y condiciones, página de producto, registro y proceso de compra) en un Excel con capturas de pantalla y comentarios por página, apoyándome en heurísticas y reglas de accesibilidad — y además hice yo misma una compra real como clienta para revisar consistencia visual, accesibilidad y SEO de principio a fin.",
-          },
-          {
-            type: "media",
-            items: [
+            title: "Diagnóstico visual (inicio de 2021)",
+            blocks: [
               {
-                label: "Excel de diagnóstico “Mejoras del sitio Parte 1”: capturas y hallazgos por URL",
-                src: "/assets/img/projects/tienda-novartis/mejoras-parte-1.webp",
-                alt: "Excel de diagnóstico “Mejoras del sitio Parte 1” con capturas de pantalla y hallazgos por cada URL del sitio.",
-                ratio: "16 / 9",
-                size: "1720 × 968 px",
+                label: "Qué hice",
+                text: "Al iniciar en Novartis, mapeé las 10 URLs de contenido del sitio (programa de lealtad, aviso de privacidad, términos y condiciones, página de producto, registro y proceso de compra) en un Excel con capturas de pantalla y comentarios por página, apoyándome en heurísticas y reglas de accesibilidad — y además hice yo misma una compra real como clienta para revisar consistencia visual, accesibilidad y SEO de principio a fin.",
               },
             ],
+            media: {
+              label: "Excel de diagnóstico “Mejoras del sitio Parte 1”: capturas y hallazgos por URL",
+              src: "/img/pantallas/tienda-novartis/mejoras-parte-1.webp",
+              alt: "Excel de diagnóstico “Mejoras del sitio Parte 1” con capturas de pantalla y hallazgos por cada URL del sitio.",
+              ratio: "4 / 3",
+              size: "840 × 630 px",
+            },
           },
           {
-            type: "p",
-            text: "**Cómo lo validé:** Presenté el diagnóstico primero a mi jefa, quien me respaldó para presentarlo directamente a Farmalisto y que implementaran las mejoras. Entre los hallazgos: paleta de colores no institucional, botones construidos con imágenes en vez de clases CSS, cuatro tipografías conviviendo en el sitio (Montserrat, Arial, Open Sans) en vez de la definida institucionalmente (Averta), uso inconsistente de texto en naranja para resaltar contenido, descripciones de producto compitiendo visualmente con el título, y textos encimados en mobile. Prioricé lo que bloqueaba el flujo de compra en desktop y mobile — en particular, la falta de contraste en el precio y el carrito, algo especialmente crítico en un sitio que vendía medicamentos oftalmológicos — y dejé para después mejoras menores como las descripciones de producto. En mi compra real también encontré una inconsistencia de términos: \"transporte\" en vez de \"envío\", la palabra con la que el usuario en México conecta más.",
-          },
-          {
-            type: "media",
-            items: [
+            title: "Hallazgos y prioridades",
+            blocks: [
               {
-                label: "Antes y después del sitio: paleta, tipografía, botones y contraste en precio y carrito",
-                src: "/assets/img/projects/tienda-novartis/antes-despues.webp",
-                alt: "Capturas del sitio antes y después que muestran los hallazgos: paleta de color, tipografía, botones y contraste en el precio y el carrito.",
-                ratio: "16 / 9",
-                size: "1720 × 968 px",
+                label: "Cómo lo validé",
+                text: "Presenté el diagnóstico primero a mi jefa, quien me respaldó para presentarlo directamente a Farmalisto y que implementaran las mejoras. Entre los hallazgos: paleta de colores no institucional, botones construidos con imágenes en vez de clases CSS, cuatro tipografías conviviendo en el sitio (Montserrat, Arial, Open Sans) en vez de la definida institucionalmente (Averta), uso inconsistente de texto en naranja para resaltar contenido, descripciones de producto compitiendo visualmente con el título, y textos encimados en mobile. Prioricé lo que bloqueaba el flujo de compra en desktop y mobile — en particular, la falta de contraste en el precio y el carrito, algo especialmente crítico en un sitio que vendía medicamentos oftalmológicos — y dejé para después mejoras menores como las descripciones de producto. En mi compra real también encontré una inconsistencia de términos: \"transporte\" en vez de \"envío\", la palabra con la que el usuario en México conecta más.",
               },
             ],
+            media: {
+              label: "Antes y después del sitio: paleta, tipografía, botones y contraste en precio y carrito",
+              src: "/img/pantallas/tienda-novartis/antes-despues.webp",
+              alt: "Capturas del sitio antes y después que muestran los hallazgos: paleta de color, tipografía, botones y contraste en el precio y el carrito.",
+              ratio: "4 / 3",
+              size: "840 × 630 px",
+            },
           },
           {
-            type: "p",
-            text: "**Qué hice (UI Kit):** Con estos hallazgos construí un UI Kit, primero en Adobe XD bajando los tokens de la identidad de Novartis, y lo migré a Figma cuando Farmalisto me indicó que no usaba Adobe XD, para facilitarles la implementación. Trabajé de cerca con el equipo de compliance para que propuestas como la categorización de medicamentos por especialidad cumplieran con COFEPRIS sin sugerir automedicación.",
+            title: "Sistema de diseño: el UI Kit",
+            blocks: [
+              {
+                label: "Qué hice",
+                text: "Con estos hallazgos construí un UI Kit, primero en Adobe XD bajando los tokens de la identidad de Novartis, y lo migré a Figma cuando Farmalisto me indicó que no usaba Adobe XD, para facilitarles la implementación. Trabajé de cerca con el equipo de compliance para que propuestas como la categorización de medicamentos por especialidad cumplieran con COFEPRIS sin sugerir automedicación.",
+              },
+            ],
+            media: {
+              label: "UI Kit de Tienda Novartis: tokens de color, tipografía y botones",
+              src: "/img/pantallas/tienda-novartis/ui-kit.webp",
+              alt: "UI Kit de la Tienda Novartis con los tokens de la identidad de Novartis: paleta de color, tipografía Averta y botones.",
+              ratio: "4 / 3",
+              size: "840 × 630 px",
+            },
           },
-          { type: "h3", text: "2. Diagnóstico de facturación no comunicada" },
           {
-            type: "p",
-            text: "**Qué hice:** La revisión mensual de llamadas al Call Center —una práctica recurrente, no un hallazgo aislado— mostró que la facturación era la queja recurrente. Mapeé el flujo de compra tal como estaba (AS IS) con capturas paso a paso y detecté que en ningún punto del proceso se comunicaba que la factura llegaba después de la entrega. Le pregunté directamente a Farmalisto, quien me explicó el proceso técnico real: la factura solo podía emitirse hasta 24 horas después de la entrega, por política de devoluciones — pero esa lógica nunca se comunicaba al cliente.",
-          },
-          {
-            type: "p",
-            text: "**Cómo lo resolví:** Llevé el hallazgo con mi jefa a Farmalisto para comunicarlo en el correo de confirmación y agregarlo a la sección de Ayuda, que ya existía en el sitio. Trabajé de la mano con la persona de contenido del equipo para redactar esos textos — yo identifiqué la necesidad y dirigí la implementación con la agencia; los textos los creamos juntas.",
+            title: "Diagnóstico de facturación no comunicada",
+            blocks: [
+              {
+                label: "Qué hice",
+                text: "La revisión mensual de llamadas al Call Center —una práctica recurrente, no un hallazgo aislado— mostró que la facturación era la queja recurrente. Mapeé el flujo de compra tal como estaba (AS IS) con capturas paso a paso y detecté que en ningún punto del proceso se comunicaba que la factura llegaba después de la entrega. Le pregunté directamente a Farmalisto, quien me explicó el proceso técnico real: la factura solo podía emitirse hasta 24 horas después de la entrega, por política de devoluciones — pero esa lógica nunca se comunicaba al cliente.",
+              },
+              {
+                label: "Cómo lo resolví",
+                text: "Llevé el hallazgo con mi jefa a Farmalisto para comunicarlo en el correo de confirmación y agregarlo a la sección de Ayuda, que ya existía en el sitio. Trabajé de la mano con la persona de contenido del equipo para redactar esos textos — yo identifiqué la necesidad y dirigí la implementación con la agencia; los textos los creamos juntas.",
+              },
+            ],
           },
         ],
       },
       {
+        kind: "decision",
+        label: "Ficha de decisión",
+        items: [
+          {
+            term: "Decisión tomada",
+            text: "UI Kit propio para estandarizar color, tipografía, botones y terminología, en vez de corregir cada inconsistencia de forma aislada; agregar la explicación del ciclo de facturación en correo de confirmación + sección de Ayuda, en vez de intentar cambiar el proceso técnico de facturación en sí.",
+          },
+          {
+            term: "Alternativa descartada",
+            text: "Ajustar el flujo de compra directamente en el CMS para resolver la facturación — técnicamente mucho más difícil y lento que la solución de comunicación.",
+          },
+          {
+            term: "Trade-off asumido",
+            text: "Diagnosticar y dirigir en vez de ejecutar directamente, dado que el sitio lo operaba un tercero — soluciones de comunicación y estandarización visual (más rápidas vía agencia) en vez de cambios de proceso o de código más profundos.",
+          },
+        ],
+      },
+      {
+        kind: "split",
         id: "los-limites",
         title: "Los límites de dirigir sin ejecutar",
-        blocks: [
-          {
-            type: "p",
-            text: "Cuando mi carga de gestión creció, propuse que la agencia (ya BNN) hiciera un análisis de UX/UI más profundo para un rediseño completo del flujo de compra. Coordiné el inicio de ese trabajo, pero no lo vi concluido — no puedo decir que yo lo diseñé, solo puse la primera piedra, porque pasó tiempo antes de ver los resultados y yo ya no estaba para verlo terminado.",
-          },
+        paragraphs: [
+          "Cuando mi carga de gestión creció, propuse que la agencia (ya BNN) hiciera un análisis de UX/UI más profundo para un rediseño completo del flujo de compra. Coordiné el inicio de ese trabajo, pero no lo vi concluido — no puedo decir que yo lo diseñé, solo puse la primera piedra, porque pasó tiempo antes de ver los resultados y yo ya no estaba para verlo terminado.",
         ],
       },
       {
+        kind: "result",
         id: resultado,
         title: "El resultado",
-        blocks: [
+        items: [
           {
-            type: "list",
-            items: [
-              "**Farmalisto implementó el UI Kit completo**, que unificó la identidad visual del sitio con la de Novartis y sirvió de base para el refresh posterior del look & feel.",
-              "**La facturación bajó gradualmente** de estar entre las primeras quejas del Call Center a ocupar posiciones intermedias, en las revisiones mensuales de llamadas — y el Call Center empezó a resolver esas consultas redirigiendo a los clientes a la sección de Ayuda.",
-              "**Hoy el sitio organiza los medicamentos por especialidad** — una categorización que se construyó en conjunto con la investigación de BNN, y a la que yo solo di seguimiento, aunque el hilo inicial de alinearla con compliance sí fue mío.",
-            ],
+            title: "Farmalisto implementó el UI Kit completo",
+            text: "Que unificó la identidad visual del sitio con la de Novartis y sirvió de base para el refresh posterior del look & feel.",
+          },
+          {
+            title: "La facturación bajó gradualmente",
+            text: "De estar entre las primeras quejas del Call Center a ocupar posiciones intermedias, en las revisiones mensuales de llamadas — y el Call Center empezó a resolver esas consultas redirigiendo a los clientes a la sección de Ayuda.",
+          },
+          {
+            title: "Hoy el sitio organiza los medicamentos por especialidad",
+            text: "Una categorización que se construyó en conjunto con la investigación de BNN, y a la que yo solo di seguimiento, aunque el hilo inicial de alinearla con compliance sí fue mío.",
           },
         ],
       },
       {
+        kind: "learned",
         id: aprendi,
         title: "Lo que aprendí",
-        blocks: [
+        lead: "Antes de proponer una solución, valido el problema de primera mano.",
+        paragraphs: [
+          "En Remesas fue como clienta en tienda; aquí, haciendo yo misma una compra real en Tienda Novartis para encontrar fallas de contraste y terminología que un reporte o una revisión de pantallas no necesariamente hubiera mostrado — es un instinto que reconozco como propio y constante: no quedarme con lo que reportan terceros si puedo validarlo yo misma.",
+          "La lección más honesta es sobre los límites de dirigir sin ejecutar: cuando mi carga de gestión creció y la cuenta pasó a BNN para el rediseño más profundo, mi contribución real fue diagnosticar y poner en marcha ese trabajo — no diseñarlo ni verlo terminado, y lo reconozco sin intentar apropiarme del resultado final.",
+        ],
+      },
+    ],
+  },
+  // Proyecto personal (curso), no de cliente: fuera de caseOrder y de la grilla de Proyectos.
+  // Se enlaza desde la tarjeta "Explorando IA aplicada" del Home.
+  "cotizador-ia": {
+    slug: "cotizador-ia",
+    shortName: "Cotizador IA",
+    title: "La IA redacta, las reglas deciden",
+    eyebrow: "Cotizador Inteligente para Decoración con Globos · Proyecto personal",
+    description:
+      "Proyecto personal: cotizador para un negocio de decoración con globos que separa el motor de reglas, que calcula nivel y precio, del agente de IA en Microsoft Azure AI Foundry, que solo redacta la propuesta comercial.",
+    cardRole: "Proyecto personal",
+    evidence: "Prototipo funcional",
+    facts: [
+      { label: "Proyecto", value: "Proyecto final, curso Fundamentos de Inteligencia Artificial con Tecnologías Microsoft" },
+      { label: "Cliente", value: "Cliente real: negocio de decoración con globos de un familiar" },
+      {
+        label: "Repositorio público",
+        value: "github.com/claussfrank/cotizador-globos-ia",
+        href: "https://github.com/claussfrank/cotizador-globos-ia",
+      },
+    ],
+    cover: {
+      label: "Portada del Cotizador con IA",
+      src: "/img/pantallas/cotizador-ia/cover.webp",
+      alt: "Cotizador Inteligente para Decoración con Globos: formulario de personalización, cotización calculada y propuesta comercial redactada por IA.",
+      ratio: "16 / 9",
+      size: "1920 × 1080 px",
+    },
+    brief: {
+      // Frase propia del caso (sin comillas ni fuente)
+      quote: { text: "La arquitectura separa quién decide de quién redacta." },
+      // Sin métricas de uso real todavía: solo alcance del trabajo
+      stats: {
+        variant: "alcance",
+        items: [
+          { value: "6", label: "Etapas de RISE-OA" },
+          { value: "4", label: "Niveles de paquete" },
+          { value: "16", label: "Historias de usuario" },
+          { value: "5", label: "Épicas" },
+        ],
+      },
+    },
+    blocks: [
+      {
+        kind: "split",
+        id: reto,
+        title: "El reto",
+        paragraphs: [
+          "La cotización de montajes con globos se hacía a mano: la dueña interpretaba fotos de referencia, asignaba un nivel de paquete y calculaba el precio según su propio criterio. Eso generaba demoras, inconsistencia entre cotizaciones y una dependencia total del conocimiento de una sola persona — si ella no estaba, nadie más podía cotizar igual.",
+        ],
+      },
+      {
+        kind: "roles",
+        id: "mi-rol",
+        title: "Mi rol",
+        tags: ["Investigación", "Reglas de negocio", "Arquitectura", "Prototipo"],
+        paragraphs: [
+          "Diseñé y apliqué un framework propio en seis etapas — **RISE-OA** (Reconocer, Investigar, Sistematizar, Escalar, Observar, Ajustar) — para adoptar IA de forma gradual sin perder control del proceso de negocio.",
+          "Lo validé primero con un caso ficticio (Rinosoft) y después lo apliqué completo a este caso real, documentando reglas, diseñando la arquitectura y construyendo el prototipo funcional.",
+        ],
+      },
+      {
+        kind: "steps",
+        id: resolvi,
+        title: "Cómo lo resolví",
+        steps: [
           {
-            type: "p",
-            text: "**Antes de proponer una solución, valido el problema de primera mano.** En Remesas fue como clienta en tienda; aquí, haciendo yo misma una compra real en Tienda Novartis para encontrar fallas de contraste y terminología que un reporte o una revisión de pantallas no necesariamente hubiera mostrado — es un instinto que reconozco como propio y constante: no quedarme con lo que reportan terceros si puedo validarlo yo misma. La lección más honesta es sobre los límites de dirigir sin ejecutar: cuando mi carga de gestión creció y la cuenta pasó a BNN para el rediseño más profundo, mi contribución real fue diagnosticar y poner en marcha ese trabajo — no diseñarlo ni verlo terminado, y lo reconozco sin intentar apropiarme del resultado final.",
+            title: "Investigar",
+            blocks: [
+              {
+                label: "Qué hice",
+                text: "Entrevisté a la dueña del negocio para entender cómo cotiza hoy. Es el negocio de mi hermana, así que además de la entrevista conozco el proceso de primera mano por ayudarle en montajes.",
+              },
+              {
+                label: "Hallazgo principal",
+                text: "Había que separar la lógica de negocio de la IA, para que la IA nunca calculara el precio — esa decisión de arquitectura viene de aquí, no de la parte técnica.",
+              },
+            ],
           },
+          {
+            title: "Sistematizar",
+            blocks: [
+              {
+                label: "Qué hice",
+                text: "Convertí el conocimiento de la dueña en reglas documentadas (REGLAS-NEGOCIO.md): 4 niveles de paquete (Básico, Smart, Elite, Platinum), con la regla de que el atributo de mayor categoría define el nivel final; restricciones por tipo de estructura (ej. un aro o guirnalda no admite letreros ni mesa oro); porcentaje de intermediario configurable (hoy 35%, pero no fijo en código); y precios y catálogo viviendo en archivos de configuración, no en el código. 16 historias de usuario organizadas en 5 épicas.",
+              },
+            ],
+          },
+          {
+            title: "Escalar",
+            blocks: [
+              {
+                label: "Qué hice",
+                text: "Construí cotizador-globos-ia, una aplicación web (Node.js + Express, motor de reglas en JavaScript, catálogo en JSON) conectada a un agente en Microsoft Azure AI Foundry. La arquitectura separa quién decide de quién redacta: el motor de reglas calcula nivel y precio; el agente de IA solo recibe esos datos ya calculados y redacta la propuesta comercial, la descripción del montaje y las observaciones — nunca inventa ni modifica un precio. El prompt maestro lo deja explícito: \"No debes inventar precios, modificar importes, cambiar niveles ni inventar servicios no incluidos.\"",
+              },
+            ],
+            // Tarjeta arena sin cifras: diagrama → texto → pantalla
+            feature: {
+              media: [
+                {
+                  label: "Diagrama de arquitectura: interfaz → API → motor de reglas → reglas en JSON, y aparte el agente de IA solo para redactar",
+                  src: "/img/pantallas/cotizador-ia/arquitectura.webp",
+                  alt: "Diagrama de arquitectura del cotizador: la interfaz llama a la API, la API al motor de reglas que lee las reglas en JSON; por separado, el agente de IA solo redacta la propuesta.",
+                  ratio: "16 / 9",
+                  size: "1720 × 968 px",
+                },
+                {
+                  label: "Pantalla del cotizador: formulario de personalización, tarjeta de cotización y propuesta comercial generada por IA",
+                  src: "/img/pantallas/cotizador-ia/pantalla.webp",
+                  alt: "Pantalla del cotizador con el formulario de personalización del montaje, la tarjeta de cotización y la propuesta comercial redactada por IA.",
+                  ratio: "16 / 9",
+                  size: "1720 × 968 px",
+                },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        kind: "decision",
+        label: "Ficha de decisión",
+        items: [
+          {
+            term: "Decisión tomada",
+            text: "Separar motor de reglas (decide) de agente de IA (redacta); reglas y precios en configuración, no en código.",
+          },
+          {
+            term: "Trade-off asumido",
+            text: "Priorizar la documentación completa de reglas de negocio antes de automatizar, aun cuando eso retrasó llegar a la parte de IA.",
+          },
+        ],
+      },
+      {
+        kind: "result",
+        id: resultado,
+        title: "El resultado",
+        items: [
+          {
+            title: "Prototipo funcional",
+            text: "Publicado en un repositorio público, con las 4 pantallas del flujo completo: personalización del montaje, cálculo en vivo, propuesta de IA, y descarga en Word.",
+          },
+          {
+            title: "Sin métricas de uso real todavía",
+            text: "El sistema no se ha medido en producción. En vez de inventar un resultado, dejé definidos los indicadores concretos para la siguiente etapa: tiempo por cotización, consistencia del precio entre dos personas cotizando el mismo caso, porcentaje de ediciones grandes sobre el texto de la IA, errores de clasificación de nivel, y conversión a contrato.",
+          },
+          {
+            title: "Auditoría honesta del propio prototipo",
+            text: "Al revisar el repositorio encontré discrepancias entre las reglas documentadas y lo que el código realmente hacía (una tabla de niveles desalineada, el porcentaje de intermediario fijo en vez de configurable, el motivo del nivel no se mostraba). Las dejé documentadas como acciones de mejora concretas, no las oculté.",
+          },
+        ],
+      },
+      {
+        kind: "learned",
+        id: aprendi,
+        title: "Lo que aprendí",
+        lead: "La IA complementa un proceso de negocio, no sustituye sus reglas ni su criterio.",
+        paragraphs: [
+          "El riesgo real de este tipo de proyectos no es que la IA \"no sepa cotizar\" — es que alguien le dé esa decisión sin querer. Diseñar la frontera exacta entre lo que decide el motor de reglas y lo que redacta la IA fue la decisión de producto más importante del proyecto, más que cualquier elección técnica.",
+          "Y seguir el framework en orden —entender antes de automatizar— es lo que me permitió auditar mi propio resultado sin inventar una métrica de éxito que todavía no tengo.",
         ],
       },
     ],

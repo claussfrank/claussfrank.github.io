@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { contact, getCases, getHome, mailto } from "@/content/site";
 import { caseOrder, type Lang } from "@/content/types";
@@ -135,8 +136,9 @@ export default function HomePage({ lang }: { lang: Lang }) {
       </section>
 
       {/* ── Explorando IA aplicada: tarjeta única, proyecto personal (fuera de los casos de cliente) ── */}
-      <section aria-labelledby="titulo-lab" className={`${shell} py-24 md:py-30`}>
-        <div className="reveal flex flex-wrap items-center gap-x-12 gap-y-8 rounded-[var(--radius-card)] bg-surface p-6 md:p-10">
+      <section id="ia" aria-labelledby="titulo-lab" className={`${shell} py-24 md:py-30`}>
+        {/* Toda la tarjeta lleva al proyecto (como las filas de Proyectos): el enlace se extiende con after:inset-0 */}
+        <div className="group reveal relative flex flex-wrap items-center gap-x-12 gap-y-8 rounded-[var(--radius-card)] bg-surface p-6 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-accent md:p-10">
           <div className="min-w-0 flex-[1_1_480px]">
             <p className="eyebrow mb-3">
               <span className="text-accent">{lab.label}</span>
@@ -146,10 +148,10 @@ export default function HomePage({ lang }: { lang: Lang }) {
             </h2>
             <p className="text-base text-ink-2">{lab.text}</p>
             {lab.link && (
-              <a href={lab.link.href} className="eyebrow mt-5 inline-flex min-h-11 items-center gap-2 text-ink">
+              <Link href={lab.link.href} className="eyebrow mt-5 inline-flex min-h-11 items-center gap-2 text-ink outline-none after:absolute after:inset-0 after:rounded-[var(--radius-card)] group-hover:text-accent">
                 {lab.link.label}
-                <ArrowRight className="text-accent" />
-              </a>
+                <ArrowRight className="text-accent transition-transform duration-300 ease-organic group-hover:translate-x-1 motion-reduce:transition-none" />
+              </Link>
             )}
           </div>
           {/* --c-surface local = crema: el recuadro pendiente se distingue sobre la tarjeta arena */}
@@ -159,7 +161,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
             fit="contain"
             reveal={false}
             caption={false}
-            className="w-full min-w-0 max-w-[380px] flex-[0_1_380px] [--c-surface:var(--c-bg)] [&_.media-frame]:rounded-2xl"
+            className="pointer-events-none w-full min-w-0 max-w-[380px] flex-[0_1_380px] [--c-surface:var(--c-bg)] [&_.media-frame]:rounded-2xl"
           />
         </div>
       </section>

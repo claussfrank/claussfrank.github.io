@@ -39,7 +39,7 @@ export const home: HomeContent = {
     label: "Explorando IA aplicada · Proyecto personal",
     title: "La IA redacta, las reglas deciden",
     text: "Cotizador Inteligente para Decoración con Globos. Separé el motor de reglas, que calcula nivel y precio, del agente de IA, que solo redacta la propuesta comercial.",
-    // Sin enlace hasta que exista la página del proyecto (link: { label: "Ver proyecto", href: "/cotizador-ia" })
+    link: { label: "Ver proyecto", href: "/cotizador-ia" },
     media: {
       label: "Pantalla del cotizador",
       src: "/img/pantallas/cotizador-ia/cotizador.webp",

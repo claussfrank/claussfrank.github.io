@@ -4,7 +4,7 @@ import { cases as casesEn } from "./en/cases";
 import { home as homeEn } from "./en/home";
 import { cases as casesEs } from "./es/cases";
 import { home as homeEs } from "./es/home";
-import { caseOrder, type CaseSlug, type Lang } from "./types";
+import { caseOrder, type CaseSlug, type ClientSlug, type Lang } from "./types";
 
 export const SITE_URL = "https://claussfrank.github.io";
 
@@ -24,8 +24,10 @@ export const getHome = (lang: Lang) => (lang === "en" ? homeEn : homeEs);
 
 export function neighbors(lang: Lang, slug: CaseSlug) {
   const cases = getCases(lang);
-  const i = caseOrder.indexOf(slug);
+  const i = caseOrder.indexOf(slug as ClientSlug);
   const n = caseOrder.length;
+  // Proyecto personal (fuera de la numeración): anterior = último caso, siguiente = primero
+  if (i === -1) return { prev: cases[caseOrder[n - 1]], next: cases[caseOrder[0]] };
   return {
     prev: cases[caseOrder[(i - 1 + n) % n]],
     next: cases[caseOrder[(i + 1) % n]],

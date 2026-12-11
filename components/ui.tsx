@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { path } from "@/content/site";
-import type { CaseStudy, LegacyCase, Lang, Media, SkillIcon, Stat } from "@/content/types";
+import type { CaseStudy, Lang, Media, SkillIcon } from "@/content/types";
 import { t } from "@/content/ui";
 import { ArrowRight } from "./Icons";
 import { CoverVideo } from "./CoverVideo";
@@ -156,18 +156,6 @@ export function SectionHeading({
   );
 }
 
-export function Tags({ tags, label }: { tags: LegacyCase["tags"]; label: string }) {
-  return (
-    <ul className="flex flex-wrap gap-2" aria-label={label}>
-      {tags.map((t) => (
-        <li key={t.label} className={`tag ${t.sage ? "tag-sage" : ""}`}>
-          {t.label}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 /** Marcador de sección (estilo cartel): número + nombre a la izquierda, folio a la derecha.
  *  Es decorativo: el encabezado real de la sección viene después. */
 export function SectionMarker({
@@ -279,28 +267,6 @@ export function SkillItem({
         <Dotted text={title} />
       </h3>
       <p className="text-base leading-relaxed text-ink-2">{text}</p>
-    </div>
-  );
-}
-
-export function StatBlock({ items, caption }: { items: Stat[]; caption?: string }) {
-  return (
-    <div className="reveal my-10">
-      {caption && <p className="eyebrow mb-3">{caption}</p>}
-      <dl
-        className={`grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2 ${
-          items.length >= 3 ? "lg:grid-cols-3" : ""
-        }`}
-      >
-        {items.map((s) => (
-          <div key={s.value + s.label} className="flex flex-col gap-2 bg-surface p-6">
-            <dt className="order-2 text-base text-ink-2">{s.label}</dt>
-            <dd className="display order-1 text-[clamp(2.25rem,1.6rem+2vw,3.25rem)] text-ink">
-              {s.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
     </div>
   );
 }

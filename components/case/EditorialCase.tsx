@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { mailto, neighbors, path } from "@/content/site";
-import { caseOrder, type CaseBlock, type EditorialCase as Case, type Lang, type Stat, type Step } from "@/content/types";
+import { caseOrder, type CaseBlock, type ClientSlug, type EditorialCase as Case, type Lang, type Stat, type Step } from "@/content/types";
 import { t, type UI } from "@/content/ui";
 import { ArrowLeft, ArrowRight, Mail } from "../Icons";
 import { Dotted, MediaSlot, Question, Rich, SectionMarker } from "../ui";
 import { BeforeAfterTabs } from "./BeforeAfterTabs";
+import { CountUp } from "./CountUp";
 
 /*
  * Plantilla editorial de caso de estudio (claude/HANDOFF_plantilla_casos.md).
@@ -46,19 +47,58 @@ function Label({ children, className = "" }: { children: ReactNode; className?: 
 }
 
 /** Fila de cifras: "Alcance del trabajo" o "Resultados medidos", nunca mezcladas */
-function StatRow({ variant, items, ui, className = "" }: { variant: "alcance" | "resultado"; items: Stat[]; ui: UI; className?: string }) {
+function StatRow({
+  variant,
+  items,
+  ui,
+  label,
+  className = "",
+}: {
+  variant: "alcance" | "resultado";
+  items: Stat[];
+  ui: UI;
+  /** Etiqueta propia (p. ej. "La prueba en Maze"); sin contador */
+  label?: string;
+  className?: string;
+}) {
+  const count = variant === "resultado" && !label;
   return (
     <div className={`reveal min-w-0 ${className}`}>
-      <Label className="mb-1">{variant === "alcance" ? ui.caseStudy.scope : ui.caseStudy.measured}</Label>
+      <Label className="mb-1">{label ?? (variant === "alcance" ? ui.caseStudy.scope : ui.caseStudy.measured)}</Label>
+      {/* Cada cifra toma su ancho: si no caben, bajan de renglón en vez de encimarse */}
       <dl className="flex flex-wrap">
         {items.map((s) => (
-          <div key={s.label} className="flex min-w-0 flex-[1_1_90px] flex-col border-t border-ink pr-4 pt-2.5">
-            <dt className="eyebrow order-2 mt-1.5">{s.label}</dt>
-            <dd className="poster t-stat order-1">{s.value}</dd>
+          <div key={s.label} className="flex flex-[1_1_auto] flex-col border-t border-ink pr-6 pt-2.5">
+            <dt className="eyebrow order-2 mt-1.5 break-words max-sm:hyphens-auto">{s.label}</dt>
+            {/* normal-case en un span (.poster no tiene capa y ganaría): "14 s" no pasa a mayúsculas */}
+            <dd className="poster t-stat order-1">
+              <span className="normal-case">{count ? <CountUp value={s.value} /> : s.value}</span>
+            </dd>
           </div>
         ))}
       </dl>
     </div>
+  );
+}
+
+/** Dos columnas de texto con etiqueta; la segunda puede llevar la línea de 2px en acento */
+function Columns({ items, strong = false }: { items: { label: string; text: string }[]; strong?: boolean }) {
+  return (
+    <dl className="flex flex-wrap gap-x-10">
+      {items.map((d, i) => (
+        <div
+          key={d.label}
+          className={`min-w-0 flex-[1_1_300px] py-4 ${strong && items.length > 1 && i === items.length - 1 ? "border-t-2 border-accent" : "border-t border-ink"}`}
+        >
+          <dt className="eyebrow">
+            <span className="text-accent">{d.label}</span>
+          </dt>
+          <dd className="mt-2">
+            <Rich text={d.text} />
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -116,7 +156,8 @@ function StepRow({ step, n, reverse, lang }: { step: Step; n: number; reverse: b
   return (
     <article className="reveal border-t border-mist pb-20 pt-8">
       <div className={`flex flex-wrap items-start gap-12 ${reverse ? "flex-row-reverse" : ""}`}>
-        <div className="min-w-0 flex-[1_1_520px]">
+        {/* Sin imagen, el texto conserva un ancho de lectura cómodo */}
+        <div className={`min-w-0 flex-[1_1_520px] ${step.media ? "" : "max-w-[68ch]"}`}>
           <StepHead n={n} title={step.title} />
           <StepText step={step} />
         </div>
@@ -139,6 +180,26 @@ function StepScreens({ step, n, lang }: { step: Step; n: number; lang: Lang }) {
   );
 }
 
+/** Paso protagonista en tarjeta arena: contexto → imagen → cifras → Qué hice / Cómo lo validé → imagen */
+function FeatureStep({ step, n, lang, ui }: { step: Step; n: number; lang: Lang; ui: UI }) {
+  const f = step.feature!;
+  return (
+    <article className="border-t border-mist pb-20 pt-8">
+      <div className="reveal">
+        <StepHead n={n} title={step.title} />
+        {step.intro && <p className="max-w-[68ch]">{step.intro}</p>}
+      </div>
+      {/* Hijos con --c-surface = crema: el recuadro pendiente se distingue sobre la tarjeta arena */}
+      <div className="reveal mt-8 grid gap-10 rounded-[var(--radius-card)] bg-surface p-4 md:p-10 *:[--c-surface:var(--c-bg)]">
+        <MediaSlot media={f.media[0]} lang={lang} reveal={false} fit="contain" />
+        {f.stats && <StatRow variant="alcance" label={f.label} items={f.stats} ui={ui} />}
+        {step.blocks && <Columns items={step.blocks} strong />}
+        <MediaSlot media={f.media[1]} lang={lang} reveal={false} fit="contain" />
+      </div>
+    </article>
+  );
+}
+
 /* ── Bloques ─────────────────────────────────────────────────────── */
 
 function Block({ b, ctx }: { b: Numbered; ctx: Ctx }) {
@@ -157,7 +218,14 @@ function Block({ b, ctx }: { b: Numbered; ctx: Ctx }) {
             {b.callout && (
               <div className="reveal rounded-[var(--radius-card)] bg-surface px-6 py-6 md:px-8 md:py-7">
                 <Label className="mb-2">{b.callout.label}</Label>
-                <p>{b.callout.text}</p>
+                <p>
+                  <Rich text={b.callout.text} />
+                </p>
+              </div>
+            )}
+            {b.points && (
+              <div className="reveal mt-8">
+                <Columns items={b.points} />
               </div>
             )}
           </Split>
@@ -190,14 +258,31 @@ function Block({ b, ctx }: { b: Numbered; ctx: Ctx }) {
         <section id={b.id} aria-labelledby={`h-${b.id}`} className={`${shell} ${gap}`}>
           <Marker ctx={ctx} label={b.title} />
           <Split id={b.id} title={b.title}>
-            <ul className="grid gap-4">
-              {b.items.map((r) => (
-                <li key={r.label} className="reveal flex flex-col items-start gap-3 border-t border-mist pt-4">
-                  <span>{r.text}</span>
-                  <span className="pill">{r.label}</span>
-                </li>
-              ))}
-            </ul>
+            {/* Texto primero y pills después (mismo orden que el enunciado + pill de Remesas) */}
+            {b.paragraphs?.map((p) => (
+              <p key={p} className="reveal mb-5">
+                <Rich text={p} />
+              </p>
+            ))}
+            {b.tags && (
+              <ul className="reveal mt-6 flex flex-wrap gap-2">
+                {b.tags.map((tag) => (
+                  <li key={tag} className="pill">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {b.items && (
+              <ul className="grid gap-4">
+                {b.items.map((r) => (
+                  <li key={r.label} className="reveal flex flex-col items-start gap-3 border-t border-mist pt-4">
+                    <span>{r.text}</span>
+                    <span className="pill">{r.label}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
             {b.note && <p className="reveal mt-8">{b.note}</p>}
           </Split>
         </section>
@@ -209,12 +294,15 @@ function Block({ b, ctx }: { b: Numbered; ctx: Ctx }) {
         <section id={b.id} aria-labelledby={`h-${b.id}`} className={`${shell} ${gap}`}>
           <Marker ctx={ctx} label={b.title} />
           <H2 id={b.id} title={b.title} className="mt-10" />
+          {b.intro && <p className="reveal mt-8 max-w-[68ch]">{b.intro}</p>}
           <div className="mt-12">
             {b.steps.map((s, i) =>
               s.screens ? (
                 <StepScreens key={s.title} step={s} n={i + 1} lang={lang} />
+              ) : s.feature ? (
+                <FeatureStep key={s.title} step={s} n={i + 1} lang={lang} ui={ctx.ui} />
               ) : (
-                <StepRow key={s.title} step={s} n={i + 1} reverse={withMedia++ % 2 === 1} lang={lang} />
+                <StepRow key={s.title} step={s} n={i + 1} reverse={!!s.media && withMedia++ % 2 === 1} lang={lang} />
               ),
             )}
           </div>
@@ -228,6 +316,7 @@ function Block({ b, ctx }: { b: Numbered; ctx: Ctx }) {
           <div className={shell}>
             <Marker ctx={ctx} label={b.title} />
             <H2 id={b.id} title={b.title} className="mb-12 mt-10" />
+            {b.stats && <StatRow variant="resultado" items={b.stats} ui={ctx.ui} className="mb-12" />}
             <ul className="flex flex-wrap gap-x-10">
               {b.items.map((r) => (
                 <li key={r.title} className="reveal min-w-0 flex-[1_1_480px] border-t border-mist py-6">
@@ -236,6 +325,7 @@ function Block({ b, ctx }: { b: Numbered; ctx: Ctx }) {
                 </li>
               ))}
             </ul>
+            {b.note && <p className="reveal mt-6 max-w-[68ch] text-base italic text-ink-2">{b.note}</p>}
           </div>
         </section>
       );
@@ -286,6 +376,9 @@ export default function EditorialCase({ data, lang }: { data: Case; lang: Lang }
   const ui = t(lang);
   const home = path(lang, "/");
   const { prev, next } = neighbors(lang, data.slug);
+  // Proyecto personal: fuera de la numeración de casos de cliente
+  const order = caseOrder.indexOf(data.slug as ClientSlug);
+  const personal = order === -1;
   const numbered = data.blocks.filter((b): b is Numbered => b.kind !== "decision");
   const base = { lang, ui, folio: data.shortName, total: numbered.length };
 
@@ -303,8 +396,8 @@ export default function EditorialCase({ data, lang }: { data: Case; lang: Lang }
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href={`${home}#proyectos`} className="link-inline">
-                  {ui.caseStudy.projects}
+                <Link href={`${home}#${personal ? "ia" : "proyectos"}`} className="link-inline">
+                  {personal ? ui.caseStudy.lab : ui.caseStudy.projects}
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
@@ -316,10 +409,11 @@ export default function EditorialCase({ data, lang }: { data: Case; lang: Lang }
           <p className="marker eyebrow">
             <span>{data.eyebrow}</span>
             <span className="shrink-0">
-              {ui.caseStudy.caseWord} {pad(caseOrder.indexOf(data.slug) + 1)} / {pad(caseOrder.length)}
+              {personal ? ui.caseStudy.personal : `${ui.caseStudy.caseWord} ${pad(order + 1)} / ${pad(caseOrder.length)}`}
             </span>
           </p>
-          <h1 id="titulo-caso" className="poster t-case reveal mb-12 mt-10 max-w-[1100px]">
+          {/* Guiones solo en celular: palabras largas en Anton (p. ej. "COMMUNICATES") caben a 320px */}
+          <h1 id="titulo-caso" className="poster t-case reveal mb-12 mt-10 max-w-[1100px] break-words max-sm:hyphens-auto">
             <Dotted text={data.title} />
           </h1>
           <MediaSlot media={data.cover} lang={lang} />
@@ -327,7 +421,16 @@ export default function EditorialCase({ data, lang }: { data: Case; lang: Lang }
             {data.facts.map((f) => (
               <div key={f.label} className="min-w-0 flex-[1_1_220px] border-t border-mist py-5 pr-6">
                 <dt className="eyebrow">{f.label}</dt>
-                <dd className="mt-1.5">{f.value}</dd>
+                <dd className="mt-1.5">
+                  {f.href ? (
+                    <a href={f.href} rel="noopener noreferrer" className="link-inline break-words">
+                      {f.value}
+                      <span className="sr-only"> {ui.footer.external}</span>
+                    </a>
+                  ) : (
+                    f.value
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
@@ -339,9 +442,9 @@ export default function EditorialCase({ data, lang }: { data: Case; lang: Lang }
         <div className="flex flex-wrap items-end gap-12">
           <figure className="reveal min-w-0 flex-[1_1_520px]">
             <blockquote className="display text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)] leading-[1.1]">
-              <p>“{data.brief.quote.text}”</p>
+              <p>{data.brief.quote.cite ? `“${data.brief.quote.text}”` : data.brief.quote.text}</p>
             </blockquote>
-            <figcaption className="eyebrow mt-4">{data.brief.quote.cite}</figcaption>
+            {data.brief.quote.cite && <figcaption className="eyebrow mt-4">{data.brief.quote.cite}</figcaption>}
           </figure>
           <StatRow {...data.brief.stats} ui={ui} className="flex-[1_1_420px]" />
         </div>

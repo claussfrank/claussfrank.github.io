@@ -39,7 +39,7 @@ export const home: HomeContent = {
     label: "Exploring applied AI · Personal project",
     title: "AI drafts it, the rules decide it",
     text: "Smart Quoting Tool for Balloon Decoration. I separated the rules engine, which calculates the tier and price, from the AI agent, which only drafts the sales proposal.",
-    // No link until the project page exists (link: { label: "View project", href: "/en/cotizador-ia" })
+    link: { label: "View project", href: "/en/cotizador-ia" },
     media: {
       label: "Quoting tool screen",
       src: "/img/pantallas/cotizador-ia/cotizador.webp",

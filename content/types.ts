@@ -3,10 +3,13 @@
 
 export type Lang = "es" | "en";
 
-export type CaseSlug = "remesas" | "autocobro" | "buen-fin" | "tienda-novartis";
+/** Casos de cliente: los que se numeran ("Caso 0N / 04") y aparecen en Proyectos del Home */
+export type ClientSlug = "remesas" | "autocobro" | "buen-fin" | "tienda-novartis";
+/** Todas las páginas de proyecto: los 4 casos + el proyecto personal (sección "Explorando IA aplicada") */
+export type CaseSlug = ClientSlug | "cotizador-ia";
 
 // Orden de las tarjetas del Home y de la navegación "Otros proyectos" (circular)
-export const caseOrder: CaseSlug[] = ["remesas", "autocobro", "tienda-novartis", "buen-fin"];
+export const caseOrder: ClientSlug[] = ["remesas", "autocobro", "tienda-novartis", "buen-fin"];
 
 export type Media = {
   label: string; // etiqueta visible "Imagen pendiente: …"
@@ -22,23 +25,6 @@ export type Media = {
 
 export type Stat = { value: string; label: string };
 
-export type Block =
-  | { type: "p"; text: string }
-  | { type: "h3"; text: string }
-  | { type: "media"; items: Media[] }
-  | { type: "stats"; caption?: string; items: Stat[] }
-  | { type: "timeline"; items: { year: string; title: string; text: string }[] }
-  | { type: "note"; text: string }
-  // Cita destacada (p. ej. el brief original)
-  | { type: "quote"; text: string; cite: string }
-  // Lista con viñetas; admite **negritas** al inicio de cada punto
-  | { type: "list"; items: string[] }
-  // Comparativa por pantalla: problema (AS-IS), solución (TO-BE) y heurísticas aplicadas
-  // Se muestra como carrusel: una diapositiva por pantalla con su imagen y el texto
-  | { type: "screens"; label: string; items: { name: string; asIs: string; toBe: string; heuristics: string[]; media: Media }[] };
-
-export type Section = { id: string; title: string; blocks: Block[] };
-
 /** Lo común a todos los casos (lo usan el Home, las migas y "Otros proyectos") */
 type CaseBase = {
   slug: CaseSlug;
@@ -47,27 +33,19 @@ type CaseBase = {
   description: string; // <meta name="description">
   cardRole: string; // rol mostrado en la fila del Home (de la ficha rápida)
   evidence: string; // pill de evidencia en la fila del Home: una cifra o hecho real del caso
-  facts: { label: string; value: string }[];
+  /** href: el dato es un enlace (p. ej. repositorio público; si es externo se anuncia como tal) */
+  facts: { label: string; value: string; href?: string }[];
   cover: Media;
   // Imagen de la fila en el Home. Solo se llena cuando el archivo ya existe en public/.
   card?: { image: string };
-};
-
-/** Formato anterior (lista libre de bloques). Se retira caso por caso al migrar a "editorial". */
-export type LegacyCase = CaseBase & {
-  format?: "legacy";
-  tags: { label: string; sage?: boolean }[]; // etiquetas provisionales
-  sections: Section[];
 };
 
 /* ── Formato editorial (claude/HANDOFF_plantilla_casos.md) ───────────────
    Texto copiado completo de claude/<Caso>.md: se reparte en bloques, no se recorta.
    Texto entre **dobles asteriscos** se renderiza en <strong>. */
 
-/** Pantalla del comparativo antes/después (pestañas).
- *  Dos capturas apiladas en código (antes arriba, después abajo), no una imagen combinada.
- *  toBe se divide en puntos numerados; los marcadores (x, y en % sobre la captura "después")
- *  llevan los mismos números. Los marcadores se agregan cuando existan las capturas. */
+/** Pantalla del comparativo antes/después (pestañas): una imagen 4:5 compuesta en diseño
+ *  y la Solución (toBe) en viñetas. */
 export type Screen = {
   name: string;
   asIs: string;
@@ -86,28 +64,41 @@ export type Step = {
   pills?: string[]; // categorías cortas (rol, tipos de hallazgo)
   media?: Media;
   screens?: { label: string; items: Screen[] };
+  /** Paso protagonista en tarjeta arena (Autocobro): imagen 16:9 → cifras → "Qué hice" / "Cómo lo validé" → imagen 16:9.
+   *  El texto de contexto va en intro y las dos columnas en blocks. */
+  feature?: { label?: string; stats?: Stat[]; media: [Media, Media] };
 };
 
 /** Bloques numerados (01, 02…) en el orden del caso; "decision" no lleva número */
 export type CaseBlock =
-  | { kind: "split"; id: string; title: string; paragraphs: string[]; callout?: { label: string; text: string } }
+  | {
+      kind: "split";
+      id: string;
+      title: string;
+      paragraphs: string[];
+      callout?: { label: string; text: string };
+      /** Dos columnas sin fondo debajo del texto ("Qué cambié en su lugar" / "Si lo volviera a hacer") */
+      points?: { label: string; text: string }[];
+    }
   | { kind: "numbered"; id: string; title: string; items: string[] }
-  | { kind: "roles"; id: string; title: string; items: { label: string; text: string }[]; note?: string }
-  | { kind: "steps"; id: string; title: string; steps: Step[] }
+  /** Mi rol: enunciado + pill por área (Remesas) o fila de pills + párrafos (Autocobro) */
+  | { kind: "roles"; id: string; title: string; items?: { label: string; text: string }[]; tags?: string[]; paragraphs?: string[]; note?: string }
+  | { kind: "steps"; id: string; title: string; intro?: string; steps: Step[] }
   | { kind: "decision"; label: string; items: { term: string; text: string }[] }
-  | { kind: "result"; id: string; title: string; items: { title: string; text: string }[] }
+  /** note: aclaración debajo de los puntos (p. ej. "no se suman entre sí") */
+  | { kind: "result"; id: string; title: string; stats?: Stat[]; items: { title: string; text: string }[]; note?: string }
   | { kind: "learned"; id: string; title: string; lead: string; paragraphs: string[] };
 
 export type EditorialCase = CaseBase & {
-  format: "editorial";
   /** Nombre corto para el folio de las secciones ("Remesas — 01 / 06") */
   shortName: string;
   /** Frase de negocio + fila de cifras (nunca mezclar alcance y resultados) */
-  brief: { quote: { text: string; cite: string }; stats: { variant: "alcance" | "resultado"; items: Stat[] } };
+  /** Sin cite, la frase es de Claudia y va sin comillas */
+  brief: { quote: { text: string; cite?: string }; stats: { variant: "alcance" | "resultado"; items: Stat[] } };
   blocks: CaseBlock[];
 };
 
-export type CaseStudy = LegacyCase | EditorialCase;
+export type CaseStudy = EditorialCase;
 
 export type SkillIcon = "boots" | "map" | "lamp" | "rope" | "compass";
 
