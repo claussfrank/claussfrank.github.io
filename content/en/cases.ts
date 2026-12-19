@@ -30,12 +30,8 @@ export const cases: Record<CaseSlug, CaseStudy> = {
     cover: {
       label: "Cover of the Remittance Withdrawal case",
       src: "/img/pantallas/remesas/cover.webp",
-      alt: "Screens of the redesigned Remittance Withdrawal flow in OXXO's point of sale.",
+      alt: "Video: a monitor shows the redesigned Remittance Withdrawal flow in OXXO's point of sale, starting with the privacy notice and its step indicator.",
       ratio: "16 / 9",
-      video: {
-        src: "/img/pantallas/remesas/cover.mp4",
-        poster: "/img/pantallas/remesas/cover.jpg",
-      },
     },
     card: { image: "/img/fotos/proyectos/remesas.jpg" },
     brief: {
@@ -105,12 +101,11 @@ export const cases: Record<CaseSlug, CaseStudy> = {
               },
             ],
             media: {
-              label: "Mystery Shopper session at an OXXO store",
-              src: "/img/fotos/remesas/mystery-shopper.jpg",
-              alt: "Mystery Shopper session: collecting a real remittance at an OXXO store.",
-              ratio: "4 / 3",
-              size: "840 × 630 px",
-              optional: true,
+              label: "Receipt for the real remittance I collected at OXXO (Mystery Shopper)",
+              src: "/img/pantallas/remesas/mystery-shopper.webp",
+              alt: "Receipt for the real remittance I collected at an OXXO store during the Mystery Shopper session, with the folio number, payment location and total to receive highlighted.",
+              ratio: "4 / 5",
+              size: "576 × 1024 px",
             },
           },
           {
@@ -123,11 +118,11 @@ export const cases: Record<CaseSlug, CaseStudy> = {
             ],
             pills: ["Visual inconsistency", "Confusing text", "Duplicate function", "Scrambled information"],
             media: {
-              label: "Flow map in FigJam made with QA, showing the 4 finding types",
+              label: "Flow map in FigJam made with QA",
               src: "/img/pantallas/remesas/mapa-flujos.webp",
-              alt: "Flow map in FigJam made with QA marking the 4 finding types: visual inconsistency, confusing text, duplicate function and scrambled information.",
-              ratio: "4 / 3",
-              size: "840 × 630 px",
+              alt: "Flow map in FigJam made with QA: the screens for each Remittance Withdrawal scenario laid out in rows, split between XPOS and Delphi.",
+              ratio: "1720 / 899",
+              size: "1720 × 899 px",
             },
           },
           {
@@ -147,7 +142,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
                   image: {
                     label: "Privacy Notice: before and after",
                     src: "/img/pantallas/remesas/pantalla-1-aviso-privacidad.webp",
-                    alt: "Before-and-after comparison of the Privacy Notice screen.",
+                    alt: "Before: the privacy notice appears in a small scrolling modal on top of the sales screen and its ads. After: the notice fills the whole screen, with a “Step 1 of 4” indicator at the top and Cancel and Accept buttons at the bottom.",
                     ratio: "4 / 5",
                     size: "864 × 1080",
                   },
@@ -163,7 +158,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
                   image: {
                     label: "Requirements Validation: before and after",
                     src: "/img/pantallas/remesas/pantalla-2-validacion-requisitos.webp",
-                    alt: "Before-and-after comparison of the Requirements Validation screen.",
+                    alt: "Before: a small window asks whether the customer has the required information, with Yes and No buttons, on top of the sales screen and its ads. After: a full-screen checklist with “Step 2 of 4”, the three requirements checked, a possible-fraud warning, and Cancel and Continue buttons.",
                     ratio: "4 / 5",
                     size: "864 × 1080",
                   },
@@ -179,7 +174,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
                   image: {
                     label: "Shipment Details: before and after",
                     src: "/img/pantallas/remesas/pantalla-3-datos-envio.webp",
-                    alt: "Before-and-after comparison of the Shipment Details screen.",
+                    alt: "Before: a Western Union window with gray fields all of equal weight, a small amount, and the Look up, Cancel, and Continue buttons at the same level. After: a full screen with “Step 3 of 4” in three blocks: transfer lookup, recipient details with the name and payout amount highlighted, and ID verification with a guide image; Cancel and Continue buttons.",
                     ratio: "4 / 5",
                     size: "864 × 1080",
                   },
@@ -198,7 +193,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
                   image: {
                     label: "Recipient Details: before and after",
                     src: "/img/pantallas/remesas/pantalla-4-datos-beneficiario.webp",
-                    alt: "Before-and-after comparison of the Recipient Details screen.",
+                    alt: "Before: a long Western Union form in a window, with yellow sections and many small fields. After: a full screen with “Step 4 of 4” in four ordered blocks (recipient details, address, ID, and additional information), with green checks on validated fields and Cancel and Continue buttons.",
                     ratio: "4 / 5",
                     size: "864 × 1080",
                   },
@@ -214,7 +209,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
                   image: {
                     label: "Successful Transaction: before and after",
                     src: "/img/pantallas/remesas/pantalla-5-transaccion-exitosa.webp",
-                    alt: "Before-and-after comparison of the Successful Transaction screen.",
+                    alt: "Before: a plain-text “Successful transaction” window with identical Yes and No buttons next to the ads. After: a centered message with a success icon, the instruction “Hand the cash and the receipt to the customer,” and a red No button and a green Yes button.",
                     ratio: "4 / 5",
                     size: "864 × 1080",
                   },
@@ -235,9 +230,9 @@ export const cases: Record<CaseSlug, CaseStudy> = {
               },
             ],
             media: {
-              label: "Modal system table: types and current vs. new screen",
+              label: "Confirmation modal: previous vs. new screen",
               src: "/img/pantallas/remesas/sistema-modales.webp",
-              alt: "Modal system table with its 6 types and an example of the current screen next to the new one.",
+              alt: "Confirmation modal before and after: the previous screen asks \"Are the details correct?\" with three buttons (Yes, No, Cancel); the new one, \"Verify the details\", has only two (No and Yes).",
               ratio: "4 / 3",
               size: "840 × 630 px",
             },
@@ -310,7 +305,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
     cover: {
       label: "Self-Checkout case cover",
       src: "/img/pantallas/autocobro/cover.webp",
-      alt: "Screens of the new Look & Feel of OXXO's self-checkout in vertical and horizontal format.",
+      alt: "Video: two OXXO self-checkout screens with the new Look & Feel, one horizontal and one vertical, showing the cart, the total, and the payment buttons.",
       ratio: "16 / 9",
       size: "1920 × 1080 px",
     },
@@ -373,7 +368,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
             blocks: [
               {
                 label: "What I did",
-                text: "Throughout this project, competitive benchmarking was a tool I used repeatedly, not just for one specific decision: I reviewed the self-checkout systems at Walmart, Soriana, and Sam's Club to identify patterns and the position of key elements, like the pay button — in all three, bottom right, the biggest and most visible one in the set — so as not to redesign from scratch something the market had already solved.",
+                text: "Throughout this project, competitive benchmarking was a tool I used repeatedly, not just for one specific decision: I reviewed the self-checkout systems at Aurrera, Soriana and Walmart to identify patterns and the position of key elements, like the pay button — in all three, bottom right, the biggest and most visible one in the set — so as not to redesign from scratch something the market had already solved.",
               },
               {
                 label: "How I validated it",
@@ -381,9 +376,9 @@ export const cases: Record<CaseSlug, CaseStudy> = {
               },
             ],
             media: {
-              label: "Benchmark: Walmart, Soriana, and Sam's Club self-checkouts",
+              label: "Benchmark: Aurrera, Soriana and Walmart self-checkouts",
               src: "/img/pantallas/autocobro/benchmark.webp",
-              alt: "Benchmark of the Walmart, Soriana, and Sam's Club self-checkouts: in all three, the pay button sits at the bottom right and is the largest.",
+              alt: "Benchmark of the Aurrera, Soriana and Walmart self-checkouts: in all three, the pay button sits at the bottom right and is the largest.",
               ratio: "4 / 3",
               size: "840 × 630 px",
             },
@@ -592,7 +587,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
     cover: {
       label: "Buen Fin case cover",
       src: "/img/pantallas/buen-fin/cover.webp",
-      alt: "Best Buy Mexico's Buen Fin 2019 landing page with the best-deals carousel.",
+      alt: "Video: a monitor scrolls through Best Buy Mexico's Buen Fin landing page, from the bank-promotions banner to the deals by category.",
       ratio: "16 / 9",
       size: "1920 × 1080 px",
     },
@@ -751,7 +746,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
     cover: {
       label: "Novartis Store case cover",
       src: "/img/pantallas/tienda-novartis/cover.webp",
-      alt: "The Novartis Store site with medications organized by specialty.",
+      alt: "Video: a monitor scrolls through the Novartis Store site, with its benefits, the section to order medications, and the sign-up button.",
       ratio: "16 / 9",
       size: "1920 × 1080 px",
     },
@@ -947,7 +942,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
     cover: {
       label: "AI Quoting Tool cover",
       src: "/img/pantallas/cotizador-ia/cover.webp",
-      alt: "Smart Quoting Tool for Balloon Decoration: customization form, calculated quote, and AI-drafted sales proposal.",
+      alt: "Video: a monitor shows the Smart Quoting Tool for Balloon Decoration as installation options are selected, next to the quote card and the AI-drafted sales proposal.",
       ratio: "16 / 9",
       size: "1920 × 1080 px",
     },

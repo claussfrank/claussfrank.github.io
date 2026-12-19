@@ -29,12 +29,8 @@ export const cases: Record<CaseSlug, CaseStudy> = {
     cover: {
       label: "Portada del caso Retiro de Remesas",
       src: "/img/pantallas/remesas/cover.webp",
-      alt: "Pantallas del flujo rediseñado de Retiro de Remesas en el punto de venta de OXXO.",
+      alt: "Video: un monitor muestra el flujo rediseñado de Retiro de Remesas en el punto de venta de OXXO, empezando por el aviso de privacidad con el indicador de pasos.",
       ratio: "16 / 9",
-      video: {
-        src: "/img/pantallas/remesas/cover.mp4",
-        poster: "/img/pantallas/remesas/cover.jpg",
-      },
     },
     card: { image: "/img/fotos/proyectos/remesas.jpg" },
     brief: {
@@ -105,12 +101,11 @@ export const cases: Record<CaseSlug, CaseStudy> = {
               },
             ],
             media: {
-              label: "Sesión de Mystery Shopper en tienda",
-              src: "/img/fotos/remesas/mystery-shopper.jpg",
-              alt: "Sesión de Mystery Shopper: cobro de una remesa real en una tienda OXXO.",
-              ratio: "4 / 3",
-              size: "840 × 630 px",
-              optional: true,
+              label: "Comprobante de la remesa real que cobré en OXXO (Mystery Shopper)",
+              src: "/img/pantallas/remesas/mystery-shopper.webp",
+              alt: "Comprobante de la remesa real que cobré en una tienda OXXO durante la sesión de Mystery Shopper, con el folio, el punto de pago y el total a recibir resaltados.",
+              ratio: "4 / 5",
+              size: "576 × 1024 px",
             },
           },
           {
@@ -123,11 +118,11 @@ export const cases: Record<CaseSlug, CaseStudy> = {
             ],
             pills: ["Inconsistencia visual", "Textos confusos", "Función repetida", "Información revuelta"],
             media: {
-              label: "Mapa de flujos en FigJam hecho con QA, con los 4 tipos de hallazgo",
+              label: "Mapa de flujos en FigJam hecho con QA",
               src: "/img/pantallas/remesas/mapa-flujos.webp",
-              alt: "Mapa de flujos en FigJam hecho con QA que marca los 4 tipos de hallazgo: inconsistencia visual, textos confusos, función repetida e información revuelta.",
-              ratio: "4 / 3",
-              size: "840 × 630 px",
+              alt: "Mapa de flujos en FigJam hecho con QA: las pantallas de cada escenario de Retiro de Remesas en fila, separadas entre XPOS y Delphi.",
+              ratio: "1720 / 899",
+              size: "1720 × 899 px",
             },
           },
           {
@@ -147,7 +142,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
                   image: {
                     label: "Aviso de Privacidad: antes y después",
                     src: "/img/pantallas/remesas/pantalla-1-aviso-privacidad.webp",
-                    alt: "Comparativo antes y después de la pantalla Aviso de Privacidad.",
+                    alt: "Antes: el aviso de privacidad aparece en un modal pequeño con scroll, encima de la pantalla de venta y su publicidad. Después: el aviso ocupa toda la pantalla, con el indicador “Paso 1 de 4” arriba y los botones Cancelar y Aceptar abajo.",
                     ratio: "4 / 5",
                     size: "864 × 1080",
                   },
@@ -163,7 +158,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
                   image: {
                     label: "Validación de Requisitos: antes y después",
                     src: "/img/pantallas/remesas/pantalla-2-validacion-requisitos.webp",
-                    alt: "Comparativo antes y después de la pantalla Validación de Requisitos.",
+                    alt: "Antes: una ventana pequeña pregunta si el cliente cuenta con los datos requeridos, con botones Sí y No, encima de la pantalla de venta y su publicidad. Después: checklist a pantalla completa con “Paso 2 de 4”, los tres requisitos marcados, un aviso de posible fraude y los botones Cancelar y Continuar.",
                     ratio: "4 / 5",
                     size: "864 × 1080",
                   },
@@ -179,7 +174,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
                   image: {
                     label: "Datos del Envío: antes y después",
                     src: "/img/pantallas/remesas/pantalla-3-datos-envio.webp",
-                    alt: "Comparativo antes y después de la pantalla Datos del Envío.",
+                    alt: "Antes: ventana de Western Union con campos grises del mismo peso, monto pequeño y botones Consultar, Cancelar y Continuar al mismo nivel. Después: pantalla completa con “Paso 3 de 4” en tres bloques: consulta de la transferencia, datos del beneficiario con nombre y monto a entregar destacados, y verificación de la identificación con una imagen de guía; botones Cancelar y Continuar.",
                     ratio: "4 / 5",
                     size: "864 × 1080",
                   },
@@ -198,7 +193,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
                   image: {
                     label: "Datos del Beneficiario: antes y después",
                     src: "/img/pantallas/remesas/pantalla-4-datos-beneficiario.webp",
-                    alt: "Comparativo antes y después de la pantalla Datos del Beneficiario.",
+                    alt: "Antes: formulario largo de Western Union en una ventana, con secciones amarillas y muchos campos pequeños. Después: pantalla completa con “Paso 4 de 4” en cuatro bloques ordenados (datos del beneficiario, dirección, identificación y datos adicionales), con marcas verdes en los campos validados y botones Cancelar y Continuar.",
                     ratio: "4 / 5",
                     size: "864 × 1080",
                   },
@@ -214,7 +209,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
                   image: {
                     label: "Transacción Exitosa: antes y después",
                     src: "/img/pantallas/remesas/pantalla-5-transaccion-exitosa.webp",
-                    alt: "Comparativo antes y después de la pantalla Transacción Exitosa.",
+                    alt: "Antes: ventana de texto plano “Transacción exitosa” con botones Sí y No iguales, junto a la publicidad. Después: mensaje centrado con ícono de éxito, la instrucción “Entrega el efectivo y el ticket al cliente” y botones No en rojo y Sí en verde.",
                     ratio: "4 / 5",
                     size: "864 × 1080",
                   },
@@ -235,9 +230,9 @@ export const cases: Record<CaseSlug, CaseStudy> = {
               },
             ],
             media: {
-              label: "Tabla del sistema de modales: tipologías y pantalla actual vs. nueva",
+              label: "Modal de confirmación: pantalla anterior vs. nueva",
               src: "/img/pantallas/remesas/sistema-modales.webp",
-              alt: "Tabla del sistema de modales con sus 6 tipologías y un ejemplo de pantalla actual frente a la nueva.",
+              alt: "Modal de confirmación antes y después: en la pantalla anterior, \"¿Están correctos los datos?\" con tres botones (Sí, No, Cancelar); en la nueva, \"Verifica los datos\" con solo dos (No y Sí).",
               ratio: "4 / 3",
               size: "840 × 630 px",
             },
@@ -311,7 +306,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
     cover: {
       label: "Portada del caso Autocobro",
       src: "/img/pantallas/autocobro/cover.webp",
-      alt: "Pantallas del nuevo Look & Feel del autocobro de OXXO en formato vertical y horizontal.",
+      alt: "Video: dos pantallas del autocobro de OXXO con el nuevo Look & Feel, una horizontal y una vertical, con el carrito, el total y los botones de pago.",
       ratio: "16 / 9",
       size: "1920 × 1080 px",
     },
@@ -375,7 +370,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
             blocks: [
               {
                 label: "Qué hice",
-                text: "Durante este proyecto el benchmark competitivo fue una herramienta que usé de forma recurrente, no solo para una decisión puntual: revisé los autocobros de Walmart, Soriana y Sam's Club para identificar patrones y la posición de elementos clave, como el botón de pagar — en los tres, abajo a la derecha, el más grande y visible del set — y así no rediseñar desde cero algo que el mercado ya tenía resuelto.",
+                text: "Durante este proyecto el benchmark competitivo fue una herramienta que usé de forma recurrente, no solo para una decisión puntual: revisé los autocobros de Aurrera, Soriana y Walmart para identificar patrones y la posición de elementos clave, como el botón de pagar — en los tres, abajo a la derecha, el más grande y visible del set — y así no rediseñar desde cero algo que el mercado ya tenía resuelto.",
               },
               {
                 label: "Cómo lo validé",
@@ -383,9 +378,9 @@ export const cases: Record<CaseSlug, CaseStudy> = {
               },
             ],
             media: {
-              label: "Benchmark: autocobros de Walmart, Soriana y Sam's Club",
+              label: "Benchmark: autocobros de Aurrera, Soriana y Walmart",
               src: "/img/pantallas/autocobro/benchmark.webp",
-              alt: "Benchmark de los autocobros de Walmart, Soriana y Sam's Club: en los tres, el botón de pagar está abajo a la derecha y es el más grande.",
+              alt: "Benchmark de los autocobros de Aurrera, Soriana y Walmart: en los tres, el botón de pagar está abajo a la derecha y es el más grande.",
               ratio: "4 / 3",
               size: "840 × 630 px",
             },
@@ -594,7 +589,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
     cover: {
       label: "Portada del caso Buen Fin",
       src: "/img/pantallas/buen-fin/cover.webp",
-      alt: "Landing de Buen Fin 2019 de Best Buy México con el carrusel de mejores ofertas.",
+      alt: "Video: un monitor recorre la landing de Buen Fin de Best Buy México, del banner de promociones bancarias a las ofertas por categoría.",
       ratio: "16 / 9",
       size: "1920 × 1080 px",
     },
@@ -755,7 +750,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
     cover: {
       label: "Portada del caso Tienda Novartis",
       src: "/img/pantallas/tienda-novartis/cover.webp",
-      alt: "Sitio de la Tienda Novartis con los medicamentos organizados por especialidad.",
+      alt: "Video: un monitor recorre el sitio de la Tienda Novartis, con sus beneficios, la sección para pedir medicamentos y el botón de registro.",
       ratio: "16 / 9",
       size: "1920 × 1080 px",
     },
@@ -954,7 +949,7 @@ export const cases: Record<CaseSlug, CaseStudy> = {
     cover: {
       label: "Portada del Cotizador con IA",
       src: "/img/pantallas/cotizador-ia/cover.webp",
-      alt: "Cotizador Inteligente para Decoración con Globos: formulario de personalización, cotización calculada y propuesta comercial redactada por IA.",
+      alt: "Video: un monitor muestra el Cotizador Inteligente para Decoración con Globos mientras se eligen las opciones del montaje, junto a la tarjeta de cotización y la propuesta comercial redactada por IA.",
       ratio: "16 / 9",
       size: "1920 × 1080 px",
     },

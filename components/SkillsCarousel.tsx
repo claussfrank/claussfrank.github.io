@@ -81,7 +81,8 @@ export function SkillsCarousel({
     "inline-flex size-11 items-center justify-center rounded-full border border-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-30 motion-reduce:transition-none";
 
   return (
-    <section aria-roledescription={carouselWord} aria-label={label} className="reveal">
+    // role="group" (patrón de carrusel APG): no crea otra zona con el mismo nombre que la sección
+    <div role="group" aria-roledescription={carouselWord} aria-label={label} className="reveal">
       {/* Contador + flechas, juntos a la derecha */}
       <div className="mb-5 flex items-center justify-end gap-3">
         <p className="eyebrow" aria-live="polite" aria-atomic="true">
@@ -125,7 +126,6 @@ export function SkillsCarousel({
           </div>
         ))}
       </div>
-
-    </section>
+    </div>
   );
 }

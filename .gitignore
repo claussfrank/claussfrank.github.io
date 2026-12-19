@@ -55,3 +55,10 @@ next-env.d.ts
 
 # Carpeta de trabajo con Claude (plan, contenido por página, fichas técnicas): solo local
 /claude/
+
+# Configuración local de Claude Code
+/.claude/
+
+# Originales de las pantallas (PNG que se convierten a WebP): solo locales.
+# Pueden traer datos sin tapar; el sitio usa las versiones de public/img/pantallas/.
+/img-src/pantallas/

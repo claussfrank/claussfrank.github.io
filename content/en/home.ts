@@ -41,9 +41,9 @@ export const home: HomeContent = {
     text: "Smart Quoting Tool for Balloon Decoration. I separated the rules engine, which calculates the tier and price, from the AI agent, which only drafts the sales proposal.",
     link: { label: "View project", href: "/en/cotizador-ia" },
     media: {
-      label: "Quoting tool screen",
-      src: "/img/pantallas/cotizador-ia/cotizador.webp",
-      alt: "Screen of the Smart Quoting Tool for Balloon Decoration.",
+      label: "Photo of the quoting tool in use",
+      src: "/img/fotos/proyectos/cotizador-ia.jpg",
+      alt: "A smiling woman in her living room uses the quoting tool on her phone; on the table, a basket of colorful balloons.",
       ratio: "4 / 3",
       size: "840 × 630 px",
     },

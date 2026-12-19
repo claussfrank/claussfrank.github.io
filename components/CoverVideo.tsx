@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "./Icons";
 
+/** Velocidad de reproducción de las portadas (1 = original). 0.6 alarga un video de 8 s a ~13 s. */
+const RATE = 0.6;
+
 /**
  * Video en bucle, sin sonido, con botón para pausar (WCAG 2.2.2: todo lo que se
  * mueve más de 5 s debe poder detenerse). Con "reducir movimiento" no arranca solo:
@@ -28,6 +31,9 @@ export function CoverVideo({
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
+    // Más lento que el original: el video sigue corriendo mientras se baja por la portada con zoom
+    video.defaultPlaybackRate = RATE;
+    video.playbackRate = RATE;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Si el navegador bloquea la reproducción automática, se queda el poster
     video.play().catch(() => setPlaying(false));

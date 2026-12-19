@@ -1,12 +1,15 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { mailto, neighbors, path } from "@/content/site";
-import { caseOrder, type CaseBlock, type ClientSlug, type EditorialCase as Case, type Lang, type Stat, type Step } from "@/content/types";
+import { caseOrder, type CaseBlock, type ClientSlug, type EditorialCase as Case, type Lang, type Media, type Stat, type Step } from "@/content/types";
 import { t, type UI } from "@/content/ui";
 import { ArrowLeft, ArrowRight, Mail } from "../Icons";
 import { Dotted, MediaSlot, Question, Rich, SectionMarker } from "../ui";
 import { BeforeAfterTabs } from "./BeforeAfterTabs";
+import { ImageZoom } from "./ImageZoom";
+import { hasImage } from "../NaturalImage";
 import { CountUp } from "./CountUp";
+import { ScrollZoom } from "./ScrollZoom";
 
 /*
  * Plantilla editorial de caso de estudio (claude/HANDOFF_plantilla_casos.md).
@@ -151,6 +154,17 @@ function StepText({ step }: { step: Step }) {
   );
 }
 
+/** Imagen de un paso; con la imagen lista agrega "Ampliar" (diálogo a pantalla completa) */
+function StepMedia({ media, lang }: { media: Media; lang: Lang }) {
+  const ui = t(lang);
+  return (
+    <div className="relative min-w-0 flex-[1_1_440px]">
+      <MediaSlot media={media} lang={lang} reveal={false} />
+      {hasImage(media.src) && <ImageZoom images={[{ media, caption: media.label }]} label={`${ui.zoom.open}: ${media.label}`} strings={ui.zoom} />}
+    </div>
+  );
+}
+
 /** Paso con imagen: texto siempre primero en el HTML; en pares la imagen va a la izquierda (row-reverse) */
 function StepRow({ step, n, reverse, lang }: { step: Step; n: number; reverse: boolean; lang: Lang }) {
   return (
@@ -161,7 +175,7 @@ function StepRow({ step, n, reverse, lang }: { step: Step; n: number; reverse: b
           <StepHead n={n} title={step.title} />
           <StepText step={step} />
         </div>
-        {step.media && <MediaSlot media={step.media} lang={lang} reveal={false} className="min-w-0 flex-[1_1_440px]" />}
+        {step.media && <StepMedia media={step.media} lang={lang} />}
       </div>
     </article>
   );
@@ -191,10 +205,10 @@ function FeatureStep({ step, n, lang, ui }: { step: Step; n: number; lang: Lang;
       </div>
       {/* Hijos con --c-surface = crema: el recuadro pendiente se distingue sobre la tarjeta arena */}
       <div className="reveal mt-8 grid gap-10 rounded-[var(--radius-card)] bg-surface p-4 md:p-10 *:[--c-surface:var(--c-bg)]">
-        <MediaSlot media={f.media[0]} lang={lang} reveal={false} fit="contain" />
+        <MediaSlot media={f.media[0]} lang={lang} reveal={false} />
         {f.stats && <StatRow variant="alcance" label={f.label} items={f.stats} ui={ui} />}
         {step.blocks && <Columns items={step.blocks} strong />}
-        <MediaSlot media={f.media[1]} lang={lang} reveal={false} fit="contain" />
+        <MediaSlot media={f.media[1]} lang={lang} reveal={false} />
       </div>
     </article>
   );
@@ -416,8 +430,13 @@ export default function EditorialCase({ data, lang }: { data: Case; lang: Lang }
           <h1 id="titulo-caso" className="poster t-case reveal mb-12 mt-10 max-w-[1100px] break-words max-sm:hyphens-auto">
             <Dotted text={data.title} />
           </h1>
+        </div>
+        {/* Portada a lo ancho: en escritorio se queda fija y el video hace zoom con el scroll */}
+        <ScrollZoom>
           <MediaSlot media={data.cover} lang={lang} />
-          <dl className="reveal flex flex-wrap border-b border-mist">
+        </ScrollZoom>
+        <div className={shell}>
+          <dl className="reveal mt-8 flex flex-wrap border-b border-mist">
             {data.facts.map((f) => (
               <div key={f.label} className="min-w-0 flex-[1_1_220px] border-t border-mist py-5 pr-6">
                 <dt className="eyebrow">{f.label}</dt>

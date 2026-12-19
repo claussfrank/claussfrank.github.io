@@ -336,6 +336,31 @@ body {
 .zoom-dialog::backdrop { background: rgb(34 36 35 / 0.92); }
 @keyframes zoom-fade { from { opacity: 0; } }
 
+/* Portada con zoom al hacer scroll (components/case/ScrollZoom.tsx).
+   Referencia: ricardoada.me/nubank — marco fijo con esquinas de 20px y el video se acerca al bajar. */
+.scroll-zoom { padding-inline: 1rem; }
+@media (min-width: 640px) { .scroll-zoom { padding-inline: 1.5rem; } }
+@media (min-width: 768px) {
+  .scroll-zoom { padding-inline: 0; }
+  /* Marco 16:9 casi a lo ancho (20px por lado) y nunca más alto que la pantalla: el video no se recorta */
+  .scroll-zoom-frame { width: min(100% - 2.5rem, (100svh - 2.5rem) * 16 / 9); margin-inline: auto; }
+  .scroll-zoom-frame .media-frame { border-radius: 20px; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  /* 100svh fijo + ~1.5 pantallas de recorrido para el zoom */
+  .scroll-zoom { height: 250svh; }
+  .scroll-zoom-sticky { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Solo se escala el video (o la imagen); el botón de pausa no */
+  .scroll-zoom video,
+  .scroll-zoom .media-frame img {
+    /* Hasta 1.1×: más zoom corta los textos pegados a la orilla de los videos */
+    transform: scale(calc(1 + var(--zoom, 0) * 0.1));
+    will-change: transform;
+  }
+}
+
 /* Header que aparece al subir */
 .site-header {
   transition: transform 0.45s var(--ease-organic), background-color 0.3s, border-color 0.3s;

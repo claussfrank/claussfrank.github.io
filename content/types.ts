@@ -13,12 +13,11 @@ export const caseOrder: ClientSlug[] = ["remesas", "autocobro", "tienda-novartis
 
 export type Media = {
   label: string; // etiqueta visible "Imagen pendiente: …"
-  src: string; // ruta esperada cuando exista la imagen
+  src: string; // ruta esperada: en cuanto el archivo existe en public/, se muestra solo
   alt: string; // texto alternativo ya redactado
   ratio?: string; // aspect-ratio CSS, p. ej. "16 / 9"
   optional?: boolean;
   size?: string; // medida de exportación que se muestra en el recuadro pendiente, p. ej. "1720 × 968 px"
-  ready?: boolean; // true cuando la imagen ya está en public/ → se muestra en lugar del recuadro
   // Video en bucle que sustituye al recuadro pendiente (MP4 sin audio + primer cuadro como poster)
   video?: { src: string; poster: string };
 };

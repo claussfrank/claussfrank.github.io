@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { contact, getCases, getHome, mailto } from "@/content/site";
 import { caseOrder, type Lang } from "@/content/types";
 import { t } from "@/content/ui";
@@ -7,6 +6,7 @@ import { ArrowRight, Mail, Phone } from "./Icons";
 import LangRedirect from "./LangRedirect";
 import { SkillsCarousel } from "./SkillsCarousel";
 import { Moon } from "./Strokes";
+import { NaturalImage } from "./NaturalImage";
 import { Dotted, MediaSlot, ProjectRow, Question, SectionHeading, SectionMarker, SkillItem } from "./ui";
 
 const shell = "mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10";
@@ -82,10 +82,10 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <div className={shell}>
           <SectionMarker index="01" label={labels.acercaDeMi} total={TOTAL} />
           <SectionHeading id="titulo-acerca" title={about.title} srOnly />
-          {/* Ficha ejecutiva: retrato 4:5 a la izquierda + texto en columna limpia */}
+          {/* Ficha ejecutiva: retrato a la izquierda (su propio alto, sin recortar) + texto en columna limpia */}
           <div className="mt-12 flex flex-wrap items-start gap-12 md:mt-16">
-            <figure className="reveal relative aspect-[4/5] w-full min-w-0 max-w-[380px] flex-[0_1_380px] overflow-hidden rounded-[var(--radius-card)] bg-surface">
-              <Image src="/img/fotos/about/retrato.jpg" alt={about.portraitAlt} fill sizes="(min-width: 768px) 380px, 100vw" className="object-cover" />
+            <figure className="reveal w-full min-w-0 max-w-[380px] flex-[0_1_380px] overflow-hidden rounded-[var(--radius-card)] bg-surface">
+              <NaturalImage src="/img/fotos/about/retrato.jpg" alt={about.portraitAlt} sizes="(min-width: 768px) 380px, 100vw" />
             </figure>
             <div className="min-w-0 max-w-[68ch] flex-[1_1_520px]">
               {/* Entrada destacada; "Clau" en ciruela como firma */}
@@ -158,7 +158,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
           <MediaSlot
             media={lab.media}
             lang={lang}
-            fit="contain"
             reveal={false}
             caption={false}
             className="pointer-events-none w-full min-w-0 max-w-[380px] flex-[0_1_380px] [--c-surface:var(--c-bg)] [&_.media-frame]:rounded-2xl"

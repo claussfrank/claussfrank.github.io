@@ -41,9 +41,9 @@ export const home: HomeContent = {
     text: "Cotizador Inteligente para Decoración con Globos. Separé el motor de reglas, que calcula nivel y precio, del agente de IA, que solo redacta la propuesta comercial.",
     link: { label: "Ver proyecto", href: "/cotizador-ia" },
     media: {
-      label: "Pantalla del cotizador",
-      src: "/img/pantallas/cotizador-ia/cotizador.webp",
-      alt: "Pantalla del Cotizador Inteligente para Decoración con Globos.",
+      label: "Foto del cotizador en uso",
+      src: "/img/fotos/proyectos/cotizador-ia.jpg",
+      alt: "Mujer sonriente en su sala usa el cotizador en su celular; en la mesa, una canasta con globos de colores.",
       ratio: "4 / 3",
       size: "840 × 630 px",
     },

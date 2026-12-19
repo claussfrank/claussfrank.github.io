@@ -3,7 +3,7 @@
 //
 // Falla (y detiene el build) si en algún caso o en el Home cambia, entre ES y EN:
 // los bloques y su orden, el número de elementos de cada bloque,
-// las imágenes (ruta, proporción, medida, ready, video) o las cifras de los bloques de datos.
+// las imágenes (ruta, proporción, medida, video) o las cifras de los bloques de datos.
 // Solo avisa (sin fallar) si una página en inglés todavía reutiliza el texto en español.
 
 import { cases as en } from "../content/en/cases.ts";
@@ -16,7 +16,7 @@ const errors: string[] = [];
 const warnings: string[] = [];
 
 const mediaKey = (m: Media) =>
-  [m.src, m.ratio ?? "", m.size ?? "", m.ready ? "ready" : "", m.optional ? "opcional" : "", m.video?.src ?? ""].join(" | ");
+  [m.src, m.ratio ?? "", m.size ?? "", m.optional ? "opcional" : "", m.video?.src ?? ""].join(" | ");
 
 function compare(where: string, a: string[], b: string[]) {
   const n = Math.max(a.length, b.length);

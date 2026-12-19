@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import type { Lang, Media, Screen } from "@/content/types";
 import { t } from "@/content/ui";
 import { ArrowLeft, ArrowRight } from "../Icons";
 import { ImageZoom } from "./ImageZoom";
+import { hasImage, NaturalImage } from "../NaturalImage";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -14,12 +14,15 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * Mientras no exista, muestra el recuadro "Imagen pendiente" con la ruta y medidas esperadas.
  */
 function ScreenImage({ media, pending }: { media: Media; pending: string }) {
-  return media.ready ? (
-    <Image src={media.src} alt={media.alt} fill sizes="(min-width: 768px) 432px, 100vw" className="object-cover" />
+  return hasImage(media.src) ? (
+    // Lista: 100 % de ancho y su propio alto (sin recortar)
+    <NaturalImage src={media.src} alt={media.alt} sizes="(min-width: 768px) 432px, 100vw" />
   ) : (
     <div role="img" aria-label={`${pending}: ${media.alt}`} data-src={media.src} className="media-slot flex size-full items-end p-4">
       <span className="eyebrow rounded-full bg-bg/90 px-3 py-1.5" aria-hidden="true">
         {pending} · {media.size}
+        {/* Solo en desarrollo: el nombre exacto que debe tener el archivo */}
+        {process.env.NODE_ENV === "development" && <span className="block normal-case">{media.src.split("/").slice(-2).join("/")}</span>}
       </span>
     </div>
   );
@@ -39,15 +42,25 @@ export function BeforeAfterTabs({ label, items, lang }: { label: string; items: 
   const [announce, setAnnounce] = useState("");
   const n = items.length;
   const cur = items[active];
+  // Pantallas que ya tienen imagen: el zoom pasa solo entre ellas
+  const withImage = items.flatMap((s, i) => (hasImage(s.image.src) ? [i] : []));
 
   const select = (i: number, { focus = false, speak = false } = {}) => {
     const k = (i + n) % n;
     setActive(k);
     const tab = tabs.current[k];
     if (focus) tab?.focus();
-    // En celular las pestañas se desplazan en horizontal: mantener visible la activa
-    tab?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    // En celular las pestañas se desplazan en horizontal: mantener visible la activa.
+    // Solo en horizontal, para no mover la página que queda detrás del zoom.
+    const list = tab?.parentElement;
+    if (tab && list) list.scrollLeft = tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
     setAnnounce(speak ? `${ui.screens.slideWord} ${k + 1} ${ui.screens.of} ${n}: ${items[k].name}` : "");
+  };
+
+  /** Siguiente (dir 1) o anterior (dir -1) pantalla con imagen, en círculo */
+  const step = (dir: 1 | -1) => {
+    const at = withImage.indexOf(active);
+    select(withImage[(at + dir + withImage.length) % withImage.length]);
   };
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -98,14 +111,27 @@ export function BeforeAfterTabs({ label, items, lang }: { label: string; items: 
         className="mt-6 rounded-[var(--radius-card)] bg-surface p-4 md:p-7"
       >
         <div className="flex flex-wrap gap-7">
-          {/* Caja 4:5 (máx. 432 × 540): una sola imagen con el antes y el después */}
-          <div className="relative aspect-[4/5] w-full min-w-0 max-w-[432px] flex-[0_1_432px] overflow-hidden rounded-2xl bg-bg">
+          {/* Imagen de 432px de ancho máx. con su propio alto; mientras está pendiente, recuadro 4:5 */}
+          <div
+            className={`relative w-full min-w-0 max-w-[432px] flex-[0_1_432px] self-start overflow-hidden rounded-2xl bg-bg ${hasImage(cur.image.src) ? "" : "aspect-[4/5]"}`}
+          >
             <ScreenImage media={cur.image} pending={ui.media.pending} />
-            {cur.image.ready && (
+            {hasImage(cur.image.src) && (
               <ImageZoom
-                images={[{ media: cur.image, caption: cur.name }]}
+                images={[{ media: cur.image, caption: `${ui.screens.slideWord} ${pad(active + 1)} / ${pad(n)} · ${cur.name}` }]}
                 label={`${ui.zoom.open} ${cur.name}, ${ui.zoom.beforeAfter}`}
                 strings={ui.zoom}
+                nav={
+                  withImage.length > 1
+                    ? {
+                        prev: () => step(-1),
+                        next: () => step(1),
+                        prevLabel: ui.screens.prevLabel,
+                        nextLabel: ui.screens.nextLabel,
+                        announce: `${ui.screens.slideWord} ${active + 1} ${ui.screens.of} ${n}: ${cur.name}`,
+                      }
+                    : undefined
+                }
               />
             )}
           </div>

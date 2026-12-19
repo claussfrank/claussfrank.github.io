@@ -5,6 +5,7 @@ import type { CaseStudy, Lang, Media, SkillIcon } from "@/content/types";
 import { t } from "@/content/ui";
 import { ArrowRight } from "./Icons";
 import { CoverVideo } from "./CoverVideo";
+import { hasImage, NaturalImage } from "./NaturalImage";
 import { ToolIcon } from "./Strokes";
 
 /** Renderiza **negritas** dentro de un texto plano */
@@ -42,6 +43,9 @@ export function Question({ text }: { text: string }) {
   );
 }
 
+const DEV = process.env.NODE_ENV === "development";
+const fileName = (src: string) => src.split("/").slice(-2).join("/");
+
 /** Espacio reservado de imagen: reserva aspect-ratio y documenta ruta + alt */
 export function MediaSlot({
   media,
@@ -49,40 +53,26 @@ export function MediaSlot({
   className = "",
   reveal = true,
   caption = true,
-  fit = "cover",
 }: {
   media: Media;
   lang: Lang;
   className?: string;
-  /** "contain": la imagen completa sin recortar, sobre fondo crema (antes/después, tablas) */
-  fit?: "cover" | "contain";
   /** false dentro de un carrusel: las diapositivas fuera de pantalla no deben quedar ocultas */
   reveal?: boolean;
   caption?: boolean;
 }) {
   const ui = t(lang);
   const fig = `${reveal ? "reveal " : ""}flex flex-col ${className}`;
-  // Ya hay imagen en public/ (ready: true): se muestra en lugar del recuadro pendiente
-  if (media.ready) {
-    return (
-      <figure className={fig}>
-        <div
-          className={`media-frame relative overflow-hidden rounded-[var(--radius-card)] ${fit === "contain" ? "bg-bg" : "bg-surface"}`}
-          style={{ aspectRatio: media.ratio ?? "16 / 9" }}
-        >
-          <Image
-            src={media.src}
-            alt={media.alt}
-            fill
-            sizes="(min-width: 1024px) 860px, 100vw"
-            className={fit === "contain" ? "object-contain" : "object-cover"}
-          />
-        </div>
-      </figure>
-    );
-  }
-  // Ya hay video: se muestra en lugar del recuadro pendiente
-  if (media.video) {
+  // Ya hay video: se muestra en lugar del recuadro pendiente. Además del declarado en el
+  // contenido, cuenta el que esté junto a la imagen con el mismo nombre (cover.webp → cover.mp4),
+  // con su poster (lo genera scripts/imagenes.mjs).
+  const base = media.src.replace(/\.[^.]+$/, "");
+  const video =
+    media.video ??
+    (hasImage(base + ".mp4")
+      ? { src: base + ".mp4", poster: hasImage(base + ".webp") ? base + ".webp" : base + ".jpg" }
+      : undefined);
+  if (video) {
     return (
       <figure className={fig}>
         <div
@@ -90,12 +80,23 @@ export function MediaSlot({
           style={{ aspectRatio: media.ratio ?? "16 / 9" }}
         >
           <CoverVideo
-            src={media.video.src}
-            poster={media.video.poster}
+            src={video.src}
+            poster={video.poster}
             label={media.alt}
             pauseLabel={ui.media.pause}
             playLabel={ui.media.play}
           />
+        </div>
+      </figure>
+    );
+  }
+  // El archivo ya existe en public/: 100 % de ancho y su propio alto, sin recortar.
+  // media.ratio solo aplica al recuadro pendiente.
+  if (hasImage(media.src)) {
+    return (
+      <figure className={fig}>
+        <div className="media-frame overflow-hidden rounded-[var(--radius-card)]">
+          <NaturalImage src={media.src} alt={media.alt} />
         </div>
       </figure>
     );
@@ -113,6 +114,8 @@ export function MediaSlot({
           {ui.media.pending}
           {media.optional ? ` ${ui.media.optional}` : ""}
           {media.size ? ` · ${media.size}` : ""}
+          {/* Solo en desarrollo: el nombre exacto que debe tener el archivo */}
+          {DEV && <span className="block normal-case">{fileName(media.src)}</span>}
         </span>
       </div>
       {caption && <figcaption className="mt-3 text-sm text-ink-2">{media.label}</figcaption>}
