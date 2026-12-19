@@ -1,0 +1,395 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   Tokens — "Grilla Humana & Minimalismo Cálido"
+   Fuente: especificaciones_de_dise_o_portafolio_ux_ui.md + CLAUDE.md §3
+   ────────────────────────────────────────────────────────────── */
+:root {
+  --c-bg: #f4efe6;        /* Crema cálido / papel orgánico */
+  --c-surface: #eae2d3;   /* Arena suave — tarjetas bento */
+  --c-text: #222423;      /* Carbón profundo — 13.6:1 */
+  --c-text-2: #5c5e5b;    /* Gris piedra — 5.7:1 */
+  --c-accent: #6a2142;    /* Ciruela — puntuación, iconos, hover, foco */
+  --c-mist: #a8b0ae;      /* Niebla — divisores y trazos */
+  --c-border: #d5cec2;    /* Borde de tarjeta */
+  --c-tag: #b0b5b3;       /* Gris etiqueta: solo fondo de pill, texto carbón 7.5:1 (reemplaza a salvia) */
+  --c-pink: #ff4f9f;      /* Rosa: solo sobre carbón (6.3:1) o ciruela (4.2:1, texto grande / iconos) */
+
+  --radius-card: 1.5rem;
+  --ease-organic: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-ink: var(--c-text);
+  --color-ink-2: var(--c-text-2);
+  --color-accent: var(--c-accent);
+  --color-mist: var(--c-mist);
+  --color-line: var(--c-border);
+  --color-tag: var(--c-tag);
+
+  --font-display: var(--font-jakarta);
+  --font-sans: var(--font-jakarta);
+  --font-condensed: var(--font-anton);
+
+  --ease-organic: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Base ─────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--c-accent);
+  color: var(--c-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ── Tipografía ───────────────────────────────────────────────── */
+.display {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.h1-hero { font-size: clamp(3rem, 2rem + 6vw, 7.5rem); }
+.h1-case { font-size: clamp(2.25rem, 1.5rem + 3.6vw, 4.5rem); }
+.h2      { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); }
+.h3      { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); font-weight: 700; }
+
+/* Condensada en mayúsculas: títulos de sección y cifras grandes (estilo cartel).
+   Las mayúsculas van con text-transform: el lector de pantalla lee la palabra normal. */
+.poster {
+  font-family: var(--font-anton), "Arial Narrow", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  /* 1.08: con menos, los acentos y la ¿ en mayúscula (Ó, Á, Í) chocan con la línea de arriba */
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.t-mega    { font-size: clamp(4rem, 1.5rem + 11vw, 11rem); }
+.t-section { font-size: clamp(3.25rem, 1.6rem + 6vw, 7.5rem); }
+/* Título monumental a lo ancho (Proyectos): cabe en una línea de 320px a 1920px */
+.t-lineup  { font-size: clamp(3.5rem, 15vw, 15.5rem); }
+@media (min-width: 768px) {
+  .t-lineup { font-size: clamp(3.5rem, 0.5rem + 17vw, 15.5rem); }
+}
+.t-stat    { font-size: clamp(2.5rem, 1.8rem + 2.4vw, 3.5rem); line-height: 1; }
+/* Casos de estudio (plantilla editorial) */
+.t-case    { font-size: clamp(3.5rem, 1rem + 7.5vw, 8rem); }
+.t-h2      { font-size: clamp(3rem, 1.6rem + 4.4vw, 5.5rem); }
+.t-step    { font-size: 2.5rem; line-height: 1; }
+
+/* Punto ciruela: el "hilo conductor" de autoría */
+.dot { color: var(--c-accent); }
+
+/* Etiquetas / metadatos: misma Plus Jakarta Sans en mayúsculas espaciadas (máx. 2 tipografías) */
+.eyebrow {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--c-text-2);
+}
+
+.lead {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  line-height: 1.5;
+}
+
+/* Bloque de lectura para casos de estudio */
+.prose-case {
+  max-width: 68ch;
+}
+.prose-case p + p { margin-top: 1.25rem; }
+.prose-case strong { font-weight: 600; }
+
+/* ── Secciones de color ──────────────────────────────────────────
+   Redefinen los tokens dentro de la sección: texto, bordes, botones y el
+   anillo de foco se adaptan solos. Contraste verificado (WCAG AA):
+   carbón  → texto #F4EFE6 13.6:1 · apoyo #BDB7AC 7.8:1 · acento rosa #FF4F9F 5.1:1
+   ciruela → texto #F4EFE6 9.6:1  · apoyo #DCC3CE 6.7:1 · acento crema 9.6:1 */
+.theme-ink {
+  --c-bg: #222423;
+  --c-surface: #2c2f2d;
+  --c-text: #f4efe6;
+  --c-text-2: #bdb7ac;
+  /* Rosa: variante luminosa del ciruela, solo para secciones de fondo oscuro */
+  --c-accent: var(--c-pink);
+  --c-mist: #4a4d4b;
+  --c-border: #3d403e;
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+.theme-plum {
+  --c-bg: #6a2142;
+  --c-surface: #5c1c39;
+  --c-text: #f4efe6;
+  --c-text-2: #dcc3ce;
+  --c-accent: #f4efe6;
+  --c-mist: #8a4664;
+  --c-border: #84405f;
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+/* Arena: sección clara alterna (apoyo #5C5E5B 5.1:1) */
+.theme-sand {
+  --c-surface: #f4efe6;
+  background: #eae2d3;
+}
+
+/* Marcador de sección: fila de etiquetas mono arriba de cada sección */
+.marker {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--c-mist);
+}
+
+/* ── Componentes ──────────────────────────────────────────────── */
+/* Pill = categoría corta que solo informa (rol, tipo de hallazgo, evidencia). Sin borde: no se pulsa. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.5rem 0.875rem;
+  background: var(--c-tag);
+  color: #222423;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: 1.5px solid var(--c-text);
+  transition:
+    scale 0.35s var(--ease-organic),
+    box-shadow 0.35s var(--ease-organic),
+    background-color 0.35s,
+    border-color 0.35s,
+    color 0.35s;
+}
+.btn:hover,
+.btn:focus-visible {
+  scale: 1.02;
+}
+.btn-primary {
+  background: var(--c-text);
+  color: var(--c-bg);
+}
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  box-shadow: 4px 4px 0 0 var(--c-accent);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--c-text);
+}
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+/* El icono del botón conserva su color en hover/foco (sigue al texto) */
+.btn svg { transition: color 0.35s, translate 0.35s var(--ease-organic); }
+
+.link-inline {
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  transition: color 0.3s;
+}
+.link-inline:hover { color: var(--c-accent); }
+
+/* Espacio reservado de imagen */
+.media-slot {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 14px,
+      color-mix(in srgb, var(--c-mist) 22%, transparent) 14px 15px
+    ),
+    var(--c-surface);
+  border: 1px dashed var(--c-mist);
+  border-radius: var(--radius-card);
+}
+
+/* Enlace "Saltar al contenido" */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--c-text);
+  color: var(--c-bg);
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ── Movimiento ───────────────────────────────────────────────── */
+
+/* Reveal: solo oculta si JS cargó (clase .js en <html>) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.9s var(--ease-organic),
+    transform 0.9s var(--ease-organic);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respaldo: si React no hidrata en 2.5 s (red lenta, error de JS), todo se muestra
+   igual. RevealObserver añade .reveal-ready a <html> al montarse y desactiva esto. */
+.js:not(.reveal-ready) .reveal {
+  animation: reveal-failsafe 0.6s var(--ease-organic) 2.5s forwards;
+}
+.js:not(.reveal-ready) .draw path,
+.js:not(.reveal-ready) .draw circle,
+.js:not(.reveal-ready) .draw ellipse {
+  animation: reveal-failsafe 0.6s var(--ease-organic) 2.5s forwards;
+}
+@keyframes reveal-failsafe {
+  to { opacity: 1; transform: none; stroke-dashoffset: 0; }
+}
+
+/* Trazo SVG que se "dibuja" (pathLength=1 en cada path) */
+.draw path,
+.draw circle,
+.draw ellipse {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.js .draw path,
+.js .draw circle,
+.js .draw ellipse {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.8s var(--ease-organic) 0.2s;
+}
+.js .is-in .draw path,
+.js .is-in .draw circle,
+.js .is-in .draw ellipse,
+.js .draw.is-in path,
+.js .draw.is-in circle,
+.js .draw.is-in ellipse {
+  stroke-dashoffset: 0;
+}
+
+/* Imagen ampliada (components/case/ImageZoom.tsx): <dialog> a pantalla completa, fondo carbón 92% */
+.zoom-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1.5rem;
+  border: 0;
+  background: transparent;
+  overflow: auto;
+}
+.zoom-dialog[open] {
+  display: grid;
+  place-items: center;
+  animation: zoom-fade 0.35s var(--ease-organic);
+}
+.zoom-dialog::backdrop { background: rgb(34 36 35 / 0.92); }
+@keyframes zoom-fade { from { opacity: 0; } }
+
+/* Portada con zoom al hacer scroll (components/case/ScrollZoom.tsx).
+   Referencia: ricardoada.me/nubank — marco fijo con esquinas de 20px y el video se acerca al bajar. */
+.scroll-zoom { padding-inline: 1rem; }
+@media (min-width: 640px) { .scroll-zoom { padding-inline: 1.5rem; } }
+@media (min-width: 768px) {
+  .scroll-zoom { padding-inline: 0; }
+  /* Marco 16:9 casi a lo ancho (20px por lado) y nunca más alto que la pantalla: el video no se recorta */
+  .scroll-zoom-frame { width: min(100% - 2.5rem, (100svh - 2.5rem) * 16 / 9); margin-inline: auto; }
+  .scroll-zoom-frame .media-frame { border-radius: 20px; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  /* 100svh fijo + ~1.5 pantallas de recorrido para el zoom */
+  .scroll-zoom { height: 250svh; }
+  .scroll-zoom-sticky { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Solo se escala el video (o la imagen); el botón de pausa no */
+  .scroll-zoom video,
+  .scroll-zoom .media-frame img {
+    /* Hasta 1.1×: más zoom corta los textos pegados a la orilla de los videos */
+    transform: scale(calc(1 + var(--zoom, 0) * 0.1));
+    will-change: transform;
+  }
+}
+
+/* Header que aparece al subir */
+.site-header {
+  transition: transform 0.45s var(--ease-organic), background-color 0.3s, border-color 0.3s;
+}
+.site-header[data-hidden="true"] {
+  transform: translateY(-110%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .draw path,
+  .js .draw circle,
+  .js .draw ellipse { stroke-dashoffset: 0; }
+  .btn:hover,
+  .btn:focus-visible { translate: none; scale: none; }
+  .site-header[data-hidden="true"] { transform: none; }
+}
+
+/* En la sección ciruela el acento es crema: la sombra y el borde del hover usan el rosa
+   para comportarse igual que en el resto del sitio. El icono conserva su color. */
+.theme-plum .btn-primary:hover,
+.theme-plum .btn-primary:focus-visible { box-shadow: 4px 4px 0 0 var(--c-pink); }
+.theme-plum .btn-secondary:hover,
+.theme-plum .btn-secondary:focus-visible { border-color: var(--c-pink); color: var(--c-text); }

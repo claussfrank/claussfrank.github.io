@@ -1,0 +1,31 @@
+{
+  "name": "claussfrank-portafolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "check:i18n": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-i18n.ts",
+    "prebuild": "node scripts/medidas-imagenes.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-i18n.ts",
+    "build": "next build",
+    "postbuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/postbuild.ts",
+    "start": "next start",
+    "lint": "eslint",
+    "fotos": "node scripts/tratar-fotos.mjs && node scripts/medidas-imagenes.mjs",
+    "medidas": "node scripts/medidas-imagenes.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "/img/fotos/about/retrato.jpg": [
+    900,
+    1200
+  ],
+  "/img/fotos/proyectos/autocobro.jpg": [
+    900,
+    800
+  ],
+  "/img/fotos/proyectos/buen-fin.jpg": [
+    1300,
+    800
+  ],
+  "/img/fotos/proyectos/cotizador-ia.jpg": [
+    1300,
+    800
+  ],
+  "/img/fotos/proyectos/remesas.jpg": [
+    1300,
+    800
+  ],
+  "/img/fotos/proyectos/tienda-novartis.jpg": [
+    900,
+    800
+  ],
+  "/img/pantallas/autocobro/alertas.gif": [
+    840,
+    840
+  ],
+  "/img/pantallas/autocobro/benchmark.webp": [
+    840,
+    1050
+  ],
+  "/img/pantallas/autocobro/cover.mp4": [
+    1280,
+    720
+  ],
+  "/img/pantallas/autocobro/cover.webp": [
+    1280,
+    720
+  ],
+  "/img/pantallas/autocobro/excel-maestro.webp": [
+    840,
+    840
+  ],
+  "/img/pantallas/autocobro/presentacion-po.webp": [
+    840,
+    840
+  ],
+  "/img/pantallas/autocobro/ui-kit.webp": [
+    840,
+    1050
+  ],
+  "/img/pantallas/autocobro/variantes-maze.webp": [
+    1720,
+    968
+  ],
+  "/img/pantallas/autocobro/vertical-horizontal.webp": [
+    1720,
+    968
+  ],
+  "/img/pantallas/buen-fin/cover.mp4": [
+    1280,
+    720
+  ],
+  "/img/pantallas/buen-fin/cover.webp": [
+    1280,
+    720
+  ],
+  "/img/pantallas/buen-fin/landing-2019.webp": [
+    840,
+    840
+  ],
+  "/img/pantallas/buen-fin/landing-2020.webp": [
+    840,
+    840
+  ],
+  "/img/pantallas/cotizador-ia/arquitectura.webp": [
+    1720,
+    968
+  ],
+  "/img/pantallas/cotizador-ia/cover.mp4": [
+    1280,
+    720
+  ],
+  "/img/pantallas/cotizador-ia/cover.webp": [
+    1280,
+    720
+  ],
+  "/img/pantallas/cotizador-ia/pantalla.webp": [
+    1720,
+    968
+  ],
+  "/img/pantallas/remesas/cover.mp4": [
+    1280,
+    720
+  ],
+  "/img/pantallas/remesas/cover.webp": [
+    1280,
+    720
+  ],
+  "/img/pantallas/remesas/mapa-flujos.webp": [
+    840,
+    840
+  ],
+  "/img/pantallas/remesas/mystery-shopper.webp": [
+    840,
+    1050
+  ],
+  "/img/pantallas/remesas/pantalla-1-aviso-privacidad.webp": [
+    864,
+    1080
+  ],
+  "/img/pantallas/remesas/pantalla-2-validacion-requisitos.webp": [
+    864,
+    1080
+  ],
+  "/img/pantallas/remesas/pantalla-3-datos-envio.webp": [
+    864,
+    1080
+  ],
+  "/img/pantallas/remesas/pantalla-4-datos-beneficiario.webp": [
+    864,
+    1080
+  ],
+  "/img/pantallas/remesas/pantalla-5-transaccion-exitosa.webp": [
+    864,
+    1080
+  ],
+  "/img/pantallas/remesas/sistema-modales.webp": [
+    840,
+    1050
+  ],
+  "/img/pantallas/tienda-novartis/antes-despues.webp": [
+    840,
+    840
+  ],
+  "/img/pantallas/tienda-novartis/cover.mp4": [
+    1280,
+    720
+  ],
+  "/img/pantallas/tienda-novartis/cover.webp": [
+    1280,
+    720
+  ],
+  "/img/pantallas/tienda-novartis/mejoras-parte-1.webp": [
+    840,
+    840
+  ],
+  "/img/pantallas/tienda-novartis/ui-kit.webp": [
+    840,
+    840
+  ]
+}
